@@ -1,0 +1,55 @@
+name: Actualizar precios
+
+on:
+  schedule:
+    - cron: "13 5 * * *"   # cada día a las 05:13 UTC (06:13 en España en invierno)
+  workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
+    inputs:
+      stores:
+        description: "Cadenas (vacío = todas). Ej: mercadona dia"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Scrapers
+        env:
+          MERCADONA_WH: bcn1
+        run: python run.py ${{ github.event.inputs.stores }} --details
+      - name: Base de datos SQLite
+        run: python build_db.py
+      - name: Subir la base de datos como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: cesta-db
+          path: data/cesta.db
+          retention-days: 14
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "cesta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/latest data/history data/cache
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Precios $(date -u +%F)"
+            git push
+          fi
