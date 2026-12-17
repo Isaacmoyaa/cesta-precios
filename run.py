@@ -31,7 +31,7 @@ SCRAPERS = {
 }
 # Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
 # expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
-DEFAULT = ["mercadona", "alcampo"]
+DEFAULT = ["mercadona"]
 MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000}  # por debajo, algo ha fallado: no se sobrescribe
 
 

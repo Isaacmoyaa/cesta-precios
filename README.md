@@ -8,7 +8,7 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 |---|---|---|
 | Mercadona | ✅ Listo (~5.000 productos) | API JSON de tienda.mercadona.es, por almacén (`MERCADONA_WH`, por defecto `bcn1`) |
 | Dia | ⛔ En pausa | Su API bloquea el acceso automático (Akamai). No se salta esa protección: hace falta permiso o un acuerdo de datos con Dia |
-| Alcampo | 🧪 Beta | API por categorías de compraonline.alcampo.es (misma plataforma que Bonpreu; su robots.txt lo permite) |
+| Alcampo | ⛔ En pausa | Su robots.txt lo permite, pero responde con un desafío anti-robots a los servidores de GitHub. Scraper listo (`python run.py alcampo`) |
 | Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
 | Carrefour | ⏳ Pendiente | carrefour.es (tiene protección anti-bots) |
 | Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
