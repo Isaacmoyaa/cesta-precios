@@ -28,6 +28,9 @@ SCRAPERS = {
     "dia": lambda a: dia.scrape(),
     "bonpreu": lambda a: bonpreu.scrape(),
 }
+# Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
+# expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
+DEFAULT = ["mercadona"]
 MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000}  # por debajo, algo ha fallado: no se sobrescribe
 
 
@@ -44,7 +47,7 @@ def write_history(store: str, products: list[Product]):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stores", nargs="*", default=list(SCRAPERS))
+    ap.add_argument("stores", nargs="*", default=DEFAULT)
     ap.add_argument("--details", action="store_true", help="Mercadona: pedir marca y EAN de productos nuevos")
     ap.add_argument("--force", action="store_true", help="guardar aunque salgan pocos productos")
     a = ap.parse_args()

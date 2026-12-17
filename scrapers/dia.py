@@ -1,8 +1,12 @@
-"""Dia: API de búsqueda de dia.es (/api/v1/search-back/search), detrás de Akamai.
+"""Dia: API de búsqueda de dia.es (/api/v1/search-back/search).
 
 No hay listado por categorías accesible, así que se lanza una lista amplia de búsquedas
 (scrapers/queries.py), se recorren todas sus páginas (30 productos por página) y se
-deduplica por id. Las peticiones salen de un navegador real (ver scrapers/browser.py).
+deduplica por id.
+
+DESACTIVADO por defecto: la API de Dia está protegida contra robots (Akamai) y no vamos a
+saltarnos esa protección. Solo se debe activar con permiso de Dia o si dejan de bloquear
+el acceso. Ver README.
 
 Precios Club Dia: si el precio solo es para socios, se guarda el precio normal y el de socio
 como texto de oferta, para no mostrar a todo el mundo un precio que no tendrá.
@@ -65,8 +69,10 @@ def normalize(it: dict) -> Product | None:
 def scrape() -> list[Product]:
     out: dict[str, Product] = {}
     polite = Polite(0.3, 0.8)
-    with JSONFetcher(BASE + "/", force_browser=os.environ.get("DIA_DIRECT") != "1") as f:
+    with JSONFetcher(BASE + "/") as f:
         for q in queries():
+            if f.blocked:
+                break
             before, page = len(out), 1
             while page <= MAX_PAGES:
                 polite.wait()

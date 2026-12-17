@@ -3,7 +3,8 @@
 1. Árbol de categorías: sale en additionalPageInfo.categories de la página raíz o de búsquedas.
 2. Cada categoría final se recorre con /api/webproductpagews/v6/product-pages?categoryId=...
    paginando con nextPageToken.
-Si la API bloquea las peticiones directas, JSONFetcher pasa a navegador real.
+Si la web responde con su desafío anti-robots, se respeta y no se sigue (ver browser.py).
+DESACTIVADO por defecto mientras desde GitHub Actions responda con ese desafío.
 """
 from __future__ import annotations
 
@@ -86,6 +87,8 @@ def scrape() -> list[Product]:
         if root:
             _walk_categories((root.get("additionalPageInfo") or {}).get("categories"), leaves)
         for q in SEED_QUERIES:  # completa el árbol con las categorías que salen en las búsquedas
+            if f.blocked:
+                break
             polite.wait()
             d = f.get(f"{API}/search?{urlencode({'q': q, 'maxPageSize': 1, 'maxProductsToDecorate': 0, 'tag': 'web'})}")
             if d:
@@ -93,6 +96,8 @@ def scrape() -> list[Product]:
         log.info("Bonpreu: %d categorías finales", len(leaves))
 
         for cid, cname in leaves.items():
+            if f.blocked:
+                break
             token, pages, before = None, 0, len(out)
             while pages < 40:
                 params = {"categoryId": cid, "maxPageSize": PAGE, "maxProductsToDecorate": PAGE, "tag": "web"}

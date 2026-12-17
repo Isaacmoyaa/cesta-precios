@@ -7,9 +7,9 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Cadena | Estado | Cómo se obtiene |
 |---|---|---|
 | Mercadona | ✅ Listo (~5.000 productos) | API JSON de tienda.mercadona.es, por almacén (`MERCADONA_WH`, por defecto `bcn1`) |
-| Dia | 🧪 Beta | API de búsqueda de dia.es con navegador real (Camoufox), porque está protegida con Akamai |
+| Dia | ⛔ En pausa | Su API bloquea el acceso automático (Akamai). No se salta esa protección: hace falta permiso o un acuerdo de datos con Dia |
 | Alcampo | ⏳ Pendiente | compraonline.alcampo.es |
-| Bonpreu-Esclat | 🧪 Beta | API por categorías de compraonline.bonpreuesclat.cat (nombres en catalán, traducidos para emparejar) |
+| Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
 | Carrefour | ⏳ Pendiente | carrefour.es (tiene protección anti-bots) |
 | Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
 
@@ -74,6 +74,8 @@ Mismos campos para todas las cadenas:
 | `price_per_unit`, `reference_unit` | `4.00`, `l` (para comparar formatos distintos) |
 | `previous_price`, `promo` | precio anterior y texto de la oferta, si hay |
 | `image`, `url`, `scraped_at` | |
+
+Las cadenas que se ejecutan cada día están en `DEFAULT` dentro de `run.py`. Si una web responde con un bloqueo o un desafío anti-robots, el scraper se detiene y no intenta saltarlo.
 
 Si una cadena devuelve muchos menos productos de lo normal (web caída o cambio de diseño), **no se sobrescriben** sus datos del día anterior y el aviso queda en el registro de Actions.
 
