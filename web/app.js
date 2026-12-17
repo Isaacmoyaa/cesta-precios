@@ -223,7 +223,7 @@ function renderTicket() {
   if (R.A.length > 1) h += '<div class="bars"><h3>Si lo compras todo en un solo súper</h3>' + singles.sort((a, b) => (a.miss - b.miss) || (a.tot - b.tot)).map(x => `<div class="bar"><span>${esc(STORE[x.s].name)}</span><i class="${x === ref ? 'best' : ''}" style="width:${(x.tot / mx * 100).toFixed(1)}%"></i><b>${eur(x.tot)}</b>${x.miss ? `<em>${x.miss > 1 ? `Le faltan ${x.miss} productos` : 'Le falta 1 producto'}</em>` : ''}</div>`).join('') + '</div>';
   t.innerHTML = h;
 }
-function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderList(); renderTicket(); if (!$('v-buscar').hidden) renderResults(); if (!$('v-ofertas').hidden) renderOffers(); save(); }
+function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderList(); renderTicket(); if ($('v-buscar')?.hidden === false) renderResults(); if ($('v-ofertas')?.hidden === false) renderOffers(); save(); }
 
 /* ---------- eventos ---------- */
 let tt; const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1400); };
@@ -257,14 +257,14 @@ document.addEventListener('change', e => {
   else return;
   render();
 });
-$('pen').addEventListener('input', e => { st.pen = +e.target.value; render(); });
-$('oq').addEventListener('input', debounce(() => renderOffers(), 150));
-let qt; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); trackSearch(norm($('q').value.trim())); });
+$('pen')?.addEventListener('input', e => { st.pen = +e.target.value; render(); });
+$('oq')?.addEventListener('input', debounce(() => renderOffers(), 150));
+let qt; $('q')?.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); trackSearch(norm($('q').value.trim())); });
 
 const VIEWS = ['supers', 'armario', 'ofertas', 'buscar', 'lista'];
 function route() {
   let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = C && !sel().length ? 'supers' : 'armario';
-  for (const k of VIEWS) { $('v-' + k).hidden = k !== v; const a = $('t-' + k); k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  for (const k of VIEWS) { const sec = $('v-' + k), a = $('t-' + k); if (sec) sec.hidden = k !== v; if (a) k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   if (v === 'ofertas') renderOffers();
   if (v === 'buscar') { renderResults(); setTimeout(() => $('q').focus(), 50); }
   track('/' + v, document.title + ' · ' + v, false);
@@ -274,7 +274,7 @@ window.addEventListener('hashchange', route);
 
 /* ---------- opinión ---------- */
 function openFeedback() { const d = $('fb'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); track('opinion/abrir', 'Abrir opinión'); }
-$('fbform').addEventListener('submit', e => {
+$('fbform')?.addEventListener('submit', e => {
   if (e.submitter && e.submitter.value !== 'send') return;
   const r = (new FormData(e.target).get('r')) || '', text = $('fbtext').value.trim(), mail = $('fbmail').value.trim();
   if (!r && !text) { e.preventDefault(); toast('Elige una puntuación o escribe algo'); return; }
@@ -299,5 +299,5 @@ fetch('data/catalog.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Prom
   render(); route();
 }).catch(err => { $('status').textContent = 'No se han podido cargar los precios. Inténtalo de nuevo más tarde.'; console.error(err); });
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
 }

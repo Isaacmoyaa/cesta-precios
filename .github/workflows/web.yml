@@ -1,0 +1,43 @@
+name: Publicar web
+
+# Publica la web en GitHub Pages en cuanto cambia su código, sin esperar a la actualización diaria.
+# Usa los precios ya guardados en data/latest (no descarga nada de los supermercados).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "build_web_data.py"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build_web_data.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
