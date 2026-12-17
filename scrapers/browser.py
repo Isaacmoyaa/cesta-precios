@@ -1,5 +1,6 @@
 """Descarga JSON de las APIs públicas de las cadenas con peticiones normales.
 
+Antes de nada se lee el robots.txt de la web y solo se piden las rutas que permite.
 Si una web responde con un bloqueo o un desafío anti-robots (HTTP 202, 403 o 429), lo
 respetamos: no se intenta saltar la protección, se deja de pedir a esa web en esta ejecución
 y la cadena se queda con los datos del día anterior.
@@ -7,8 +8,10 @@ y la cadena se queda con los datos del día anterior.
 from __future__ import annotations
 
 import logging
+from urllib import robotparser
+from urllib.parse import urlsplit
 
-from .common import session
+from .common import USER_AGENT, session
 
 log = logging.getLogger("cesta.fetch")
 BLOCK_CODES = (202, 403, 429)
@@ -22,6 +25,12 @@ class JSONFetcher:
         self.s = session()
         self.s.headers["Accept"] = "application/json"
         self.blocked = False
+        self.robots = robotparser.RobotFileParser()
+        try:  # se respeta el robots.txt de cada web: si una ruta no está permitida, no se pide
+            r = self.s.get(f"{urlsplit(home).scheme}://{urlsplit(home).netloc}/robots.txt", timeout=20)
+            self.robots.parse(r.text.splitlines() if r.status_code == 200 else [])
+        except Exception:  # noqa: BLE001
+            self.robots.parse([])
 
     def __enter__(self):
         return self
@@ -31,6 +40,10 @@ class JSONFetcher:
 
     def get(self, url: str):
         if self.blocked:
+            return None
+        if not self.robots.can_fetch(USER_AGENT, url):
+            log.error("%s no está permitido por el robots.txt de la web. Se detiene esta cadena.", url)
+            self.blocked = True
             return None
         try:
             r = self.s.get(url, timeout=30)

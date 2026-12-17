@@ -1,4 +1,7 @@
-"""Bonpreu-Esclat: API de compraonline.bonpreuesclat.cat (plataforma de tienda online de Ocado).
+"""Tiendas online en la plataforma de Ocado: Bonpreu-Esclat y Alcampo.
+
+Bonpreu-Esclat: compraonline.bonpreuesclat.cat. Alcampo: compraonline.alcampo.es (su robots.txt
+permite el acceso a estas rutas).
 
 1. Árbol de categorías: sale en additionalPageInfo.categories de la página raíz o de búsquedas.
 2. Cada categoría final se recorre con /api/webproductpagews/v6/product-pages?categoryId=...
@@ -14,11 +17,16 @@ from urllib.parse import quote, urlencode
 from .browser import JSONFetcher
 from .common import Polite, Product, parse_size, to_float
 
-log = logging.getLogger("cesta.bonpreu")
-BASE = "https://www.compraonline.bonpreuesclat.cat"
-API = BASE + "/api/webproductpagews/v6/product-pages"
+log = logging.getLogger("cesta.ocado")
+SITES = {
+    "bonpreu": "https://www.compraonline.bonpreuesclat.cat",
+    "alcampo": "https://www.compraonline.alcampo.es",
+}
 UNIT = {"PER_LITRE": "l", "PER_KG": "kg", "PER_KILOGRAM": "kg", "PER_UNIT": "ud", "EACH": "ud", "PER_ITEM": "ud"}
 PAGE = 100
+SEED_ES = ["leche", "pan", "aceite", "agua", "carne", "pescado", "fruta", "verdura", "queso", "yogur", "café", "galletas",
+           "cerveza", "vino", "detergente", "papel", "champú", "gel", "congelados", "pasta", "arroz", "conservas", "embutido",
+           "chocolate", "cereales", "zumo", "refresco", "limpieza", "higiene", "bebé", "mascotas", "huevos", "pizza", "snacks"]
 SEED_QUERIES = ["llet", "pa", "oli", "aigua", "carn", "peix", "fruita", "verdura", "formatge", "iogurt", "cafè", "galetes",
                 "cervesa", "vi", "detergent", "paper", "xampú", "gel", "congelats", "pasta", "arròs", "conserves", "embotit",
                 "xocolata", "cereals", "sucs", "refrescos", "neteja", "higiene", "nadons", "mascotes", "ous", "pizza", "snacks"]
@@ -51,7 +59,7 @@ def _promo(d: dict) -> tuple[str | None, float | None]:
     return txt, prev
 
 
-def normalize(d: dict, category: str | None) -> Product | None:
+def normalize(d: dict, category: str | None, store: str = "bonpreu") -> Product | None:
     price = to_float((d.get("price") or {}).get("amount"))
     if not price or not d.get("retailerProductId"):
         return None
@@ -64,12 +72,12 @@ def normalize(d: dict, category: str | None) -> Product | None:
     brand = (d.get("brand") or "").title() or None
     path = d.get("categoryPath") or []
     return Product(
-        store="bonpreu", store_product_id=str(d["retailerProductId"]), name=name, price=price, brand=brand,
+        store=store, store_product_id=str(d["retailerProductId"]), name=name, price=price, brand=brand,
         category=path[0] if path else category, subcategory=" > ".join(path[1:]) or category,
         size=size, size_unit=unit, price_per_unit=to_float((up.get("price") or {}).get("amount")),
         reference_unit=UNIT.get(up.get("unitName") or ""), packaging=d.get("packSizeDescription"),
         previous_price=prev, promo=promo or ("Precio rebajado" if prev else None),
-        image=(d.get("image") or {}).get("src"), url=f"{BASE}/search?q={quote(name)}",
+        image=(d.get("image") or {}).get("src"), url=f"{SITES[store]}/search?q={quote(name)}",
     )
 
 
@@ -78,22 +86,25 @@ def _decorated(data: dict):
         yield from g.get("decoratedProducts") or []
 
 
-def scrape() -> list[Product]:
+def scrape(store: str = "bonpreu") -> list[Product]:
+    base = SITES[store]
+    api = base + "/api/webproductpagews/v6/product-pages"
+    seeds = SEED_QUERIES if store == "bonpreu" else SEED_ES
     out: dict[str, Product] = {}
     polite = Polite(0.4, 1.0)
-    with JSONFetcher(BASE + "/") as f:
+    with JSONFetcher(base + "/") as f:
         leaves: dict[str, str] = {}
-        root = f.get(f"{API}?{urlencode({'maxPageSize': 1, 'maxProductsToDecorate': 0, 'tag': 'web'})}")
+        root = f.get(f"{api}?{urlencode({'maxPageSize': 1, 'maxProductsToDecorate': 0, 'tag': 'web'})}")
         if root:
             _walk_categories((root.get("additionalPageInfo") or {}).get("categories"), leaves)
-        for q in SEED_QUERIES:  # completa el árbol con las categorías que salen en las búsquedas
+        for q in seeds:  # completa el árbol con las categorías que salen en las búsquedas
             if f.blocked:
                 break
             polite.wait()
-            d = f.get(f"{API}/search?{urlencode({'q': q, 'maxPageSize': 1, 'maxProductsToDecorate': 0, 'tag': 'web'})}")
+            d = f.get(f"{api}/search?{urlencode({'q': q, 'maxPageSize': 1, 'maxProductsToDecorate': 0, 'tag': 'web'})}")
             if d:
                 _walk_categories((d.get("additionalPageInfo") or {}).get("categories"), leaves)
-        log.info("Bonpreu: %d categorías finales", len(leaves))
+        log.info("%s: %d categorías finales", store, len(leaves))
 
         for cid, cname in leaves.items():
             if f.blocked:
@@ -104,12 +115,12 @@ def scrape() -> list[Product]:
                 if token:
                     params["pageToken"] = token
                 polite.wait()
-                data = f.get(f"{API}?{urlencode(params)}")
+                data = f.get(f"{api}?{urlencode(params)}")
                 if not data:
                     break
                 n = 0
                 for d in _decorated(data):
-                    p = normalize(d, cname)
+                    p = normalize(d, cname, store)
                     if p:
                         out[p.store_product_id] = p
                         n += 1

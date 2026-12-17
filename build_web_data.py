@@ -22,7 +22,7 @@ STORES = [  # orden en la web; las que no tienen datos aparecen como "próximame
     ("carrefour", "Carrefour"), ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
 ]
 OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
-              "auchan", "alcampo", "carrefour", "milbona", "plusfresc", "lactea", "al", "punto"}
+              "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "milbona", "plusfresc", "lactea", "al", "punto"}
 STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
         "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
         "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb"}

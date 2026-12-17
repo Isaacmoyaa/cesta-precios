@@ -26,12 +26,13 @@ DATA = Path(__file__).parent / "data"
 SCRAPERS = {
     "mercadona": lambda a: mercadona.scrape(details=a.details, cache_path=DATA / "cache" / "mercadona_details.json"),
     "dia": lambda a: dia.scrape(),
-    "bonpreu": lambda a: bonpreu.scrape(),
+    "bonpreu": lambda a: bonpreu.scrape("bonpreu"),
+    "alcampo": lambda a: bonpreu.scrape("alcampo"),
 }
 # Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
 # expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
-DEFAULT = ["mercadona"]
-MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000}  # por debajo, algo ha fallado: no se sobrescribe
+DEFAULT = ["mercadona", "alcampo"]
+MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000}  # por debajo, algo ha fallado: no se sobrescribe
 
 
 def write_history(store: str, products: list[Product]):
