@@ -1,0 +1,128 @@
+"""Prepara los datos que usa la web: web/data/catalog.json
+
+- Catálogo compacto de todas las cadenas (solo los campos que necesita la web).
+- Equivalencias entre productos para "Máximo ahorro":
+    same: el mismo producto en otra cadena (mismo EAN).
+    alt:  productos parecidos (mismo tipo y formato) de otras marcas, en cualquier cadena.
+
+Uso: python build_web_data.py [--src data/latest] [--out web/data/catalog.json]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+STORES = [  # orden en la web; las que no tienen datos aparecen como "próximamente"
+    ("mercadona", "Mercadona"), ("dia", "Dia"), ("bonpreu", "Bonpreu-Esclat"), ("alcampo", "Alcampo"),
+    ("carrefour", "Carrefour"), ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
+]
+OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
+              "auchan", "alcampo", "carrefour", "milbona", "plusfresc"}
+STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
+        "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
+        "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x"}
+NUM = re.compile(r"^\d+([.,]\d+)?(g|kg|ml|cl|l|%)?$")
+MIN_SCORE = 0.6
+MAX_ALT = 8
+
+
+def strip_accents(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def tokens(name: str, brand: str | None) -> frozenset[str]:
+    t = re.findall(r"[a-z0-9%.,]+", strip_accents(name.lower()))
+    b = set(re.findall(r"[a-z0-9]+", strip_accents((brand or "").lower())))
+    return frozenset(w for w in t if w not in STOP and w not in OWN_BRANDS and w not in b and not NUM.match(w) and len(w) > 1)
+
+
+def size_ok(a, b) -> bool:
+    if not a.get("size") or not b.get("size"):
+        return True
+    r = a["size"] / b["size"]
+    return 0.85 <= r <= 1.18
+
+
+def build(src: Path, out: Path):
+    rows = []
+    meta_stores = {}
+    for sid, _ in STORES:
+        f = src / f"{sid}.json"
+        if not f.exists():
+            continue
+        data = [r for r in json.loads(f.read_text(encoding="utf-8")) if r.get("price")]
+        meta_stores[sid] = {"n": len(data), "updated": max((r.get("scraped_at") or "" for r in data), default="")}
+        rows += data
+
+    # índices
+    toks = [tokens(r["name"], r.get("brand")) for r in rows]
+    inv = defaultdict(list)
+    for i, ts in enumerate(toks):
+        for w in ts:
+            inv[w].append(i)
+    by_ean = defaultdict(list)
+    for i, r in enumerate(rows):
+        if r.get("ean"):
+            by_ean[r["ean"]].append(i)
+
+    same, alt = {}, {}
+    for i, r in enumerate(rows):
+        s = [j for j in by_ean.get(r.get("ean"), []) if j != i and rows[j]["store"] != r["store"]] if r.get("ean") else []
+        if s:
+            same[i] = s
+        ti = toks[i]
+        if not ti:
+            continue
+        cand = defaultdict(int)
+        for w in ti:
+            post = inv[w]
+            if len(post) > 3000:  # palabra demasiado común para buscar candidatos
+                continue
+            for j in post:
+                cand[j] += 1
+        need = 1 if len(ti) == 1 else 2
+        scored = []
+        for j, c in cand.items():
+            if j == i or c < need or j in s:
+                continue
+            o = rows[j]
+            if (o.get("reference_unit") or "") != (r.get("reference_unit") or "") or not size_ok(r, o):
+                continue
+            sc = c / len(ti | toks[j])
+            if sc >= MIN_SCORE:
+                scored.append((-sc, o["price"], j))
+        if scored:
+            scored.sort()
+            alt[i] = [j for _, _, j in scored[:MAX_ALT]]
+
+    def row(r):
+        return [r["store"], str(r["store_product_id"]), r["name"], r.get("brand") or "", r["price"],
+                r.get("price_per_unit"), r.get("reference_unit") or "", r.get("size"), r.get("size_unit") or "",
+                r.get("promo") or "", r.get("previous_price"), r.get("image") or "",
+                (r.get("subcategory") or r.get("category") or "")]
+
+    catalog = {
+        "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores,
+                 "demo": bool(json.loads((src / "_demo").read_text()) if (src / "_demo").exists() else False)},
+        "stores": [{"id": sid, "name": n, "available": sid in meta_stores} for sid, n in STORES],
+        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "cat"],
+        "p": [row(r) for r in rows],
+        "same": {str(k): v for k, v in same.items()},
+        "alt": {str(k): v for k, v in alt.items()},
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(rows)} productos, {len(same)} con el mismo producto en otra cadena, {len(alt)} con alternativas -> {out}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default="data/latest")
+    ap.add_argument("--out", default="web/data/catalog.json")
+    a = ap.parse_args()
+    build(Path(a.src), Path(a.out))

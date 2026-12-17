@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cesta al mínimo</title>
+<meta name="description" content="Compara precios de supermercados y reparte tu lista de la compra para pagar lo mínimo.">
+<meta name="theme-color" content="#16181a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band head">
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><strong>Cesta al mínimo</strong></div>
+  <p class="status" id="status">Cargando precios…</p>
+</header>
+<nav class="tabs band" aria-label="Secciones">
+  <a href="#supers" id="t-supers">Mis súpers</a>
+  <a href="#armario" id="t-armario">Mi armario</a>
+  <a href="#buscar" id="t-buscar">Buscar</a>
+  <a href="#lista" id="t-lista">Lista <b id="cnt" hidden></b></a>
+</nav>
+<main class="band">
+  <section id="v-supers" hidden>
+    <h1>¿Dónde sueles comprar?</h1>
+    <p class="sub">Elige los supermercados que te pillan bien. Solo usaremos estos para buscar productos y repartir tu lista.</p>
+    <div class="stores" id="stores"></div>
+    <div class="row"><a class="btn dark" href="#armario" id="go-armario">Continuar</a></div>
+  </section>
+
+  <section id="v-armario" hidden>
+    <div class="top">
+      <div><h1>Mi armario</h1><p class="sub">Tus productos de siempre. Pulsa uno para añadirlo a la lista.</p></div>
+      <div class="row"><button class="btn" id="editbtn" aria-pressed="false">Editar</button><a class="btn" href="#buscar">Añadir productos</a></div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section id="v-buscar" hidden>
+    <h1>Buscar productos</h1>
+    <label class="l" for="q">Producto o marca</label>
+    <input type="search" id="q" placeholder="Ej.: leche semidesnatada hacendado" autocomplete="off" enterkeyhint="search">
+    <label class="chk"><input type="checkbox" id="allstores"> <span>Buscar también en súpers que no he elegido</span></label>
+    <ul class="results" id="results"></ul>
+  </section>
+
+  <section id="v-lista" class="grid" hidden>
+    <div class="card">
+      <h2>Mi lista</h2>
+      <label class="switch" id="sw"><span><strong>Máximo ahorro</strong><small id="swtxt"></small></span><input type="checkbox" id="maxsave" aria-label="Máximo ahorro"></label>
+      <ul class="items" id="items"></ul>
+      <label class="l">Máximo de supermercados a visitar</label>
+      <div class="seg" id="maxs"></div>
+      <label class="l" for="pen">¿Cuánto te cuesta ir a un súper más? <span id="penv"></span></label>
+      <input type="range" id="pen" min="0" max="5" step="0.5">
+      <div class="row"><a class="btn" href="#armario">Añadir desde el armario</a><button class="btn" id="clear">Vaciar lista</button></div>
+    </div>
+    <div class="res"><div class="ticket" id="ticket"></div></div>
+  </section>
+</main>
+<footer class="band note">Precios de las tiendas online de cada cadena; en tienda física pueden variar. Las marcas y fotos pertenecen a sus dueños.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

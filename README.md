@@ -17,8 +17,27 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 
 1. Sube este proyecto a un repositorio de GitHub.
 2. En el repositorio: **Settings → Actions → General → Workflow permissions → Read and write**.
-3. Pestaña **Actions → Actualizar precios → Run workflow** para la primera ejecución (la primera tarda más porque pide la ficha de cada producto de Mercadona para tener marca y EAN; después solo las de los productos nuevos).
-4. A partir de ahí se ejecuta solo cada día a las 05:13 UTC.
+3. **Settings → Pages → Source: GitHub Actions** (para publicar la web).
+4. Pestaña **Actions → Actualizar precios → Run workflow** para la primera ejecución (la primera tarda más porque pide la ficha de cada producto de Mercadona para tener marca y EAN; después solo las de los productos nuevos).
+5. A partir de ahí se ejecuta solo cada día a las 05:13 UTC.
+
+## La web
+
+Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvil como app). Cada ejecución diaria genera `web/data/catalog.json` y la publica en GitHub Pages: `https://<tu-usuario>.github.io/<repositorio>/`.
+
+- **Mis súpers**: el usuario elige en qué cadenas compra; todo lo demás se limita a ellas.
+- **Buscar**: precios y precio por kilo/litro en sus súpers, con botón *Comparar* (mismo producto en otras cadenas y alternativas parecidas).
+- **Mi armario**: sus productos de siempre, con foto; un toque los añade a la lista.
+- **Lista**: reparto óptimo entre sus súpers con máximo de tiendas, coste de ir a una más, ofertas y *Máximo ahorro* (con opción de bloquear la marca de un producto).
+
+Las equivalencias las calcula `build_web_data.py`: mismo EAN = mismo producto; nombre parecido + mismo formato = alternativa.
+
+Probar en local sin datos reales:
+
+```bash
+python tools/demo_data.py /tmp/demo && python build_web_data.py --src /tmp/demo
+python -m http.server --directory web   # abre http://localhost:8000
+```
 
 ## En tu ordenador
 

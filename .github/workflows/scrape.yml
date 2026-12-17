@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: scrape
@@ -36,6 +38,12 @@ jobs:
         run: python run.py ${{ github.event.inputs.stores }} --details
       - name: Base de datos SQLite
         run: python build_db.py
+      - name: Datos para la web
+        run: python build_web_data.py
+      - name: Preparar la web para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
       - name: Subir la base de datos como artefacto
         uses: actions/upload-artifact@v4
         with:
@@ -53,3 +61,13 @@ jobs:
             git commit -m "Precios $(date -u +%F)"
             git push
           fi
+
+  web:
+    needs: scrape
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
