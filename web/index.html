@@ -62,8 +62,28 @@
     <div class="res"><div class="ticket" id="ticket"></div></div>
   </section>
 </main>
-<footer class="band note">Precios de las tiendas online de cada cadena; en tienda física pueden variar. Las marcas y fotos pertenecen a sus dueños.</footer>
+<footer class="band note foot">
+  <p>Precios de las tiendas online de cada cadena; en tienda física pueden variar. Sin relación con los supermercados: las marcas y fotos pertenecen a sus dueños.</p>
+  <p><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <button class="linkbtn" data-open-fb="1">Danos tu opinión</button></p>
+</footer>
+<button class="fab" data-open-fb="1" aria-haspopup="dialog">Opinar</button>
+<dialog id="fb" aria-labelledby="fb-t">
+  <form method="dialog" id="fbform">
+    <h2 id="fb-t">¿Te está sirviendo?</h2>
+    <p class="mute">Tu opinión nos ayuda a mejorar la web.</p>
+    <div class="stars" role="radiogroup" aria-label="Valoración de 1 a 5">
+      <label><input type="radio" name="r" value="1"><span>1</span></label><label><input type="radio" name="r" value="2"><span>2</span></label><label><input type="radio" name="r" value="3"><span>3</span></label><label><input type="radio" name="r" value="4"><span>4</span></label><label><input type="radio" name="r" value="5"><span>5</span></label>
+    </div>
+    <label class="l" for="fbtext">¿Qué mejorarías o qué echas de menos?</label>
+    <textarea id="fbtext" rows="4" maxlength="2000" placeholder="Por ejemplo: me gustaría que estuviera Lidl"></textarea>
+    <label class="l" for="fbmail">Tu correo, si quieres que te respondamos (opcional)</label>
+    <input type="email" id="fbmail" autocomplete="email" placeholder="tu@correo.com">
+    <p class="mute small">Lo usaremos solo para responderte. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    <div class="row"><button class="btn dark" id="fbsend" value="send">Enviar</button><button class="btn" value="cancel" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

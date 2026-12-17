@@ -19,15 +19,16 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from scrapers import dia, mercadona
+from scrapers import bonpreu, dia, mercadona
 from scrapers.common import Product, save_json
 
 DATA = Path(__file__).parent / "data"
 SCRAPERS = {
     "mercadona": lambda a: mercadona.scrape(details=a.details, cache_path=DATA / "cache" / "mercadona_details.json"),
     "dia": lambda a: dia.scrape(),
+    "bonpreu": lambda a: bonpreu.scrape(),
 }
-MIN_EXPECTED = {"mercadona": 2000, "dia": 300}  # por debajo, algo ha fallado: no se sobrescribe
+MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000}  # por debajo, algo ha fallado: no se sobrescribe
 
 
 def write_history(store: str, products: list[Product]):

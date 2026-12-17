@@ -2,9 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from bs4 import BeautifulSoup
-
-from scrapers import dia, mercadona
+from scrapers import bonpreu, dia, mercadona
 from scrapers.common import parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
@@ -40,18 +38,24 @@ class Mercadona(unittest.TestCase):
 
 
 class Dia(unittest.TestCase):
-    def test_cards(self):
-        soup = BeautifulSoup((FIX / "dia_category.html").read_text(encoding="utf-8"), "html.parser")
-        prods = dia.from_cards(soup, "Hamburguesas")
-        self.assertEqual(len(prods), 2)
-        p = prods[0]
-        self.assertEqual(p.store_product_id, "244789")
-        self.assertEqual(p.price, 4.29)
-        self.assertEqual(p.price_per_unit, 7.94)
-        self.assertEqual(p.reference_unit, "kg")
-        self.assertEqual(p.brand, "Dia")
-        self.assertEqual(p.size, 0.54)
-        self.assertEqual(prods[1].previous_price, 2.49)
+    def test_search_items(self):
+        data = json.loads((FIX / "dia_search.json").read_text(encoding="utf-8"))
+        club, pack = [dia.normalize(it) for it in data["search_items"]]
+        self.assertEqual(club.price, 1.29)              # precio normal, no el de socio
+        self.assertIn("Club Dia", club.promo)
+        self.assertEqual(club.reference_unit, "l")
+        self.assertEqual(pack.size, 6.0)
+        self.assertEqual(pack.promo, "2ª UD AL 50%")
+        self.assertTrue(pack.url.startswith("https://www.dia.es/"))
+
+
+class Bonpreu(unittest.TestCase):
+    def test_page(self):
+        data = json.loads((FIX / "bonpreu_page.json").read_text(encoding="utf-8"))
+        (p,) = [bonpreu.normalize(d, None) for g in data["productGroups"] for d in g["decoratedProducts"]]
+        self.assertEqual((p.store_product_id, p.price, p.price_per_unit, p.reference_unit), ("23882", 4.98, 0.83, "l"))
+        self.assertEqual((p.size, p.size_unit, p.brand), (6.0, "l", "Bonpreu"))
+        self.assertEqual(p.category, "Làctics i ous")
 
 
 if __name__ == "__main__":

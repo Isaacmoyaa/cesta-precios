@@ -97,8 +97,16 @@ def norm_unit(u: str | None) -> str | None:
 SIZE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gr|l|ml|cl|ud|uds|unidades)\b", re.I)
 
 
+MULTI_RE = re.compile(r"(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|gr|l|ml|cl)\b", re.I)
+
+
 def parse_size(text: str) -> tuple[float | None, str | None]:
-    """Saca '500 g' -> (0.5, 'kg'), '1,5 l' -> (1.5, 'l'), '6 uds' -> (6, 'ud')."""
+    """Saca '500 g' -> (0.5, 'kg'), '1,5 l' -> (1.5, 'l'), '6 uds' -> (6, 'ud'), '6 x 1 L' -> (6, 'l')."""
+    mm = MULTI_RE.search(text or "")
+    if mm:
+        n, size = int(mm.group(1)), to_float(mm.group(2))
+        s, u = parse_size(f"{size} {mm.group(3)}")
+        return (round(n * s, 3), u) if s else (None, None)
     m = None
     for m in SIZE_RE.finditer(text or ""):
         pass  # nos quedamos con la última coincidencia (suele ser el formato)

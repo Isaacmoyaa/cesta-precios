@@ -22,12 +22,40 @@ STORES = [  # orden en la web; las que no tienen datos aparecen como "próximame
     ("carrefour", "Carrefour"), ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
 ]
 OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
-              "auchan", "alcampo", "carrefour", "milbona", "plusfresc"}
+              "auchan", "alcampo", "carrefour", "milbona", "plusfresc", "lactea", "al", "punto"}
 STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
         "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
-        "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x"}
-NUM = re.compile(r"^\d+([.,]\d+)?(g|kg|ml|cl|l|%)?$")
-MIN_SCORE = 0.6
+        "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb"}
+# Bonpreu-Esclat nombra en catalán: se traduce al castellano para emparejar con el resto
+CA_ES = {
+    "llet": "leche", "sencera": "entera", "ous": "huevos", "ou": "huevo", "pa": "pan", "motlle": "molde", "oli": "aceite",
+    "arros": "arroz", "tonyina": "atun", "cafe": "cafe", "galetes": "galletas", "galeta": "galleta", "cervesa": "cerveza",
+    "aigua": "agua", "detergent": "detergente", "paper": "papel", "higienic": "higienico", "pollastre": "pollo", "pit": "pechuga",
+    "platan": "platano", "platans": "platanos", "tomaquet": "tomate", "tomaquets": "tomates", "patates": "patatas", "patata": "patata",
+    "iogurt": "yogur", "iogurts": "yogures", "formatge": "queso", "mantega": "mantequilla", "sucre": "azucar", "farina": "harina",
+    "xocolata": "chocolate", "suc": "zumo", "taronja": "naranja", "poma": "manzana", "pomes": "manzanas", "pastanaga": "zanahoria",
+    "ceba": "cebolla", "all": "ajo", "enciam": "lechuga", "sense": "sin", "vi": "vino", "negre": "tinto", "blanc": "blanco",
+    "refresc": "refresco", "sabo": "jabon", "xampu": "champu", "rentavaixelles": "lavavajillas", "suavitzant": "suavizante",
+    "lleixiu": "lejia", "macarrons": "macarrones", "cigrons": "garbanzos", "llenties": "lentejas", "mongetes": "alubias",
+    "pernil": "jamon", "cuit": "cocido", "gall": "pavo", "dindi": "pavo", "porc": "cerdo", "vedella": "ternera", "peix": "pescado",
+    "salmo": "salmon", "lluc": "merluza", "gambes": "gambas", "olives": "aceitunas", "maionesa": "mayonesa", "fregit": "frito",
+    "triturat": "triturado", "cereals": "cereales", "civada": "avena", "mel": "miel", "melmelada": "mermelada",
+    "magdalenes": "magdalenas", "natural": "natural", "desnatat": "desnatado", "ratllat": "rallado", "tallat": "cortado",
+    "llesques": "lonchas", "talls": "lonchas", "amb": "con", "gas": "gas", "fruits": "frutos", "secs": "secos",
+    "ametlles": "almendras", "nous": "nueces", "congelat": "congelado", "congelada": "congelada", "verdures": "verduras",
+    "espinacs": "espinacas", "carbasso": "calabacin", "pebrot": "pimiento", "cogombre": "pepino", "bolets": "setas",
+    "xampinyons": "champiñones", "llegums": "legumbres", "sopa": "sopa", "brou": "caldo", "conserva": "conserva",
+    "panses": "pasas", "llimona": "limon", "maduixes": "fresas", "raim": "uva", "pera": "pera", "meló": "melon", "melo": "melon",
+    "sindria": "sandia", "pinya": "piña", "alvocat": "aguacate", "carn": "carne", "picada": "picada", "botifarra": "butifarra",
+    "salsitxes": "salchichas", "llom": "lomo", "costella": "costilla", "embotit": "embutido", "fuet": "fuet", "crema": "crema",
+    "nata": "nata", "flam": "flan", "gelat": "helado", "gelats": "helados", "aperitiu": "aperitivo", "pizza": "pizza",
+}
+NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|%|u|ud|uds)?$")
+MIN_SCORE = 0.76
+# palabras que cambian el producto: si solo una de las dos lo dice, no son equivalentes
+CRITICAL = {"sin", "lactosa", "gluten", "light", "extra", "eco", "ecologico", "bio", "integral", "desnatada",
+            "semidesnatada", "entera", "zero", "descafeinado", "virgen", "fresco", "congelado", "azucar", "0%", "sal",
+            "vegetal", "cabra", "oveja", "infantil", "bebe", "talla", "blanca", "color", "negro", "rubio"}
 MAX_ALT = 8
 
 
@@ -35,10 +63,30 @@ def strip_accents(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
+def head(name: str, brand: str | None) -> str:
+    """Primera palabra con significado: suele ser el tipo de producto (leche, champú, macarrones...)."""
+    t = re.findall(r"[a-z0-9%.,]+", strip_accents(name.lower()))
+    for raw in t:
+        w = next(iter(tokens(raw, brand)), None)
+        if w:
+            return w
+    return ""
+
+
 def tokens(name: str, brand: str | None) -> frozenset[str]:
     t = re.findall(r"[a-z0-9%.,]+", strip_accents(name.lower()))
     b = set(re.findall(r"[a-z0-9]+", strip_accents((brand or "").lower())))
-    return frozenset(w for w in t if w not in STOP and w not in OWN_BRANDS and w not in b and not NUM.match(w) and len(w) > 1)
+    out = set()
+    for raw in t:
+        w = CA_ES.get(raw, raw)
+        if len(w) > 4 and w.endswith(("ones", "ales", "eres")):  # plurales simples
+            w = w[:-2]
+        elif len(w) > 4 and w.endswith("s"):
+            w = w[:-1]
+        if {raw, w} & (STOP | OWN_BRANDS | b) or NUM.match(w) or len(w) <= 1:
+            continue
+        out.add(w)
+    return frozenset(out)
 
 
 def size_ok(a, b) -> bool:
@@ -61,6 +109,7 @@ def build(src: Path, out: Path):
 
     # índices
     toks = [tokens(r["name"], r.get("brand")) for r in rows]
+    heads = [head(r["name"], r.get("brand")) for r in rows]
     inv = defaultdict(list)
     for i, ts in enumerate(toks):
         for w in ts:
@@ -91,7 +140,9 @@ def build(src: Path, out: Path):
             if j == i or c < need or j in s:
                 continue
             o = rows[j]
-            if (o.get("reference_unit") or "") != (r.get("reference_unit") or "") or not size_ok(r, o):
+            if heads[j] != heads[i] or (o.get("reference_unit") or "") != (r.get("reference_unit") or "") or not size_ok(r, o):
+                continue
+            if (ti ^ toks[j]) & CRITICAL:
                 continue
             sc = c / len(ti | toks[j])
             if sc >= MIN_SCORE:

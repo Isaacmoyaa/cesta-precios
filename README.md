@@ -7,9 +7,9 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Cadena | Estado | Cómo se obtiene |
 |---|---|---|
 | Mercadona | ✅ Listo (~5.000 productos) | API JSON de tienda.mercadona.es, por almacén (`MERCADONA_WH`, por defecto `bcn1`) |
-| Dia | 🧪 Beta | Páginas de categoría de dia.es (JSON embebido o tarjetas HTML) |
+| Dia | 🧪 Beta | API de búsqueda de dia.es con navegador real (Camoufox), porque está protegida con Akamai |
 | Alcampo | ⏳ Pendiente | compraonline.alcampo.es |
-| Bonpreu-Esclat | ⏳ Pendiente | compraonline.bonpreuesclat.cat |
+| Bonpreu-Esclat | 🧪 Beta | API por categorías de compraonline.bonpreuesclat.cat (nombres en catalán, traducidos para emparejar) |
 | Carrefour | ⏳ Pendiente | carrefour.es (tiene protección anti-bots) |
 | Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
 
@@ -38,6 +38,14 @@ Probar en local sin datos reales:
 python tools/demo_data.py /tmp/demo && python build_web_data.py --src /tmp/demo
 python -m http.server --directory web   # abre http://localhost:8000
 ```
+
+## Estadísticas, opiniones y textos legales
+
+Todo se configura en `web/config.js`:
+
+- `goatcounter`: código de tu cuenta gratuita de [GoatCounter](https://www.goatcounter.com/) (estadísticas sin cookies). Registra páginas vistas y eventos: súpers elegidos, búsquedas, productos guardados, listas calculadas, tramo de ahorro mostrado, uso de Máximo ahorro, valoraciones y si se abre como app instalada.
+- `feedbackEndpoint`: dirección de un formulario que acepte JSON (por ejemplo [Formspree](https://formspree.io/)). Si está vacío, el botón *Opinar* abre el correo con el mensaje preparado.
+- `owner`: tus datos (nombre, NIF, dirección y correo), que aparecen en `privacidad.html` y `aviso-legal.html`. Mientras falten, esas páginas lo marcan en rojo.
 
 ## En tu ordenador
 

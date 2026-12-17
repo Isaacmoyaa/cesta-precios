@@ -12,6 +12,35 @@ try { const s = JSON.parse(localStorage.getItem('cesta-web-v1')); if (s) st = {.
 const save = () => { try { localStorage.setItem('cesta-web-v1', JSON.stringify(st)); } catch (e) {} };
 let editing = false, openCmp = null;
 
+/* ---------- estadísticas (GoatCounter, sin cookies) ---------- */
+const CFG = window.CESTA_CONFIG || {};
+const GC = String(CFG.goatcounter || '').trim().toLowerCase();
+const gcQueue = [];
+if (/^[a-z0-9-]+$/.test(GC)) {
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`;
+  sc.dataset.goatcounterSettings = JSON.stringify({no_onload: true});
+  sc.onload = () => gcQueue.splice(0).forEach(f => f());
+  document.head.appendChild(sc);
+}
+function track(path, title, event = true) {
+  if (!GC) return;
+  const send = () => { try { window.goatcounter.count({path, title: title || path, event}); } catch (e) {} };
+  window.goatcounter?.count ? send() : gcQueue.push(send);
+}
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const trackStores = debounce(() => sel().length && track('supers/' + sel().slice().sort().join('+'), 'Súpers elegidos'), 2000);
+const trackSearch = debounce(q => q && track('buscar/' + q.slice(0, 40), 'Búsqueda'), 1500);
+let lastCalc = 0;
+function trackCalc(n, saving) {
+  if (n < 3 || Date.now() - lastCalc < 60000) return;
+  lastCalc = Date.now();
+  const b = saving < 1 ? '0-1' : saving < 5 ? '1-5' : saving < 10 ? '5-10' : saving < 20 ? '10-20' : '20+';
+  track('lista/calculada', 'Lista calculada');
+  track('ahorro/' + b + 'eur', 'Ahorro mostrado');
+}
+
 /* ---------- datos ---------- */
 const P = i => { const r = C.p[i]; return {i, store: r[0], id: r[1], name: r[2], brand: r[3], price: r[4], ppu: r[5], ref: r[6], size: r[7], unit: r[8], promo: r[9], prev: r[10], img: r[11], cat: r[12], key: r[0] + ':' + r[1]}; };
 const byKey = k => KEY.has(k) ? P(KEY.get(k)) : null;
@@ -158,6 +187,8 @@ function renderTicket() {
   }
   const singles = R.A.map(s => { let tot = 0, miss = 0; for (const [k, q] of its) { const i = KEY.get(k); if (i == null) { miss++; continue; } let b = null; for (const j of cands(i, st.maxSave, st.lock[k])) if (C.p[j][0] === s) { const c = line(j, q).cost; if (b == null || c < b) b = c; } b == null ? miss++ : tot += b; } return {s, tot, miss}; });
   const full = singles.filter(x => !x.miss).sort((a, b) => a.tot - b.tot), ref = full[0], mx = Math.max(...singles.map(x => x.tot), .01);
+  const worst = full[full.length - 1];
+  trackCalc(its.length, worst ? Math.max(0, worst.tot - r.tot) : 0);
   if (R.A.length > 1) h += '<div class="bars"><h3>Si lo compras todo en un solo súper</h3>' + singles.sort((a, b) => (a.miss - b.miss) || (a.tot - b.tot)).map(x => `<div class="bar"><span>${esc(STORE[x.s].name)}</span><i class="${x === ref ? 'best' : ''}" style="width:${(x.tot / mx * 100).toFixed(1)}%"></i><b>${eur(x.tot)}</b>${x.miss ? `<em>${x.miss > 1 ? `Le faltan ${x.miss} productos` : 'Le falta 1 producto'}</em>` : ''}</div>`).join('') + '</div>';
   t.innerHTML = h;
 }
@@ -168,16 +199,17 @@ let tt; const toast = m => { const e = $('toast'); e.textContent = m; e.classLis
 const addList = (k, n = 1) => { st.list[k] = (st.list[k] || 0) + n; };
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.openFb) { openFeedback(); return; }
   if (d.tap) { addList(d.tap); toast(`${byKey(d.tap)?.name} · ${st.list[d.tap]} en la lista`); }
-  else if (d.fav) { const i = st.fav.indexOf(d.fav); if (i < 0) { st.fav.push(d.fav); toast('Guardado en tu armario'); } else st.fav.splice(i, 1); }
-  else if (d.add) { addList(d.add); toast('Añadido a la lista'); }
+  else if (d.fav) { const i = st.fav.indexOf(d.fav); if (i < 0) { st.fav.push(d.fav); toast('Guardado en tu armario'); track('armario/guardar', 'Guardar en armario'); } else st.fav.splice(i, 1); }
+  else if (d.add) { addList(d.add); toast('Añadido a la lista'); track('lista/anadir', 'Añadir a la lista'); }
   else if (d.cmp) { openCmp = openCmp === +d.cmp ? null : +d.cmp; renderResults(); return; }
   else if (d.unfav) st.fav = st.fav.filter(x => x !== d.unfav);
   else if (d.inc) addList(d.inc);
   else if (d.dec) { if (--st.list[d.dec] <= 0) delete st.list[d.dec]; }
   else if (d.del) delete st.list[d.del];
   else if (d.m) st.max = st.maxPref = +d.m;
-  else if (d.ms) st.maxSave = true;
+  else if (d.ms) { st.maxSave = true; track('maximo-ahorro/on', 'Máximo ahorro'); }
   else if (d.addk) addList(d.addk, +d.n);
   else if (b.id === 'editbtn') editing = !editing;
   else if (b.id === 'clear') st.list = {};
@@ -186,24 +218,44 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.store) { st.stores = t.checked ? [...new Set([...st.stores, t.dataset.store])] : st.stores.filter(s => s !== t.dataset.store); st.max = Math.min(st.maxPref || 2, Math.max(1, sel().length)); }
+  if (t.dataset.store) { trackStores(); st.stores = t.checked ? [...new Set([...st.stores, t.dataset.store])] : st.stores.filter(s => s !== t.dataset.store); st.max = Math.min(st.maxPref || 2, Math.max(1, sel().length)); }
   else if (t.dataset.lock) { st.lock[t.dataset.lock] = t.checked; }
-  else if (t.id === 'maxsave') st.maxSave = t.checked;
+  else if (t.id === 'maxsave') { st.maxSave = t.checked; track('maximo-ahorro/' + (t.checked ? 'on' : 'off'), 'Máximo ahorro'); }
   else if (t.id === 'allstores') { renderResults(); return; }
   else return;
   render();
 });
 $('pen').addEventListener('input', e => { st.pen = +e.target.value; render(); });
-let qt; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); });
+let qt; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); trackSearch(norm($('q').value.trim())); });
 
 const VIEWS = ['supers', 'armario', 'buscar', 'lista'];
 function route() {
   let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = C && !sel().length ? 'supers' : 'armario';
   for (const k of VIEWS) { $('v-' + k).hidden = k !== v; const a = $('t-' + k); k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   if (v === 'buscar') { renderResults(); setTimeout(() => $('q').focus(), 50); }
+  track('/' + v, document.title + ' · ' + v, false);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+
+/* ---------- opinión ---------- */
+function openFeedback() { const d = $('fb'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); track('opinion/abrir', 'Abrir opinión'); }
+$('fbform').addEventListener('submit', e => {
+  if (e.submitter && e.submitter.value !== 'send') return;
+  const r = (new FormData(e.target).get('r')) || '', text = $('fbtext').value.trim(), mail = $('fbmail').value.trim();
+  if (!r && !text) { e.preventDefault(); toast('Elige una puntuación o escribe algo'); return; }
+  if (r) track('opinion/' + r + '-estrellas', 'Valoración');
+  const body = {valoracion: r, mensaje: text, email: mail, supers: sel().join(', '), productos_lista: Object.keys(st.list).length, fecha: new Date().toISOString()};
+  if (CFG.feedbackEndpoint) {
+    fetch(CFG.feedbackEndpoint, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)})
+      .then(x => toast(x.ok ? '¡Gracias por tu opinión!' : 'No se ha podido enviar. Inténtalo más tarde.'))
+      .catch(() => toast('No se ha podido enviar. Inténtalo más tarde.'));
+  } else if (text && CFG.owner?.email) {
+    location.href = `mailto:${encodeURIComponent(CFG.owner.email)}?subject=${encodeURIComponent('Opinión sobre Cesta al mínimo (' + (r || '-') + '/5)')}&body=${encodeURIComponent(text)}`;
+  } else toast('¡Gracias por tu opinión!');
+  $('fbtext').value = ''; e.target.reset();
+});
+try { if (matchMedia('(display-mode: standalone)').matches && !sessionStorage.getItem('gc-app')) { sessionStorage.setItem('gc-app', '1'); track('app/instalada', 'Abierta como app'); } } catch (e) {}
 
 fetch('data/catalog.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(data => {
   C = data; STORE = Object.fromEntries(C.stores.map(s => [s.id, s]));

@@ -1,2 +1,3 @@
 requests>=2.31
 beautifulsoup4>=4.12
+camoufox[geoip]==0.5.4
