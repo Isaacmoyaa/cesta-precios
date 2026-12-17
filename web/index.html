@@ -21,6 +21,7 @@
 <nav class="tabs band" aria-label="Secciones">
   <a href="#supers" id="t-supers">Mis súpers</a>
   <a href="#armario" id="t-armario">Mi armario</a>
+  <a href="#ofertas" id="t-ofertas">Ofertas</a>
   <a href="#buscar" id="t-buscar">Buscar</a>
   <a href="#lista" id="t-lista">Lista <b id="cnt" hidden></b></a>
 </nav>
@@ -38,6 +39,13 @@
       <div class="row"><button class="btn" id="editbtn" aria-pressed="false">Editar</button><a class="btn" href="#buscar">Añadir productos</a></div>
     </div>
     <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section id="v-ofertas" hidden>
+    <div class="top"><div><h1>Ofertas del día</h1><p class="sub">Promociones y bajadas de precio en tus súpers. <span id="offn"></span></p></div></div>
+    <div class="seg pills" id="ofs" role="group" aria-label="Filtrar por supermercado"></div>
+    <input type="search" id="oq" placeholder="Filtrar ofertas: café, detergente, yogur…" autocomplete="off" style="margin-top:12px">
+    <div class="shelf" id="offers" style="margin-top:16px"></div>
   </section>
 
   <section id="v-buscar" hidden>

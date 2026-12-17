@@ -61,9 +61,24 @@ function cands(i, maxSave, locked) {
   const S = new Set(sel());
   return [i, ...same(i), ...(maxSave && !locked ? alt(i) : [])].filter(j => S.has(C.p[j][0]));
 }
+/* colores por cadena (no son sus logos: los logos oficiales se ponen en config.js con permiso) */
+const STYLE = {mercadona: ['#0b7a3e', '#fff'], dia: ['#d7001f', '#fff'], bonpreu: ['#c8102e', '#fff'], alcampo: ['#e2001a', '#fff'],
+  carrefour: ['#1e4fa1', '#fff'], lidl: ['#0050aa', '#ffe500'], plusfresc: ['#e2610f', '#fff'], condis: ['#d0102b', '#fff'], consum: ['#f08a00', '#fff']};
+function storeChip(id) {
+  const [c, t] = STYLE[id] || ['#555', '#fff'], logo = (CFG.logos || {})[id], name = STORE[id]?.name || id;
+  return `<span class="sb" style="--c:${c};--t:${t}">${logo ? `<img src="${esc(logo)}" alt="${esc(name)}">` : esc(name)}</span>`;
+}
+function offerOf(p) {
+  const pr = parsePromo(p.promo);
+  if (pr) return {label: plabel(pr), pct: pr.t === 'nxm' ? Math.round((1 - pr.m / pr.n) * 100) : pr.t === 'seg' ? Math.round(pr.d * 50) : Math.round(pr.d * 100)};
+  if (p.prev && p.prev > p.price) { const pct = Math.round((1 - p.price / p.prev) * 100); return {label: pct >= 1 ? `−${pct}%` : 'Rebajado', pct}; }
+  if (p.promo) return {label: /club/i.test(p.promo) ? 'Club' : 'Oferta', pct: 0};
+  return null;
+}
 function img(p, cls = 'img') {
+  const o = offerOf(p), burst = o ? `<b class="burst">${esc(o.label)}</b>` : '';
   const ph = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#efeae0"/><path d="M10 16h20l-2 14H12z" fill="#c9bfae"/><path d="M15 16a5 5 0 0 1 10 0" stroke="#a89c86" stroke-width="2" fill="none"/></svg>`;
-  return `<span class="${cls}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.parentNode.dataset.ph">` : ph}</span>`.replace(`class="${cls}"`, `class="${cls}" data-ph='${ph}'`);
+  return `<span class="${cls}">${burst}${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.parentNode.dataset.ph">` : ph}</span>`.replace(`class="${cls}"`, `class="${cls}" data-ph='${ph}'`);
 }
 const ppu = p => p.ppu ? `${eur(p.ppu)}/${UNIT[p.ref] || p.ref}` : '';
 
@@ -108,7 +123,7 @@ function renderStatus() {
     C.p.length ? `${C.p.length.toLocaleString('es-ES')} productos · actualizado ${ups ? new Date(ups).toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}) : ''}` : 'Aún no hay precios: se cargan tras la primera actualización diaria';
 }
 function renderStores() {
-  $('stores').innerHTML = C.stores.map(s => `<label class="st${s.available ? '' : ' off'}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''} ${s.available ? '' : 'disabled'}><span><strong>${esc(s.name)}</strong><small>${s.available ? (C.meta.stores[s.id].n.toLocaleString('es-ES') + ' productos') : 'Próximamente'}</small></span></label>`).join('');
+  $('stores').innerHTML = C.stores.map(s => `<label class="st${s.available ? '' : ' off'}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''} ${s.available ? '' : 'disabled'}><span class="dot" style="--c:${(STYLE[s.id] || ['#555'])[0]}"></span><span><strong>${esc(s.name)}</strong><small>${s.available ? (C.meta.stores[s.id].n.toLocaleString('es-ES') + ' productos') : 'Próximamente'}</small></span></label>`).join('');
   $('go-armario').toggleAttribute('hidden', !sel().length);
 }
 function cheapestNow(i) { // el más barato de ese producto exacto entre mis súpers
@@ -118,13 +133,13 @@ function renderShelf() {
   $('shelf').innerHTML = st.fav.length ? st.fav.map(k => {
     const p = byKey(k); if (!p) return `<div class="prod"><strong>Producto retirado</strong><button class="btn" data-unfav="${esc(k)}">Quitar</button></div>`;
     const q = st.list[k] || 0, c = cheapestNow(p.i);
-    return `<div class="prod${q ? ' in' : ''}"><button class="prod-b" data-tap="${esc(k)}" aria-label="Añadir ${esc(p.name)} a la lista">${img(p)}<strong>${esc(p.name)}</strong><span class="chip">${esc(STORE[p.store].name)}</span><span class="pr">${c ? eur(c.price) + (c.store !== p.store ? ' en ' + esc(STORE[c.store].name) : '') : 'No está en tus súpers'}</span></button>${q ? `<span class="badge">${q}</span>` : ''}${editing ? `<button class="btn" data-unfav="${esc(k)}">Quitar</button>` : ''}</div>`;
+    return `<div class="prod${q ? ' in' : ''}"><button class="prod-b" data-tap="${esc(k)}" aria-label="Añadir ${esc(p.name)} a la lista">${img(p)}<strong>${esc(p.name)}</strong>${storeChip(p.store)}<span class="pr">${c ? eur(c.price) + (c.store !== p.store ? ' en ' + esc(STORE[c.store].name) : '') : 'No está en tus súpers'}</span></button>${q ? `<span class="badge">${q}</span>` : ''}${editing ? `<button class="btn" data-unfav="${esc(k)}">Quitar</button>` : ''}</div>`;
   }).join('') : '<p class="empty">Tu armario está vacío. Ve a <a href="#buscar">Buscar</a> y guarda tus productos de siempre con ☆.</p>';
   $('editbtn').textContent = editing ? 'Listo' : 'Editar'; $('editbtn').setAttribute('aria-pressed', editing);
 }
 function resultRow(p, compact) {
   const fav = st.fav.includes(p.key), pr = p.promo ? `<span class="tag">${esc(p.promo)}</span>` : '';
-  return `<div class="r">${img(p)}<div><div class="n">${esc(p.name)}</div><div class="m"><span class="chip">${esc(STORE[p.store].name)}</span> ${esc(p.size ? p.size + ' ' + (UNIT[p.unit] || p.unit) : '')}${pr}</div></div><div class="p"><b>${eur(p.price)}</b><small>${esc(ppu(p))}</small></div></div>` +
+  return `<div class="r">${img(p)}<div><div class="n">${esc(p.name)}</div>${p.prev && p.prev > p.price ? `<div class="was">Antes ${eur(p.prev)}</div>` : ''}<div class="m">${storeChip(p.store)} ${esc(p.size ? p.size + ' ' + (UNIT[p.unit] || p.unit) : '')}${pr}</div></div><div class="p"><b>${eur(p.price)}</b><small>${esc(ppu(p))}</small></div></div>` +
     (compact ? '' : `<div class="ra"><button data-fav="${esc(p.key)}" aria-pressed="${fav}">${fav ? '★ En el armario' : '☆ Al armario'}</button><button data-add="${esc(p.key)}">+ Lista</button><button data-cmp="${p.i}" aria-expanded="${openCmp === p.i}">Comparar</button></div>`);
 }
 function renderResults() {
@@ -144,11 +159,27 @@ function renderResults() {
     return h + '</li>';
   }).join('') : '<li class="empty">Sin resultados en tus súpers. Prueba con otras palabras o marca la casilla de arriba.</li>';
 }
+function renderOffers() {
+  const S = sel().length ? sel() : C.stores.filter(s => s.available).map(s => s.id);
+  const f = st.offStore && S.includes(st.offStore) ? [st.offStore] : S, words = norm($('oq').value.trim()).split(/\s+/).filter(Boolean);
+  $('ofs').innerHTML = [`<button data-ofs="" aria-pressed="${f.length === S.length}">Todos</button>`, ...S.map(id => `<button data-ofs="${esc(id)}" aria-pressed="${f.length === 1 && f[0] === id}" style="--c:${(STYLE[id] || ['#555'])[0]}">${esc(STORE[id].name)}</button>`)].join('');
+  const F = new Set(f), list = [];
+  for (let i = 0; i < C.p.length; i++) {
+    if (!F.has(C.p[i][0]) || (words.length && !words.every(w => SEARCH[i].includes(w)))) continue;
+    const p = P(i), o = offerOf(p); if (o) list.push([o.pct, p]);
+  }
+  list.sort((a, b) => b[0] - a[0] || a[1].price - b[1].price);
+  $('offers').innerHTML = list.length ? list.slice(0, 60).map(([, p]) => {
+    const fav = st.fav.includes(p.key), q = st.list[p.key] || 0;
+    return `<div class="prod deal${q ? ' in' : ''}">${img(p)}<strong>${esc(p.name)}</strong>${storeChip(p.store)}<span class="pr"><b>${eur(p.price)}</b>${p.prev && p.prev > p.price ? ` <s>${eur(p.prev)}</s>` : ''}</span>${p.promo && !parsePromo(p.promo) && !/rebajado/i.test(p.promo) ? `<small class="mute">${esc(p.promo)}</small>` : ''}<div class="ra"><button data-fav="${esc(p.key)}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar del armario' : 'Guardar en el armario'}">${fav ? '★' : '☆'}</button><button data-add="${esc(p.key)}">+ Lista${q ? ' (' + q + ')' : ''}</button></div></div>`;
+  }).join('') : '<p class="empty">Hoy no hay ofertas ni bajadas de precio en estos súpers. Aquí verás las promociones (3x2, 2ª unidad…) y los productos que han bajado de precio respecto a días anteriores. Se actualiza cada mañana.</p>';
+  $('offn').textContent = list.length ? `${list.length.toLocaleString('es-ES')} productos en oferta` : '';
+}
 function renderList() {
   const e = Object.entries(st.list).filter(([, q]) => q > 0);
   $('items').innerHTML = e.length ? e.map(([k, q]) => {
     const p = byKey(k); if (!p) return '';
-    return `<li>${img(p)}<span>${esc(p.name)}<small>${esc(STORE[p.store].name)} · ${eur(p.price)}</small></span><span class="ctl"><span class="qty"><button data-dec="${esc(k)}" aria-label="Quitar uno">−</button><span>${q}</span><button data-inc="${esc(k)}" aria-label="Añadir uno">+</button></span><button class="x" data-del="${esc(k)}" aria-label="Eliminar">×</button></span>${st.maxSave ? `<label class="lock"><input type="checkbox" data-lock="${esc(k)}" ${st.lock[k] ? 'checked' : ''}> Solo esta marca, no me la cambies</label>` : ''}</li>`;
+    return `<li>${img(p)}<span>${esc(p.name)}<small>${storeChip(p.store)} ${eur(p.price)}</small></span><span class="ctl"><span class="qty"><button data-dec="${esc(k)}" aria-label="Quitar uno">−</button><span>${q}</span><button data-inc="${esc(k)}" aria-label="Añadir uno">+</button></span><button class="x" data-del="${esc(k)}" aria-label="Eliminar">×</button></span>${st.maxSave ? `<label class="lock"><input type="checkbox" data-lock="${esc(k)}" ${st.lock[k] ? 'checked' : ''}> Solo esta marca, no me la cambies</label>` : ''}</li>`;
   }).join('') : '<li class="empty">Tu lista está vacía. Pulsa productos en <a href="#armario">tu armario</a>.</li>';
   $('maxs').innerHTML = sel().map((s, i) => i + 1).map(n => `<button aria-pressed="${st.max === n}" data-m="${n}">${n}</button>`).join('');
   $('pen').value = st.pen; $('penv').textContent = eur(st.pen);
@@ -173,7 +204,7 @@ function renderTicket() {
   if (prom > .004) h += `<div class="meta">Las ofertas aportan ${eur(prom)} de ahorro.</div>`;
   const groups = R.A.map(s => ({s, it: r.asg.filter(a => a.s === s)})).filter(g => g.it.length).map(g => ({...g, sub: g.it.reduce((a, x) => a + x.cost, 0)})).sort((a, b) => b.sub - a.sub);
   for (const g of groups) {
-    h += `<div class="store"><div class="sh"><span>${esc(STORE[g.s].name)}</span><span>${eur(g.sub)}</span></div>`;
+    h += `<div class="store" style="--c:${(STYLE[g.s] || ['#555'])[0]}"><div class="sh"><span>${storeChip(g.s)}</span><span>${eur(g.sub)}</span></div>`;
     for (const a of g.it) {
       const p = P(a.i), f = byKey(a.k);
       h += `<div class="ln"><span>${a.q} × ${esc(p.name)}${a.promo ? `<span class="tag">${plabel(a.promo)}</span>` : ''}</span><span class="p">${a.full - a.cost > .004 ? `<s>${eur(a.full)}</s>` : ''}${eur(a.cost)}</span>`;
@@ -192,7 +223,7 @@ function renderTicket() {
   if (R.A.length > 1) h += '<div class="bars"><h3>Si lo compras todo en un solo súper</h3>' + singles.sort((a, b) => (a.miss - b.miss) || (a.tot - b.tot)).map(x => `<div class="bar"><span>${esc(STORE[x.s].name)}</span><i class="${x === ref ? 'best' : ''}" style="width:${(x.tot / mx * 100).toFixed(1)}%"></i><b>${eur(x.tot)}</b>${x.miss ? `<em>${x.miss > 1 ? `Le faltan ${x.miss} productos` : 'Le falta 1 producto'}</em>` : ''}</div>`).join('') + '</div>';
   t.innerHTML = h;
 }
-function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderList(); renderTicket(); if (!$('v-buscar').hidden) renderResults(); save(); }
+function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderList(); renderTicket(); if (!$('v-buscar').hidden) renderResults(); if (!$('v-ofertas').hidden) renderOffers(); save(); }
 
 /* ---------- eventos ---------- */
 let tt; const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1400); };
@@ -209,6 +240,7 @@ document.addEventListener('click', e => {
   else if (d.dec) { if (--st.list[d.dec] <= 0) delete st.list[d.dec]; }
   else if (d.del) delete st.list[d.del];
   else if (d.m) st.max = st.maxPref = +d.m;
+  else if (d.ofs != null) { st.offStore = d.ofs; track('ofertas/filtro', 'Filtro de ofertas'); }
   else if (d.ms) { st.maxSave = true; track('maximo-ahorro/on', 'Máximo ahorro'); }
   else if (d.addk) addList(d.addk, +d.n);
   else if (b.id === 'editbtn') editing = !editing;
@@ -226,12 +258,14 @@ document.addEventListener('change', e => {
   render();
 });
 $('pen').addEventListener('input', e => { st.pen = +e.target.value; render(); });
+$('oq').addEventListener('input', debounce(() => renderOffers(), 150));
 let qt; $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); trackSearch(norm($('q').value.trim())); });
 
-const VIEWS = ['supers', 'armario', 'buscar', 'lista'];
+const VIEWS = ['supers', 'armario', 'ofertas', 'buscar', 'lista'];
 function route() {
   let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = C && !sel().length ? 'supers' : 'armario';
   for (const k of VIEWS) { $('v-' + k).hidden = k !== v; const a = $('t-' + k); k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  if (v === 'ofertas') renderOffers();
   if (v === 'buscar') { renderResults(); setTimeout(() => $('q').focus(), 50); }
   track('/' + v, document.title + ' · ' + v, false);
   window.scrollTo(0, 0);

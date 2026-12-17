@@ -96,6 +96,18 @@ def size_ok(a, b) -> bool:
     return 0.85 <= r <= 1.18
 
 
+def previous_prices(src: Path, store: str, today: str) -> dict[str, float]:
+    """Último precio conocido de cada producto en un día anterior (data/history), para detectar bajadas."""
+    hist = src.parent / "history"
+    days = sorted(d.name for d in hist.glob("*") if d.is_dir() and d.name < today and (d / f"{store}.csv.gz").exists())
+    if not days:
+        return {}
+    import csv
+    import gzip
+    with gzip.open(hist / days[-1] / f"{store}.csv.gz", "rt", encoding="utf-8") as fh:
+        return {r["store_product_id"]: float(r["price"]) for r in csv.DictReader(fh) if r.get("price")}
+
+
 def build(src: Path, out: Path):
     rows = []
     meta_stores = {}
@@ -104,6 +116,16 @@ def build(src: Path, out: Path):
         if not f.exists():
             continue
         data = [r for r in json.loads(f.read_text(encoding="utf-8")) if r.get("price")]
+        today = max((r.get("scraped_at") or "")[:10] for r in data) if data else ""
+        prev = previous_prices(src, sid, today)
+        drops = 0
+        for r in data:  # bajada de precio respecto al último día guardado: se muestra como oferta
+            old = prev.get(str(r["store_product_id"]))
+            if old and r["price"] < old * 0.99 and not r.get("previous_price"):
+                r["previous_price"], r["promo"] = old, r.get("promo") or "Ha bajado de precio"
+                drops += 1
+        if drops:
+            print(f"{sid}: {drops} bajadas de precio respecto al día anterior")
         meta_stores[sid] = {"n": len(data), "updated": max((r.get("scraped_at") or "" for r in data), default="")}
         rows += data
 

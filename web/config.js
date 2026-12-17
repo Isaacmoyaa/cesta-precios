@@ -8,6 +8,10 @@ window.CESTA_CONFIG = {
   // "https://formspree.io/f/xxxxxxx"). Si se deja vacío, se abre el correo con el mensaje preparado.
   feedbackEndpoint: "",
 
+  // Logos oficiales de cada súper, SOLO cuando la cadena haya dado permiso para usarlos.
+  // Sube la imagen a web/logos/ y pon la ruta, por ejemplo: mercadona: "logos/mercadona.svg"
+  logos: {},
+
   // Datos del responsable de la web, obligatorios en el aviso legal y la política de privacidad.
   owner: {
     name: "",      // nombre y apellidos, o razón social
