@@ -24,7 +24,7 @@ BASE = "https://compraonline.condis.es"
 CAT_RE = re.compile(r"^https://compraonline\.condis\.es/[^<>\s]+/c/[^/<>\s]+/es_ES$")
 PRICE_RE = re.compile(r"(\d+,\d{2})\s*€\s*(\d+,\d{2})\s*€\s*/\s*(Kilo|Litro|Unidad|Docena)", re.I)
 BEFORE_RE = re.compile(r"Antes\s*(\d+,\d{2})\s*€", re.I)
-PROMO_RE = re.compile(r"(Segunda Unidad\s*\d+\s*%|2ªu\s*\d+\s*%[^A-Z]*?(?=\s|$)|\d+\s*[xX]\s*\d+|Dto\s*[\d.,]+\s*€[^A-Z]*?unidad|3ª\s*unidad[^A-Z]*?%)")
+PROMO_RE = re.compile(r"(Segunda Unidad\s*\d+\s*%|2ªu\s*\d+\s*%|\d+\s*[xX]\s*\d+|Dto\s*[\d.,]+\s*€[^A-Z]*?unidad|3ª\s*unidad[^A-Z]*?%)")
 UNIT = {"kilo": "kg", "litro": "l", "unidad": "ud", "docena": "docena"}
 MAX_PAGES = 30
 
