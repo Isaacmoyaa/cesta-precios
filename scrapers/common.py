@@ -17,8 +17,8 @@ from urllib3.util.retry import Retry
 log = logging.getLogger("cesta")
 
 USER_AGENT = (
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0 Safari/537.36 cesta-precios/0.1 (comparador personal)"
+    "Mozilla/5.0 (compatible; cesta-precios/0.2; comparador de precios; "
+    "+https://isaacmoyaa.github.io/cesta-precios/; estalviinteligent@gmail.com)"
 )
 
 

@@ -10,7 +10,7 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Dia | ⛔ En pausa | Su API bloquea el acceso automático (Akamai). No se salta esa protección: hace falta permiso o un acuerdo de datos con Dia |
 | Alcampo | ⛔ En pausa | Su robots.txt lo permite, pero responde con un desafío anti-robots a los servidores de GitHub. Scraper listo (`python run.py alcampo`) |
 | Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
-| Carrefour | ⏳ Pendiente | carrefour.es (tiene protección anti-bots) |
+| Carrefour | ✅ Con permiso de la cadena | API de listados por categorías (`/cloud-api/plp-food-papi`), con precio tachado y promociones |
 | Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
 
 ## Puesta en marcha

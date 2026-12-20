@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scrapers import bonpreu, dia, mercadona
+from scrapers import bonpreu, carrefour, dia, mercadona
 from scrapers.common import parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
@@ -56,6 +56,24 @@ class Bonpreu(unittest.TestCase):
         self.assertEqual((p.store_product_id, p.price, p.price_per_unit, p.reference_unit), ("23882", 4.98, 0.83, "l"))
         self.assertEqual((p.size, p.size_unit, p.brand), (6.0, "l", "Bonpreu"))
         self.assertEqual(p.category, "Làctics i ous")
+
+
+class Carrefour(unittest.TestCase):
+    def test_plp(self):
+        data = json.loads((FIX / "carrefour_plp.json").read_text(encoding="utf-8"))
+        melon, cola = [carrefour.normalize(it, "Frutas") for it in data["results"]["items"]]
+        self.assertEqual((melon.price, melon.previous_price, melon.price_per_unit, melon.reference_unit), (5.67, 6.45, 1.89, "kg"))
+        self.assertEqual((melon.promo, melon.brand, melon.store_product_id), ("Super Precio", "Carrefour", "prod231537"))
+        self.assertIsNone(cola.previous_price)  # tachado igual al precio: no es rebaja
+        self.assertEqual(cola.promo, "3x2")
+
+    def test_leaf_categories(self):
+        xml = "".join(f"<url><loc>https://www.carrefour.es{u}</loc></url>" for u in [
+            "/supermercado/frescos/frutas/cat220006/c", "/supermercado/frescos/frutas/sandias-y-melones/cat370013/c",
+            "/supermercado/frescos/frutas/uvas/cat220013/c", "/supermercado/bebidas/cat20003/c"])
+        self.assertEqual(carrefour.leaf_categories(xml), [
+            "/supermercado/bebidas/cat20003/c", "/supermercado/frescos/frutas/sandias-y-melones/cat370013/c",
+            "/supermercado/frescos/frutas/uvas/cat220013/c"])
 
 
 if __name__ == "__main__":

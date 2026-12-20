@@ -141,9 +141,26 @@ def build(src: Path, out: Path):
         if r.get("ean"):
             by_ean[r["ean"]].append(i)
 
+    # mismo producto de marca de fabricante en otra cadena sin EAN (Carrefour, Dia...):
+    # misma marca, mismas palabras y mismo formato (±3 %)
+    def brand_key(r, ts):
+        b = strip_accents((r.get("brand") or "").lower()).strip()
+        if not b or set(re.findall(r"[a-z0-9]+", b)) & OWN_BRANDS or not ts or not r.get("size"):
+            return None
+        return (b, ts, r.get("reference_unit") or "")
+    by_brand = defaultdict(list)
+    for i, r in enumerate(rows):
+        k = brand_key(r, toks[i])
+        if k:
+            by_brand[k].append(i)
+
     same, alt = {}, {}
     for i, r in enumerate(rows):
         s = [j for j in by_ean.get(r.get("ean"), []) if j != i and rows[j]["store"] != r["store"]] if r.get("ean") else []
+        k = brand_key(r, toks[i])
+        if k:
+            s += [j for j in by_brand[k] if j != i and j not in s and rows[j]["store"] != r["store"]
+                  and abs(rows[j]["size"] / r["size"] - 1) <= 0.03]
         if s:
             same[i] = s
         ti = toks[i]
