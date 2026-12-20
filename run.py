@@ -19,7 +19,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from scrapers import bonpreu, carrefour, dia, mercadona
+from scrapers import bonpreu, carrefour, condis, dia, mercadona
 from scrapers.common import Product, save_json
 
 DATA = Path(__file__).parent / "data"
@@ -29,11 +29,12 @@ SCRAPERS = {
     "bonpreu": lambda a: bonpreu.scrape("bonpreu"),
     "alcampo": lambda a: bonpreu.scrape("alcampo"),
     "carrefour": lambda a: carrefour.scrape(),
+    "condis": lambda a: condis.scrape(),
 }
 # Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
 # expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
-DEFAULT = ["mercadona", "carrefour"]  # Carrefour: con permiso de la cadena (dic. 2026)
-MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000, "carrefour": 2000}  # por debajo, algo ha fallado: no se sobrescribe
+DEFAULT = ["mercadona", "carrefour", "condis"]  # Carrefour: con permiso de la cadena (dic. 2026)
+MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000, "carrefour": 2000, "condis": 500}  # por debajo, algo ha fallado: no se sobrescribe
 
 
 def write_history(store: str, products: list[Product]):

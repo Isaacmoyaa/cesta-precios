@@ -18,11 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STORES = [  # orden en la web; las que no tienen datos aparecen como "próximamente"
-    ("mercadona", "Mercadona"), ("dia", "Dia"), ("bonpreu", "Bonpreu-Esclat"), ("alcampo", "Alcampo"),
-    ("carrefour", "Carrefour"), ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
+    ("mercadona", "Mercadona"), ("carrefour", "Carrefour"), ("condis", "Condis"), ("dia", "Dia"),
+    ("bonpreu", "Bonpreu-Esclat"), ("alcampo", "Alcampo"), ("consum", "Consum"),
+    ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
 ]
 OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
-              "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "milbona", "plusfresc", "lactea", "al", "punto"}
+              "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "condis", "consum", "milbona", "plusfresc", "lactea", "al", "punto"}
 STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
         "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
         "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb"}

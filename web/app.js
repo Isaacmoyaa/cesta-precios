@@ -48,7 +48,7 @@ const sel = () => st.stores.filter(s => STORE[s]?.available);
 function parsePromo(t) {
   if (!t) return null; let m;
   if ((m = t.match(/(\d+)\s*x\s*(\d+)/i)) && +m[1] > +m[2]) return {t: 'nxm', n: +m[1], m: +m[2]};
-  if ((m = t.match(/2\s*[ªa]?\s*(?:ud|unidad)\D*(\d+)\s*%/i))) return {t: 'seg', d: m[1] / 100};
+  if ((m = t.match(/(?:2\s*[ªa]?\s*(?:ud|unidad|u)\b|segunda\s+unidad)\D*(\d+)\s*%/i))) return {t: 'seg', d: m[1] / 100};
   if ((m = t.match(/-\s*(\d+)\s*%/))) return {t: 'pct', d: m[1] / 100};
   return null;
 }

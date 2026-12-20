@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scrapers import bonpreu, carrefour, dia, mercadona
+from scrapers import bonpreu, carrefour, condis, dia, mercadona
 from scrapers.common import parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
@@ -74,6 +74,19 @@ class Carrefour(unittest.TestCase):
         self.assertEqual(carrefour.leaf_categories(xml), [
             "/supermercado/bebidas/cat20003/c", "/supermercado/frescos/frutas/sandias-y-melones/cat370013/c",
             "/supermercado/frescos/frutas/uvas/cat220013/c"])
+
+
+class Condis(unittest.TestCase):
+    def test_cards(self):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup((FIX / "condis_category.html").read_text(encoding="utf-8"), "html.parser")
+        q, paleta, cerveza = condis.from_cards(soup, "Ofertas")
+        self.assertEqual((q.store_product_id, q.price, q.previous_price, q.price_per_unit, q.reference_unit),
+                         ("123456", 1.94, 1.95, 7.76, "kg"))
+        self.assertEqual(q.promo, "Segunda Unidad 50%")
+        self.assertEqual(q.name, "Quinoa sos 250 g")
+        self.assertEqual(paleta.promo, "2ªu 70%")
+        self.assertEqual((cerveza.price, cerveza.reference_unit, cerveza.size), (1.89, "l", 0.5))
 
 
 if __name__ == "__main__":

@@ -38,6 +38,26 @@ class JSONFetcher:
     def __exit__(self, *exc):
         self.s.close()
 
+    def get_text(self, url: str) -> str | None:
+        """Como get(), pero devuelve el HTML/XML en texto (mismas reglas de robots.txt y bloqueos)."""
+        if self.blocked:
+            return None
+        if not self.robots.can_fetch(USER_AGENT, url):
+            log.error("%s no está permitido por el robots.txt de la web. Se detiene esta cadena.", url)
+            self.blocked = True
+            return None
+        try:
+            r = self.s.get(url, timeout=30, headers={"Accept": "text/html,application/xml;q=0.9,*/*;q=0.8"})
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s: %s", url, e)
+            return None
+        if r.status_code in BLOCK_CODES:
+            log.error("%s responde HTTP %s (protección anti-robots). No se intenta saltar: se detiene esta cadena.",
+                      self.home, r.status_code)
+            self.blocked = True
+            return None
+        return r.text if r.status_code == 200 else None
+
     def get(self, url: str):
         if self.blocked:
             return None
