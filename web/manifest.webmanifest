@@ -2,7 +2,7 @@
   "name": "Cesta al mínimo",
   "short_name": "Cesta",
   "description": "Compara precios de supermercados y reparte tu lista para pagar lo mínimo.",
-  "start_url": "./#armario",
+  "start_url": "./#lista",
   "display": "standalone",
   "background_color": "#f3f1ec",
   "theme_color": "#16181a",

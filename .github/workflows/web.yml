@@ -9,6 +9,7 @@ on:
       - "web/**"
       - "build_web_data.py"
       - "brands.py"
+      - "genericos.py"
       - "data/folletos/**"
       - ".github/workflows/web.yml"
   workflow_dispatch:
@@ -30,6 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: node --test tests/motor.test.js
       - run: python build_web_data.py
       - uses: actions/upload-pages-artifact@v3
         with:

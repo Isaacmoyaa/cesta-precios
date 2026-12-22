@@ -161,7 +161,7 @@
   {"name": "Aguacate", "brand": null, "size": 1.0, "unit": "kg", "price": 4.99, "page": 43},
   {"name": "Mango, bandeja de 2", "brand": null, "size": 2.0, "unit": "ud", "price": 2.69, "page": 43},
   {"name": "Pitahaya amarilla (pieza)", "brand": null, "size": 1.0, "unit": "ud", "price": 3.69, "page": 43},
-  {"name": "Entrecot de ternera sin hueso, bandeja", "brand": "Bonpreu de l'Era", "size": 1.0, "unit": "kg", "price": 28.99, "page": 44},
+  {"name": "Entrecot de ternera sin hueso", "brand": "Bonpreu de l'Era", "size": 1.0, "unit": "kg", "price": 28.99, "page": 44},
   {"name": "Pollo de payés de pluma roja", "brand": "Bonpreu", "size": 1.0, "unit": "kg", "price": 7.49, "page": 44},
   {"name": "Preparado de cerdo y ternera, bandeja", "brand": null, "size": 0.5, "unit": "kg", "price": 4.75, "page": 46},
   {"name": "Solomillo de cerdo al vacío", "brand": null, "size": 1.0, "unit": "kg", "price": 8.25, "page": 46},

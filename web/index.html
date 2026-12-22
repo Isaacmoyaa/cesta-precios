@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="band head">
@@ -19,24 +19,24 @@
   <p class="status" id="status">Cargando precios…</p>
 </header>
 <nav class="tabs band" aria-label="Secciones">
+  <a href="#lista" id="t-lista">Lista <b id="cnt" hidden></b></a>
   <a href="#supers" id="t-supers">Mis súpers</a>
-  <a href="#armario" id="t-armario">Mi armario</a>
   <a href="#ofertas" id="t-ofertas">Ofertas</a>
   <a href="#buscar" id="t-buscar">Buscar</a>
-  <a href="#lista" id="t-lista">Lista <b id="cnt" hidden></b></a>
+  <a href="#armario" id="t-armario">Mi armario</a>
 </nav>
 <main class="band">
   <p class="news" id="news" hidden></p>
   <section id="v-supers" hidden>
     <h1>¿Dónde sueles comprar?</h1>
-    <p class="sub">Elige los supermercados que te pillan bien. Solo usaremos estos para buscar productos y repartir tu lista.</p>
+    <p class="sub">Elige los supermercados que te pillan bien. Compararemos tu lista solo en estos.</p>
     <div class="stores" id="stores"></div>
-    <div class="row"><a class="btn dark" href="#armario" id="go-armario">Continuar</a></div>
+    <div class="row"><a class="btn dark" href="#lista" id="go-lista">Hacer mi lista</a></div>
   </section>
 
   <section id="v-armario" hidden>
     <div class="top">
-      <div><h1>Mi armario</h1><p class="sub">Tus productos de siempre. Pulsa uno para añadirlo a la lista.</p></div>
+      <div><h1>Mi armario</h1><p class="sub">Tus productos de siempre, con su marca. Pulsa uno para añadirlo a la lista.</p></div>
       <div class="row"><button class="btn" id="editbtn" aria-pressed="false">Editar</button><a class="btn" href="#buscar">Añadir productos</a></div>
     </div>
     <div class="shelf" id="shelf"></div>
@@ -59,17 +59,25 @@
   </section>
 
   <section id="v-lista" class="grid" hidden>
-    <div class="card">
-      <h2>Mi lista</h2>
-      <label class="switch" id="sw"><span><strong>Máximo ahorro</strong><small id="swtxt"></small></span><input type="checkbox" id="maxsave" aria-label="Máximo ahorro"></label>
-      <ul class="items" id="items"></ul>
-      <label class="l">Máximo de supermercados a visitar</label>
-      <div class="seg" id="maxs"></div>
-      <label class="l" for="pen">¿Cuánto te cuesta ir a un súper más? <span id="penv"></span></label>
-      <input type="range" id="pen" min="0" max="5" step="0.5">
-      <div class="row"><a class="btn" href="#armario">Añadir desde el armario</a><button class="btn" id="clear">Vaciar lista</button></div>
+    <div class="col">
+      <h1>Lista de la compra</h1>
+      <p class="sub" id="lsub">Escribe lo que necesitas, sin marcas. Buscamos dónde te sale más barato.</p>
+      <form class="add" id="addform">
+        <textarea id="add" rows="1" maxlength="4000" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Añadir productos a la lista" placeholder="leche entera, huevos…"></textarea>
+        <button class="btn dark" type="submit">Añadir</button>
+      </form>
+      <div class="chips" id="sug" aria-label="Sugerencias"></div>
+      <details class="pick" id="pick"><summary><span>Elegir por secciones</span></summary><div class="chips scroll" id="pgroups"></div><div class="chips" id="pitems"></div></details>
+      <details class="pick" id="where"><summary><span>Comparar en</span><span class="badges" id="lsel"></span></summary><div class="chips" id="lstores"></div></details>
+      <ul class="gl" id="items"></ul>
+      <label class="switch" id="sw" hidden><span><strong>Máximo ahorro</strong><small id="swtxt"></small></span><input type="checkbox" id="maxsave" aria-label="Máximo ahorro"></label>
+      <div class="row" id="lact" hidden><button class="btn" id="clear">Vaciar lista</button></div>
     </div>
-    <div class="res"><div class="ticket" id="ticket"></div></div>
+    <div class="res" id="reparto">
+      <div class="ticket" id="ticket"></div>
+      <div class="adj" id="adj" hidden><label for="pen">Mándame a otro súper solo si ahorro al menos <b id="penv"></b></label><input type="range" id="pen" min="0" max="10" step="0.5"></div>
+    </div>
+    <button class="lbar" id="lbar" hidden></button>
   </section>
 </main>
 <footer class="band note foot">
@@ -93,7 +101,8 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="config.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="motor.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

@@ -51,10 +51,19 @@ Cada folleto es un archivo en `data/folletos/<cadena>-<fecha de inicio>.json`:
 
 Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvil como app). Cada ejecución diaria genera `web/data/catalog.json` y la publica en GitHub Pages: `https://<tu-usuario>.github.io/<repositorio>/`.
 
+- **Lista**: se escribe lo que hace falta sin marcas («leche entera, 6 huevos, 2 kg de patatas», también en catalán, pegado de otra app o dictado). La web busca lo más barato de cada súper, enseña la comparativa y reparte la compra: qué comprar en cada uno yendo a 1, 2 o 3 súpers, cuánto se ahorra y cuál compensa.
 - **Mis súpers**: el usuario elige en qué cadenas compra; todo lo demás se limita a ellas.
 - **Buscar**: precios y precio por kilo/litro en sus súpers, con botón *Comparar* (mismo producto en otras cadenas y alternativas parecidas).
-- **Mi armario**: sus productos de siempre, con foto; un toque los añade a la lista.
-- **Lista**: reparto óptimo entre sus súpers con máximo de tiendas, coste de ir a una más, ofertas y *Máximo ahorro* (con opción de bloquear la marca de un producto).
+- **Mi armario**: sus productos de siempre, con su marca; un toque los añade a la lista. Con *Máximo ahorro* se comparan con los de cualquier marca.
+
+### Productos genéricos
+
+`genericos.py` tiene una tabla con unos 430 productos sin marca (leche entera, huevos, arroz…). Cada fila dice qué cantidad se compra normalmente, qué palabras debe tener el nombre, cuáles no, y cómo lo llama la gente. `build_web_data.py` la usa para saber qué productos de cada cadena valen para cada genérico, y `web/motor.js` hace el resto en el móvil: entender lo escrito, elegir y repartir.
+
+- **Si la web elige un producto equivocado**, se añade una palabra a la columna «excluye» de su fila y un caso en `tests/test_genericos.py`.
+- Lo que no está en la tabla se busca por texto en todos los nombres («queso azul», «champú anticaspa»).
+- Dentro de un súper, llevarse más cantidad por casi el mismo precio cuenta a favor; entre súpers se compara lo que se paga de verdad.
+- Primero se intenta comprar todo; después, el menor precio. Ir a un súper más solo se recomienda si ahorra más de 1 € (se cambia en la propia lista).
 
 Las equivalencias las calcula `build_web_data.py`: mismo EAN, o misma marca + mismas palabras + mismo formato = mismo producto; nombre parecido + formato parecido = alternativa. Las marcas se reconocen con `brands.py`.
 
@@ -80,6 +89,7 @@ pip install -r requirements.txt
 python run.py mercadona --details   # o: python run.py  (todas)
 python build_db.py                  # crea data/cesta.db (SQLite)
 python -m unittest discover -s tests
+node --test tests/motor.test.js     # el motor de la lista
 ```
 
 ## Datos que genera
@@ -122,7 +132,8 @@ WHERE a.day = date('now','-7 day') AND b.day = date('now') AND b.price > a.price
 
 1. Revisar el registro de la primera ejecución de las cadenas nuevas.
 2. Lectura automática de los folletos cada semana. El de Bonpreu-Esclat lleva el texto en la página (se puede leer sin IA); los de Consum y Caprabo hay que leerlos mirando la página.
-3. Emparejar marcas propias entre cadenas con IA (nombre + formato), guardando la equivalencia en una tabla `matches`.
+3. Preferencias de marca en la lista genérica («leche entera, pero de Hacendado»).
+4. Revisar con los datos de las cadenas nuevas que cada genérico elige el producto correcto (`genericos.py`).
 
 ## Uso responsable
 

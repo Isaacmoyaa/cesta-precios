@@ -1,0 +1,90 @@
+"""El diccionario de productos genéricos: que "leche entera" sea leche entera y no leche en polvo."""
+import unittest
+
+import build_web_data as B
+import genericos
+
+#  cadena | nombre | cantidad | unidad | categoría | genérico esperado ("—" = ninguno de los que se comprueban)
+CASOS = """
+mercadona | Leche entera Hacendado | 1 | l | Leche y bebidas vegetales | leche-entera
+mercadona | Leche entera sin lactosa Hacendado | 1 | l | Leche y bebidas vegetales | leche-sin-lactosa
+mercadona | Leche en polvo desnatada Hacendado | 0.4 | kg | Leche y bebidas vegetales | —
+mercadona | Leche corporal Deliplus | 0.4 | l | Cuidado corporal | crema-corporal
+carrefour | Leche semidesnatada Carrefour Classic pack de 6 briks de 1 l | 6 | l | Lácteos | leche-semidesnatada
+mercadona | Huevos grandes L | 12 | ud | Huevos | huevos
+mercadona | Huevos de codorniz | 12 | ud | Huevos | —
+mercadona | Aguacate | 0.2 | kg | Fruta | aguacates
+condis | Agua condis mineral 8 l | 8 | l | Aguas y gaseosas | agua-mineral
+mercadona | Agua micelar Deliplus | 0.4 | l | Cuidado facial | —
+condis | Fanta naranja 2 l pack 2 unidades | 4 | l | Refrescos | refresco-de-naranja
+condis | Tomate frito condis brik 400 g | 0.4 | kg | Conservas vegetales | tomate-frito
+mercadona | Tomate pera | 1 | kg | Verdura | tomates
+condis | Panceta de cerdo adobada | 0.4 | kg | Carnes | —
+mercadona | Barra de pan | 0.25 | kg | Pan de horno | barra-de-pan
+mercadona | Arroz redondo Hacendado | 1 | kg | Arroz | arroz
+mercadona | Arroz tres delicias Hacendado ultracongelado | 1 | kg | Arroz y pasta | arroz-tres-delicias
+carrefour | Champiñón entero Carrefour 300 g | 0.3 | kg | Verduras y hortalizas | champinones
+condis | Champiñones enteros lata 355 g | 0.355 | kg | Conservas vegetales | champinones-en-lata
+plusfresc | Llet sencera LLET NOSTRA ampolla 1,5 l | 1.5 | l | Làctics | leche-entera
+plusfresc | Pit de pollastre filetejat | 1 | kg | Carn | pechuga-de-pollo
+plusfresc | Oli d'oliva verge extra BORGES 1 l | 1 | l | Oli | aceite-de-oliva-virgen-extra
+plusfresc | Paper higiènic PLUSFRESC 12 rotlles | 12 | ud | Drogueria | papel-higienico
+lasirena | Guisantes finos 1 kg | 1 | kg | Verdura | guisantes-congelados
+""".strip().splitlines()
+
+
+def fila(store, name, size, unit, cat, price=1.0, **k):
+    return {"store": store, "name": name, "price": price, "size": size, "size_unit": unit, "category": cat, **k}
+
+
+def clasifica(rows):
+    gens, _ = genericos.clasificar(rows, [""] * len(rows), B.plain, B.strip_brand, B.CA_ES, B.CATALAN)
+    de = {i: {} for i in range(len(rows))}
+    for g in gens:
+        for i, medida, granel in g["p"]:
+            de[i][g["id"]] = (medida, granel)
+    return de
+
+
+class Genericos(unittest.TestCase):
+    def test_cada_producto_en_su_generico(self):
+        casos = [[x.strip() for x in c.split("|")] for c in CASOS]
+        de = clasifica([fila(s, n, float(z), u, c) for s, n, z, u, c, _ in casos])
+        for i, c in enumerate(casos):
+            with self.subTest(c[1]):
+                self.assertEqual(list(de[i]) or ["—"], [c[5]])
+
+    def test_cantidades(self):
+        de = clasifica([
+            fila("mercadona", "Café en cápsula extra fuerte Hacendado", 0.104, "kg", "Café", 3.8, price_per_unit=0.19, reference_unit="ud"),
+            fila("mercadona", "Detergente ropa Ariel Pods en cápsulas", 0.46, "kg", "Detergente y suavizante ropa", 6.9, price_per_unit=0.36, reference_unit="ud"),
+            fila("caprabo", "Gambón 20-30 piezas", 1, "kg", ""), fila("carrefour", "Manzana golden granel 1 kg aprox", 1, "kg", "Frutas"),
+            fila("condis", "Zanahoria condis bolsa 1 kg", 1, "kg", "Verduras y hortalizas"), fila("mercadona", "Papel higiénico doble hoja Bosque Verde", 1, "ud", "Papel higiénico", 2.45, price_per_unit=0.204, reference_unit="ud")])
+        self.assertEqual(de[0]["cafe-en-capsulas"], (20.0, False))
+        self.assertEqual(de[1]["detergente-para-lavadora"], (19.0, False))
+        self.assertEqual(de[2]["gambas-o-langostinos"], (1.0, True))   # a precio por kilo: se paga lo que se pesa
+        self.assertEqual(de[3]["manzanas"], (1.0, True))
+        self.assertEqual(de[4]["zanahorias"], (1.0, False))            # una bolsa es una bolsa
+        self.assertEqual(de[5]["papel-higienico"], (12.0, False))
+
+    def test_tabla(self):
+        gens = genericos.cargar(B.plain)
+        self.assertGreater(len(gens), 400)
+        for g in gens:
+            self.assertTrue(g["inc"], g["name"])
+            self.assertGreater(g["q"], 0, g["name"])
+
+    def test_formato_para_la_web(self):
+        rows = [fila("mercadona", "Leche entera Hacendado", 1, "l", "Leche"), fila("caprabo", "Gambón 20-30 piezas", 1, "kg", "")]
+        gens, _ = genericos.clasificar(rows, ["", ""], B.plain, B.strip_brand, B.CA_ES, B.CATALAN)
+        web, grupos = genericos.para_web(gens, rows)
+        g = {x["i"]: x for x in web}
+        self.assertEqual((g["leche-entera"]["p"], g["leche-entera"]["q"], g["leche-entera"]["u"]), ([0], 1.0, "l"))
+        self.assertEqual((g["gambas-o-langostinos"]["p"], g["gambas-o-langostinos"]["w"]), ([1], [0]))
+        self.assertIn("coca cola", g["refresco-de-cola"]["b"])          # las marcas van aparte
+        self.assertNotIn("coca cola", g["refresco-de-cola"]["s"])
+        self.assertEqual(len(grupos), 18)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -5,6 +5,7 @@
 - Equivalencias entre productos para "Máximo ahorro":
     same: el mismo producto en otra cadena (mismo EAN).
     alt:  productos parecidos (mismo tipo y formato) de otras marcas, en cualquier cadena.
+- Productos genéricos de la lista ("leche entera", "huevos"): qué productos valen en cada cadena (genericos.py).
 
 Uso: python build_web_data.py [--src data/latest] [--out web/data/catalog.json]
 """
@@ -19,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import genericos
 from brands import detector, norm_brand
 
 STORES = [  # orden en la web; las que no tienen datos aparecen como "próximamente"
@@ -70,6 +72,16 @@ CA_ES = {
     "grec": "griego", "grega": "griega", "blat": "trigo", "moro": "maiz", "nou": "nuez", "avellanes": "avellanas", "cacauets": "cacahuetes", "festucs": "pistachos", "pipes": "pipas",
     "semidesnatada": "semidesnatada", "desnatada": "desnatada", "lactosa": "lactosa", "sucres": "azucares", "afegits": "añadidos",
     "vermut": "vermut", "rosat": "rosado", "criança": "crianza", "crianca": "crianza", "escumos": "espumoso", "cigronet": "garbanzo", "gelat": "helado", "gelats": "helados", "aperitiu": "aperitivo", "pizza": "pizza",
+    # palabras que la gente escribe en su lista aunque apenas salgan en los nombres de producto
+    "pastanagues": "zanahorias", "peres": "peras", "dolc": "dulce", "llonganissa": "longaniza", "truita": "tortilla", "pebrots": "pimientos", "vermell": "rojo",
+    "vermells": "rojos", "verd": "verde", "verda": "verde", "verds": "verdes", "verge": "virgen", "julivert": "perejil", "rentaplats": "lavavajillas", "mocadors": "pañuelos", "gos": "perro", "gat": "gato",
+    "cansalada": "panceta", "salat": "salado", "pages": "payes", "torrat": "tostado", "tendres": "verdes", "cuina": "cocina", "rotllo": "rollo", "fregasols": "friegasuelos",
+    "rentadora": "lavadora", "molt": "molido", "bany": "baño", "fregides": "fritas", "fregida": "frita", "cuits": "cocidos", "cuites": "cocidas", "cuita": "cocida", "cacau": "cacao",
+    "fumat": "ahumado", "indi": "pavo", "ametlla": "almendra", "fresc": "fresco", "tendre": "tierno", "broquil": "brocoli", "carxofes": "alcachofas", "esparrecs": "esparragos",
+    "remolatxa": "remolacha", "pressecs": "melocotones", "prunes": "ciruelas", "figues": "higos", "magrana": "granada", "tovalloletes": "toallitas", "mans": "manos",
+    "pollastres": "pollos", "cogombres": "pepinos", "carbassons": "calabacines", "alberginies": "berenjenas", "carbassa": "calabaza", "mantegues": "mantequillas", "formatges": "quesos",
+    "escombreries": "basura", "alumini": "aluminio", "piles": "pilas", "sipia": "sepia", "pop": "pulpo", "orada": "dorada", "llobarro": "lubina", "farigola": "tomillo",
+    "canyella": "canela", "orenga": "oregano", "llorer": "laurel", "ampolla": "botella", "ampolles": "botellas", "llauna": "lata", "llaunes": "latas", "paquets": "paquetes", "pot": "bote", "pots": "botes",
 }
 NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|u|ud|uds)?$")   # los % se conservan: 70 % no es 85 % de cacao
 SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de decir lo mismo
@@ -340,6 +352,9 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
             scored.sort()
             alt[i] = [j for _, _, j in scored[:MAX_ALT]]
 
+    gens, _ = genericos.clasificar(rows, brand, plain, strip_brand, CA_ES, CATALAN)
+    gen, grupos = genericos.para_web(gens, rows)
+
     def row(r):
         n = re.fullmatch(r"Pack-(\d+)", r.get("packaging") or "")
         name = r["name"] + (f", pack de {n[1]}" if n and n[1] != "1" and "pack" not in r["name"].lower() else "")
@@ -354,12 +369,14 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         "stores": [{"id": sid, "name": n, "available": sid in meta_stores} for sid, n in STORES],
         "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "alias", "flyer", "until"],  # alias: nombre en castellano para el buscador; flyer: número en meta.flyers
         "p": [row(r) for r in rows],
+        "gen": gen, "grupos": grupos, "ca": {k: v for k, v in CA_ES.items() if k != v},
         "same": {str(k): v for k, v in same.items()},
         "alt": {str(k): v for k, v in alt.items()},
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(rows)} productos, {len(same)} con el mismo producto en otra cadena, {len(alt)} con alternativas -> {out}")
+    print(f"{len(rows)} productos, {len(same)} con el mismo producto en otra cadena, {len(alt)} con alternativas, "
+          f"{sum(1 for g in gen if g['p'])} de {len(gen)} genéricos con productos -> {out}")
 
 
 if __name__ == "__main__":
