@@ -17,7 +17,7 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | bonÀrea | 🧪 Nuevo, a falta de la primera ejecución | Páginas de categoría de bonarea-online.com con un navegador normal |
 | Consum | 📰 Ofertas del folleto | Su robots.txt prohíbe leer la API de la tienda (`/api/`): solo el folleto público (`data/folletos/`) |
 | Caprabo | 📰 Ofertas del folleto | Su tienda online bloquea el acceso automático: solo el folleto público (`data/folletos/`) |
-| Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
+| Bonpreu-Esclat | 📰 Ofertas del folleto | Su tienda online responde con un desafío anti-robots: solo el folleto público (`data/folletos/`). El scraper de la tienda está listo (`python run.py bonpreu`) para cuando haya permiso |
 | Lidl | 🧪 Nuevo, a falta de la primera ejecución | No tiene catálogo online de alimentación: se leen las ofertas de la semana que publica en `lidl.es/c/alimentacion` |
 | Plusfresc | 🧪 Nuevo, a falta de la primera ejecución | Tienda online compra.plusfresc.cat (sin robots.txt), con un navegador normal y los precios de su zona por defecto (Lleida) |
 
@@ -34,6 +34,7 @@ Cada folleto es un archivo en `data/folletos/<cadena>-<fecha de inicio>.json`:
 
 - `promo`: oferta que baja el ticket (`2ª unidad -70%`, `3x2`, `2x6,50€`). `club`: ahorro que se acumula en la tarjeta; se muestra, pero no se descuenta del total.
 - `from` / `to` en una oferta: si vale menos días que el folleto. Cuando pasa su último día, la web la retira sola.
+- `note` (en el folleto): aclaración que se enseña en la web. Bonpreu-Esclat solo da el precio medio «comprant-ne 2»; el de 1 unidad se calcula: medio × 2 ÷ (2 − descuento), y en el 3x2, medio × 3 ÷ 2.
 - `eans`: códigos de barras, si el folleto los trae; sirven para emparejar con otras cadenas.
 - Solo se recogen datos (producto, precio, condiciones y fechas), nunca las fotos ni los textos del folleto, y siempre con enlace al original.
 - Al subir o cambiar un archivo de esa carpeta, la web se publica sola con las ofertas nuevas.
@@ -120,7 +121,7 @@ WHERE a.day = date('now','-7 day') AND b.day = date('now') AND b.price > a.price
 ## Próximos pasos
 
 1. Revisar el registro de la primera ejecución de las cadenas nuevas.
-2. Folleto de Bonpreu-Esclat y lectura automática cada semana.
+2. Lectura automática de los folletos cada semana. El de Bonpreu-Esclat lleva el texto en la página (se puede leer sin IA); los de Consum y Caprabo hay que leerlos mirando la página.
 3. Emparejar marcas propias entre cadenas con IA (nombre + formato), guardando la equivalencia en una tabla `matches`.
 
 ## Uso responsable

@@ -189,7 +189,7 @@ function renderOffers() {
   }
   list.sort((a, b) => b[0] - a[0] || a[1].price - b[1].price);
   const fl = (C.meta.flyers || []).filter(x => F.has(x.store) && x.to >= TODAY);
-  $('flyers').innerHTML = fl.map(x => `<a class="flyer" style="--c:${(STYLE[x.store] || ['#555'])[0]}" href="${esc(x.url)}" target="_blank" rel="noopener"><strong>${esc(STORE[x.store].name)} · ${esc(x.title)}</strong><span>${x.n} ofertas hasta el ${day(x.to)} · ${esc(x.area)}</span><em>Ver el folleto original</em></a>`).join('');
+  $('flyers').innerHTML = fl.map(x => `<a class="flyer" style="--c:${(STYLE[x.store] || ['#555'])[0]}" href="${esc(x.url)}" target="_blank" rel="noopener"><strong>${esc(STORE[x.store].name)} · ${esc(x.title)}</strong><span>${x.n} ofertas hasta el ${day(x.to)} · ${esc(x.area)}</span>${x.note ? `<span class="fn">${esc(x.note)}</span>` : ''}<em>Ver el folleto original</em></a>`).join('');
   $('offers').innerHTML = list.length ? list.slice(0, 60).map(([, p]) => {
     const fav = st.fav.includes(p.key), q = st.list[p.key] || 0;
     return `<div class="prod deal${q ? ' in' : ''}">${img(p)}<strong>${esc(p.name)}</strong>${storeChip(p.store)}<span class="pr"><b>${eur(p.price)}</b>${p.prev && p.prev > p.price ? ` <s>${eur(p.prev)}</s>` : ''}</span>${p.promo && !parsePromo(p.promo) && !/rebajado/i.test(p.promo) ? `<small class="mute">${esc(p.promo)}</small>` : ''}<small class="mute">${esc([fsize(p), p.size !== 1 ? ppu(p) : ''].filter(Boolean).join(' · '))}</small>${flag(p)}<div class="ra"><button data-fav="${esc(p.key)}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar del armario' : 'Guardar en el armario'}">${fav ? '★' : '☆'}</button><button data-add="${esc(p.key)}">+ Lista${q ? ' (' + q + ')' : ''}</button></div></div>`;
@@ -323,7 +323,7 @@ function migrate() {
   }
   [...st.fav, ...Object.keys(st.list)].forEach(keepName);
   const on = C.stores.filter(s => s.available).map(s => s.id), fresh = st.known && sel().length ? on.filter(s => !st.known.includes(s)) : [];
-  if (!st.known && st.stores.length) fresh.push(...on.filter(s => ['consum', 'caprabo'].includes(s) && !st.stores.includes(s)));
+  if (!st.known && st.stores.length) fresh.push(...on.filter(s => ['consum', 'caprabo', 'bonpreu'].includes(s) && !st.stores.includes(s)));
   st.known = on;
   if (fresh.length) { $('news').innerHTML = `<b>Novedad:</b> ya puedes comparar también ${fresh.map(s => esc(STORE[s].name)).join(', ').replace(/, ([^,]*)$/, ' y $1')}. <a href="#supers">Añadir a mis súpers</a>`; $('news').hidden = false; }
 }

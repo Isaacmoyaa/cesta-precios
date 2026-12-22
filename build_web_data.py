@@ -75,7 +75,7 @@ NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|u|ud|uds)?$")
 SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de decir lo mismo
     (r"zero\s+azucar(es)?\s+zero\s+cafeina|zero\s+zero", "zerozero"), (r"zero\s+azucar(es)?", "zero"),
     (r"\b0[.,']0\s*[%º]?(\s+sin alcohol)?|\bsin alcohol(\s+0[.,']0\s*[%º]?)?", "sinalcohol"), (r"\bs/\s*", "sin "), (r"\bc/\s*", "con "),
-    (r"\bsemi\b", "semidesnatada"), (r"\bt(?:alla)?\s*[-.]?\s*(\d)\b", r"talla\1"), (r"(\w)['’]s\b", r"\1s"))]
+    (r"\bsemi\b", "semidesnatada"), (r"\bt(?:alla)?\s*[-.]?\s*(\d)\b", r"talla\1"), (r"\bt\s?(\d\d)\b", r"\1 uds"), (r"(\w)['’]s\b", r"\1s"))]
 # palabras que no distinguen un producto de otro cuando marca y formato ya coinciden
 NEUTRAL = {"refresco", "cola", "grande", "original", "especial", "escoce", "dry", "gin", "licor", "aperitivo", "bitter", "clasico",
            "clasica", "tradicional", "instantaneo", "soluble", "mese", "bebe", "energy", "mineral"}
@@ -133,6 +133,21 @@ def word(raw: str, brand_words: set[str]) -> str | None:
 def tokens(name: str, brand: str | None) -> frozenset[str]:
     text, bw = strip_brand(name, brand)
     return frozenset(w for raw in re.findall(r"[a-z0-9%.,]+", text) if (w := word(raw, bw)))
+
+
+# denominaciones de origen: unas cadenas las ponen en el nombre del vino y otras no
+DO_WORDS = {"catalunya", "cataluna", "penede", "montsant", "priorat", "rioja", "rueda", "ribera", "duero", "coster", "segre", "conca",
+            "barbera", "emporda", "navarra", "rias", "baixa", "suelo", "alta", "somontano", "jumilla", "doca", "doq"}  # suelo + alta = Terra Alta
+
+
+def wine(ts: frozenset[str]) -> tuple[frozenset[str], frozenset[str]]:
+    """Palabras de un vino sin su denominación de origen, y la denominación aparte. Condis dice "negro" por tinto."""
+    if "vino" not in ts:
+        return ts, frozenset()
+    out = {"tinto" if w == "negro" else w for w in ts} - DO_WORDS - {"joven"}
+    if out & {"crianza", "reserva", "roble"} and not out & {"tinto", "blanco", "rosado"}:
+        out.add("tinto")
+    return frozenset(out), ts & DO_WORDS
 
 
 def head(name: str, brand: str | None) -> str:
@@ -208,7 +223,7 @@ def load_flyers(folder: Path, today: str) -> tuple[list[dict], list[dict]]:
                          "previous_price": o.get("prev"), "eans": o.get("eans") or [], "flyer": len(flyers) + 1, "until": until})
             n += 1
         flyers.append({"store": d["store"], "title": d["title"], "from": d["from"], "to": d["to"], "url": d["url"],
-                       "area": d.get("area") or "", "read": d.get("read") or "", "n": n})
+                       "area": d.get("area") or "", "read": d.get("read") or "", "note": d.get("note") or "", "n": n})
     return flyers, rows
 
 
@@ -278,8 +293,10 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         r, b = rows[i], brand[i]
         if not b or set(b.split()) & OWN_BRANDS or not r.get("size"):
             return []
-        return [(b, tokens(v, b) - NEUTRAL, r.get("reference_unit") or "") for v in variants(r["name"])]
+        name = re.sub(r"\b[Bb]odegas? \w+", "", r["name"])  # "Sangre de Toro Bodegas Torres"
+        return [(b, wine(tokens(v, b) - NEUTRAL)[0], r.get("reference_unit") or "") for v in variants(name)]
     keys = [brand_keys(i) for i in range(len(rows))]
+    origin = [wine(t)[1] for t in toks]
     by_brand = defaultdict(list)
     for i, ks in enumerate(keys):
         for k in ks:
@@ -292,7 +309,8 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
             s += [j for j in by_ean.get(e, []) if j not in s and rows[j]["store"] != r["store"]
                   and close(i, j, 0.03 if len(r.get("eans") or []) > 1 or len(rows[j].get("eans") or []) > 1 else 0.2)] if e else []
         for k in keys[i]:
-            s += [j for j in by_brand[k] if j not in s and rows[j]["store"] != r["store"] and close(i, j, 0.03)]
+            s += [j for j in by_brand[k] if j not in s and rows[j]["store"] != r["store"] and close(i, j, 0.03)
+                  and not (origin[i] and origin[j] and not origin[i] & origin[j])]  # misma marca, pero Rioja no es Ribera
         if s:
             same[i] = s
         ti = toks[i]
@@ -328,7 +346,7 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         return [r["store"], str(r["store_product_id"]), name, r.get("brand") or "", r["price"],
                 r.get("price_per_unit"), r.get("reference_unit") or "", r.get("size"), r.get("size_unit") or "",
                 r.get("promo") or "", r.get("previous_price"), r.get("image") or "",
-                castellano(r["name"]) if r["store"] in CATALAN else ""] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
+                castellano(r["name"]) if r["store"] in CATALAN and not r.get("flyer") else ""] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
 
     catalog = {
         "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores, "flyers": flyers,

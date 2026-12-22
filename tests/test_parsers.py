@@ -250,6 +250,24 @@ class WebData(unittest.TestCase):
         self.assertEqual({i[:7] for i in same["6"]}, {"f-leche"})    # semi = semidesnatada
         self.assertNotIn("7", same)
 
+    def test_wines_and_boxes(self):
+        rows = [self.p("condis", "1", "Vino rioja viña pomal crianza 75 cl", 9.45, 0.75),
+                self.p("caprabo", "2", "Vino tinto crianza DO Rioja Viña Pomal", 9.45, 0.75, brand="Viña Pomal"),
+                self.p("consum", "3", "Vino tinto crianza DO Ribera del Duero Viña Pomal", 8.0, 0.75, brand="Viña Pomal"),
+                self.p("condis", "4", "Vino negro perelada jardins 75 cl", 5.95, 0.75),
+                self.p("consum", "5", "Vino rosado Jardins DO Catalunya Perelada", 5.95, 0.75, brand="Perelada"),
+                self.p("caprabo", "6", "Vino tinto, rosado o blanco Jardins Perelada", 5.95, 0.75, brand="Perelada"),
+                self.p("condis", "7", "Bombones mon cheri t30 315 g", 8.49, 0.315, "kg"),
+                self.p("consum", "8", "Bombones Mon Chéri 30 uds", 8.49, 0.315, "kg", brand="Mon Chéri")]
+        c = self.build("2026-12-22", rows, [])
+        ids = [r[1] for r in c["p"]]
+        same = {ids[int(k)]: {ids[j] for j in v} for k, v in c["same"].items()}
+        self.assertEqual(same["2"], {"1"})                # "Rioja" y "DO Rioja" son el mismo vino...
+        self.assertNotIn("2", same.get("3", set()))       # ...pero Ribera del Duero no
+        self.assertEqual(same["6"], {"4", "5"})           # "negro" es tinto; la oferta vale también para el rosado
+        self.assertNotIn("5", same["4"])
+        self.assertEqual(same["7"], {"8"})                # T30 = 30 unidades
+
     def test_real_flyers(self):
         for f in (Path(__file__).parent.parent / "data" / "folletos").glob("*.json"):
             d = json.loads(f.read_text(encoding="utf-8"))
