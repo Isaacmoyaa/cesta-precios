@@ -258,3 +258,6 @@ dialog textarea,dialog input[type=email]{width:100%;font:inherit;font-size:16px;
 .img{container-type:inline-size}
 .news{margin:14px 0 0;background:#fff3c4;color:#4a3500;border-radius:12px;padding:10px 14px;font-size:15px}
 .news a{color:inherit;font-weight:700}
+/* «Hacer mi lista», siempre a mano aunque haya muchos súpers */
+.go{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;margin-right:110px}
+.go .btn{box-shadow:0 8px 20px -8px #0009;border-radius:999px;padding-inline:22px}

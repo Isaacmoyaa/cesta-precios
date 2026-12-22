@@ -500,6 +500,7 @@ NO_CONSERVA = re.compile(r"^(?!.*(conserv|encurtid)).*\b(verdura|hortaliza|fruta
 NO_CATEGORIA = {"🫒": NO_CONSERVA, "🍎": NO_FRESCO, "🥬": NO_FRESCO, "🍗": NO_CARNE, "🐟": NO_CARNE}
 NO_GRANEL = re.compile(r"\b(\d+([.,]\d+)?\s?(kg|kilos?|g|gr|grs)\b|malla|bolsa|caja|bandeja|paquete|pack|bote|lata|saco|unidad|uds?\b)")
 MEDIDA_PIEZA = re.compile(r"\bal corte\b|\bmas \d+ ?g\b|\bpieza \d a \d ?kg\b")  # "calamar de más de 400 g": es a precio por kilo
+PIEZA_GRANDE = re.compile(r"\bxxl\b|\bformato (ahorro|familiar)\b|\bcuartos\b|\bmitades\b|\benter[oa]s?\b|\bpieza \d a \d ?kg\b")  # va a precio por kilo, pero no te venden 300 g
 LAVADOS = re.compile(r"(\d{2,3})\s*(?:lavado|lav\b|dosis|ld\b|cacito)")
 NUM_UD = re.compile(r"(\d+)\s*(?:x\s*)?(?:unidad|uds?\b|u\b|un\b|pastilla|capsula|rollo|bolsita|sobre|compresa|panal|toallita|disco|filtro|infusion|servilleta|bolsa|pieza|paquete)")
 
@@ -632,6 +633,8 @@ def medida(g: dict, r: dict, full: str) -> tuple[float, bool] | None:
     if not size or su not in ("kg", "l"):
         return None
     granel = g["peso"] and su == "kg" and r["store"] != "mercadona" and ("granel" in full or (size == 1 and not NO_GRANEL.search(MEDIDA_PIEZA.sub("", full))))
+    if granel and g["q"] < 1 and PIEZA_GRANDE.search(full):
+        granel = False  # como mínimo, 1 kg
     return float(size), granel
 
 

@@ -59,13 +59,15 @@ class Genericos(unittest.TestCase):
             fila("mercadona", "Café en cápsula extra fuerte Hacendado", 0.104, "kg", "Café", 3.8, price_per_unit=0.19, reference_unit="ud"),
             fila("mercadona", "Detergente ropa Ariel Pods en cápsulas", 0.46, "kg", "Detergente y suavizante ropa", 6.9, price_per_unit=0.36, reference_unit="ud"),
             fila("caprabo", "Gambón 20-30 piezas", 1, "kg", ""), fila("carrefour", "Manzana golden granel 1 kg aprox", 1, "kg", "Frutas"),
-            fila("condis", "Zanahoria condis bolsa 1 kg", 1, "kg", "Verduras y hortalizas"), fila("mercadona", "Papel higiénico doble hoja Bosque Verde", 1, "ud", "Papel higiénico", 2.45, price_per_unit=0.204, reference_unit="ud")])
+            fila("condis", "Zanahoria condis bolsa 1 kg", 1, "kg", "Verduras y hortalizas"), fila("mercadona", "Papel higiénico doble hoja Bosque Verde", 1, "ud", "Papel higiénico", 2.45, price_per_unit=0.204, reference_unit="ud"),
+            fila("caprabo", "Pechugas de pollo enteras, formato ahorro XXL", 1, "kg", "", 6.2)])
         self.assertEqual(de[0]["cafe-en-capsulas"], (20.0, False))
         self.assertEqual(de[1]["detergente-para-lavadora"], (19.0, False))
         self.assertEqual(de[2]["gambas-o-langostinos"], (1.0, True))   # a precio por kilo: se paga lo que se pesa
         self.assertEqual(de[3]["manzanas"], (1.0, True))
         self.assertEqual(de[4]["zanahorias"], (1.0, False))            # una bolsa es una bolsa
         self.assertEqual(de[5]["papel-higienico"], (12.0, False))
+        self.assertEqual(de[6]["pechuga-de-pollo"], (1.0, False))      # por kilo, pero no venden 500 g de un formato XXL
 
     def test_tabla(self):
         gens = genericos.cargar(B.plain)

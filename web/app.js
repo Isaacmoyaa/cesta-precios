@@ -100,7 +100,7 @@ function renderStatus() {
 }
 const count = id => { const m = C.meta.stores[id], f = v => v.toLocaleString('es-ES'); return [m.n ? f(m.n) + ' productos' : '', m.offers ? f(m.offers) + ' ofertas del folleto' : ''].filter(Boolean).join(' + '); };
 function renderStores() {
-  $('stores').innerHTML = C.stores.map(s => `<label class="st${s.available ? '' : ' off'}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''} ${s.available ? '' : 'disabled'}><span class="dot" style="--c:${(STYLE[s.id] || ['#555'])[0]}"></span><span><strong>${esc(s.name)}</strong><small>${s.available ? count(s.id) : 'Próximamente'}</small></span></label>`).join('');
+  $('stores').innerHTML = [...C.stores].sort((a, b) => b.available - a.available).map(s => `<label class="st${s.available ? '' : ' off'}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''} ${s.available ? '' : 'disabled'}><span class="dot" style="--c:${(STYLE[s.id] || ['#555'])[0]}"></span><span><strong>${esc(s.name)}</strong><small>${s.available ? count(s.id) : 'Próximamente'}</small></span></label>`).join('');
   $('go-lista').toggleAttribute('hidden', !sel().length);
 }
 function cheapestNow(i) { // el más barato de ese producto exacto entre mis súpers
@@ -186,11 +186,17 @@ function packs(o) {
   const one = o.u === 'env' ? '' : M.size(o.z, o.u), per = o.u === 'env' || (o.u === 'ud' && o.got <= 1) ? '' : `${eur(o.cost / o.got)}/${{kg: 'kg', l: 'L', ud: 'ud', lv: 'lavado'}[o.u]}`;
   return [o.k > 1 ? `${o.k} × ${one || 'ud'}` : one, per].filter(Boolean).join(' · ');
 }
+/* para el reparto: el formato que hay que coger, si el nombre no lo dice ya */
+function format(o) {
+  if (o.w) return M.size(o.got, o.u) + ' al peso';
+  const p = P(o.i), z = !o.u ? fsize(p) : o.u === 'env' ? '' : M.size(o.z, o.u), said = /\d\s?(g|gr|kg|l|ml|cl|uds?|unidades|rollos|dosis|lavados)\b/i.test(p.name);
+  return o.k > 1 ? `${o.k} × ${z && !said ? z : 'ud'}`.replace(/^(\d+) × ud$/, '$1 uds') : said ? '' : z === '1 ud' ? '' : z;
+}
 function promoHint(o) {
   const p = o.promo; if (!p || o.w || p.t === 'pct') return '';
   const g = p.t === 'seg' ? 2 : p.n, r = o.k % g; if (!r) return '';
   const ex = g - r, dc = calc(o.price, p, o.k + ex) - o.cost; if (dc > ex * o.price * .75) return '';
-  return `Si te llevas ${ex} más (${dc < .005 ? 'gratis' : '+' + eur(dc)}) completas el ${plabel(p)}`;
+  return `Si te llevas ${ex} más (${dc < .005 ? 'gratis' : '+' + eur(dc)}) completas la oferta ${plabel(p)}`;
 }
 /* parecidos para corregir de un toque: "leche" -> entera, semidesnatada, sin lactosa… */
 const word1 = s => M.norm(s).split(/[^a-z]+/).filter(w => w.length > 2 && w !== 'para')[0] || '';
@@ -277,7 +283,7 @@ function renderTicket(xs) {
     h += `<div class="store" style="--c:${(STYLE[g.s] || ['#555'])[0]}"><div class="sh"><span>${storeChip(g.s)} <small>${g.it.length} ${g.it.length > 1 ? 'productos' : 'producto'}</small></span><span>${eur(g.sub)}</span></div>`;
     for (const {k, o} of g.it) {
       const p = P(o.i), hi = promoHint(o), done = !!st.done[k];
-      h += `<label class="ln${done ? ' done' : ''}"><input type="checkbox" data-done="${esc(k)}" ${done ? 'checked' : ''}><span><b>${esc(nameOf(k))}</b><small>${o.w ? esc(M.size(o.got, o.u)) + ' de ' : o.k > 1 ? o.k + ' × ' : ''}${esc(p.name)}${o.promo && !hi ? `<span class="tag">${plabel(o.promo)}</span>` : ''}</small>${hi ? `<small class="hint">${esc(hi)}</small>` : ''}</span><span class="p">${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${eur(o.cost)}</span></label>`;
+      h += `<label class="ln${done ? ' done' : ''}"><input type="checkbox" data-done="${esc(k)}" ${done ? 'checked' : ''}><span><b>${esc(nameOf(k))}</b><small>${esc([p.name, format(o)].filter(Boolean).join(' · '))}${o.promo && !hi ? `<span class="tag">${plabel(o.promo)}</span>` : ''}</small>${hi ? `<small class="hint">${esc(hi)}</small>` : ''}</span><span class="p">${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${eur(o.cost)}</span></label>`;
     }
     h += '</div>';
   }
@@ -376,6 +382,7 @@ const VIEWS = ['lista', 'supers', 'ofertas', 'buscar', 'armario'];
 function route() {
   let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = C && !sel().length ? 'supers' : 'lista';
   document.body.dataset.v = v;
+  if (v === 'lista' && C) $('where').open = !sel().length;
   for (const k of VIEWS) { const sec = $('v-' + k), a = $('t-' + k); if (sec) sec.hidden = k !== v; if (a) k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   if (v === 'ofertas') renderOffers();
   if (v === 'buscar') { renderResults(); setTimeout(() => $('q').focus(), 50); }
