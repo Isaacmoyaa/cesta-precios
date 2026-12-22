@@ -18,9 +18,10 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Consum | 📰 Ofertas del folleto | Su robots.txt prohíbe leer la API de la tienda (`/api/`): solo el folleto público (`data/folletos/`) |
 | Caprabo | 📰 Ofertas del folleto | Su tienda online bloquea el acceso automático: solo el folleto público (`data/folletos/`) |
 | Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
-| Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
+| Lidl | 🧪 Nuevo, a falta de la primera ejecución | No tiene catálogo online de alimentación: se leen las ofertas de la semana que publica en `lidl.es/c/alimentacion` |
+| Plusfresc | ⏳ Pendiente | Sin catálogo online: folletos de ofertas |
 
-Aldi, La Sirena, Ametller Origen, bonÀrea y Condis permiten la lectura en su `robots.txt`, pero no han dado un permiso expreso. Si alguna pide que se retiren sus datos, basta con quitarla de `DEFAULT` en `run.py` y borrar su archivo de `data/latest`.
+Aldi, Lidl, La Sirena, Ametller Origen, bonÀrea y Condis permiten la lectura en su `robots.txt`, pero no han dado un permiso expreso. Si alguna pide que se retiren sus datos, basta con quitarla de `DEFAULT` en `run.py` y borrar su archivo de `data/latest`.
 
 ## Folletos de ofertas
 
@@ -119,7 +120,7 @@ WHERE a.day = date('now','-7 day') AND b.day = date('now') AND b.price > a.price
 ## Próximos pasos
 
 1. Revisar el registro de la primera ejecución de las cadenas nuevas.
-2. Folletos de Bonpreu-Esclat, Plusfresc y Lidl, y lectura automática cada semana.
+2. Folletos de Bonpreu-Esclat y Plusfresc, y lectura automática cada semana.
 3. Emparejar marcas propias entre cadenas con IA (nombre + formato), guardando la equivalencia en una tabla `matches`.
 
 ## Uso responsable

@@ -19,7 +19,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, mercadona, vtex
+from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, vtex
 from scrapers.common import Product, save_json
 
 DATA = Path(__file__).parent / "data"
@@ -34,14 +34,15 @@ SCRAPERS = {
     "bonarea": lambda a: bonarea.scrape(),
     "ametller": lambda a: ametller.scrape(),
     "lasirena": lambda a: vtex.scrape("lasirena"),
+    "lidl": lambda a: lidl.scrape(),
 }
 # Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
 # expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
-# Carrefour: con permiso de la cadena (dic. 2026). Aldi, Ametller, La Sirena, bonÀrea y Condis: su
+# Carrefour: con permiso de la cadena (dic. 2026). Aldi, Lidl, Ametller, La Sirena, bonÀrea y Condis: su
 # robots.txt permite leer los precios; si alguna bloquea o pide que no lo hagamos, se quita de aquí.
-DEFAULT = ["mercadona", "aldi", "lasirena", "ametller", "carrefour", "bonarea", "condis"]
+DEFAULT = ["mercadona", "aldi", "lasirena", "ametller", "lidl", "carrefour", "bonarea", "condis"]
 MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000, "carrefour": 2000, "condis": 500,
-                "aldi": 500, "ametller": 500, "lasirena": 150, "bonarea": 400}  # por debajo, algo ha fallado: no se sobrescribe
+                "aldi": 500, "ametller": 500, "lasirena": 150, "bonarea": 400, "lidl": 15}  # por debajo, algo ha fallado: no se sobrescribe
 
 
 def write_history(store: str, products: list[Product]):

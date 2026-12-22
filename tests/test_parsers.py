@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 import build_web_data
-from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, mercadona, vtex
+from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, vtex
 from scrapers.common import Product, fix_size, parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
@@ -169,6 +169,19 @@ class OtherStores(unittest.TestCase):
         self.assertEqual((lomo.promo, lomo.size, lomo.packaging), ("Bajada de precio", 0.121, "peso aproximado"))
         self.assertEqual((huevos.reference_unit, huevos.size), ("ud", 12))
         self.assertEqual(banana.price, 2.04)
+
+
+class Lidl(unittest.TestCase):
+    def test_section(self):
+        html = (FIX / "lidl_section.html").read_text(encoding="utf-8")
+        self.assertEqual(lidl.sections(html), ["https://www.lidl.es/c/store/super-finde/a10089450", "https://www.lidl.es/c/frescos-carne/s10089402"])
+        p = {x.store_product_id: x for x in lidl.parse(html, date(2026, 12, 22))}
+        self.assertEqual((p["11150788"].price, p["11150788"].previous_price, p["11150788"].size), (2.67, 4.17, 3.0))  # 0,89 € es el precio del kilo
+        self.assertEqual((p["11103828"].name, p["11103828"].promo, p["11103828"].size), ("Secreto de cerdo Butcher's", "Con la app Lidl Plus (gratis)", 0.6))
+        self.assertNotIn("11138020", p)   # vale a partir del 24
+        self.assertNotIn("11000002", p)   # sin precio
+        self.assertEqual(p["11000003"].price, 7.99)  # solo venía como datos, sin pintar
+        self.assertIn("11138020", {x.store_product_id for x in lidl.parse(html, date(2026, 12, 24))})
 
 
 class WebData(unittest.TestCase):
