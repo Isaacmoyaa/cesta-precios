@@ -2,7 +2,7 @@ name: Actualizar precios
 
 on:
   schedule:
-    - cron: "13 3 * * *"   # cada día a las 03:13 UTC (04:13 en España en invierno); tarda hora y media con todas las cadenas
+    - cron: "13 3 * * *"   # cada día a las 03:13 UTC (04:13 en España en invierno); tarda unas dos horas con todas las cadenas
   workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
     inputs:
       stores:
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

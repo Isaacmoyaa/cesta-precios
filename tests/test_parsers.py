@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 import build_web_data
-from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, vtex
+from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, plusfresc, vtex
 from scrapers.common import Product, fix_size, parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
@@ -182,6 +182,20 @@ class Lidl(unittest.TestCase):
         self.assertNotIn("11000002", p)   # sin precio
         self.assertEqual(p["11000003"].price, 7.99)  # solo venía como datos, sin pintar
         self.assertIn("11138020", {x.store_product_id for x in lidl.parse(html, date(2026, 12, 24))})
+
+
+class Plusfresc(unittest.TestCase):
+    def test_category(self):
+        html = (FIX / "plusfresc_category.html").read_text(encoding="utf-8")
+        self.assertEqual(plusfresc.categories(html), ["/products/110101", "/products/llet-fresca", "/products/desnatats-i-0-"])
+        prods, cat = plusfresc.parse(html)
+        p = {x.store_product_id: x for x in prods}
+        self.assertEqual(cat, "Vi de Bodega")
+        self.assertEqual((p["000359"].price, p["000359"].promo, p["000359"].size), (0.96, "2ª unidad -70%", 0.25))  # 0,62 € es la media de dos
+        self.assertEqual((p["000012"].price, p["000012"].previous_price, p["000012"].promo), (12.95, 15.95, None))
+        self.assertEqual((p["002399"].price, p["002399"].promo), (2.1, None))                                       # "Exclusiva WEB!" no es rebaja
+        self.assertEqual((p["028475"].promo, p["028475"].price_per_unit), ("2ª unidad -50%", 1.33))
+        self.assertEqual((p["030348"].size, p["030348"].size_unit), (6.0, "ud"))
 
 
 class WebData(unittest.TestCase):

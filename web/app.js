@@ -45,7 +45,7 @@ function trackCalc(n, saving) {
 const TODAY = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid'}).format(new Date());
 const dead = i => { const u = C.p[i][14]; return !!u && u < TODAY; };   // oferta de folleto ya caducada
 const day = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'short'}).replace('.', '');
-const P = i => { const r = C.p[i]; return {i, store: r[0], id: r[1], name: r[2], brand: r[3], price: r[4], ppu: r[5], ref: r[6], size: r[7], unit: r[8], promo: r[9], prev: r[10], img: r[11], cat: r[12], fl: r[13] || 0, until: r[14] || '', key: r[0] + ':' + r[1]}; };
+const P = i => { const r = C.p[i]; return {i, store: r[0], id: r[1], name: r[2], brand: r[3], price: r[4], ppu: r[5], ref: r[6], size: r[7], unit: r[8], promo: r[9], prev: r[10], img: r[11], fl: r[13] || 0, until: r[14] || '', key: r[0] + ':' + r[1]}; };
 const fsize = p => { if (!p.size) return ''; const [v, u] = p.unit === 'kg' && p.size < 1 ? [p.size * 1000, 'g'] : p.unit === 'l' && p.size < 1 ? [p.size * 100, 'cl'] : [p.size, UNIT[p.unit] || p.unit]; return v.toLocaleString('es-ES', {maximumFractionDigits: 2}) + ' ' + u; };
 const flag = p => p.fl ? `<span class="fl">Folleto · hasta ${day(p.until)}</span>` : '';
 const byKey = k => KEY.has(k) ? P(KEY.get(k)) : null;
@@ -332,7 +332,7 @@ fetch('data/catalog.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Prom
   C = data; STORE = Object.fromEntries(C.stores.map(s => [s.id, s]));
   C.p.forEach((r, i) => { if (!dead(i)) KEY.set(r[0] + ':' + r[1], i); });
   migrate();
-  SEARCH = C.p.map(r => norm(r[2] + ' ' + r[3]));
+  SEARCH = C.p.map(r => norm(r[2] + ' ' + r[3] + ' ' + r[12]));
   st.stores = st.stores.filter(s => STORE[s]);
   render(); route();
 }).catch(err => { $('status').textContent = 'No se han podido cargar los precios. Inténtalo de nuevo más tarde.'; console.error(err); });

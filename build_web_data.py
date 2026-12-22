@@ -55,7 +55,21 @@ CA_ES = {
     "panses": "pasas", "llimona": "limon", "maduixes": "fresas", "raim": "uva", "pera": "pera", "meló": "melon", "melo": "melon",
     "sindria": "sandia", "pinya": "piña", "alvocat": "aguacate", "carn": "carne", "picada": "picada", "botifarra": "butifarra",
     "salsitxes": "salchichas", "llom": "lomo", "costella": "costilla", "embotit": "embutido", "fuet": "fuet", "crema": "crema",
-    "nata": "nata", "flam": "flan", "gelat": "helado", "gelats": "helados", "aperitiu": "aperitivo", "pizza": "pizza",
+    "nata": "nata", "flam": "flan", "llimones": "limones", "maduixa": "fresa", "cireres": "cerezas", "pressec": "melocoton", "pinyes": "piñas",
+    "raims": "uvas", "nabius": "arandanos", "gerds": "frambuesas", "mandarines": "mandarinas", "taronges": "naranjas", "cebes": "cebollas",
+    "alls": "ajos", "porros": "puerros", "mongeta": "judia", "tendra": "verde", "albergínia": "berenjena", "alberginia": "berenjena",
+    "bledes": "acelgas", "api": "apio", "vedell": "ternera", "xai": "cordero", "anec": "pato", "conill": "conejo", "cuixes": "muslos",
+    "cuixa": "muslo", "filet": "filete", "filets": "filetes", "bistec": "filete", "mandonguilles": "albondigas", "hamburgueses": "hamburguesas",
+    "calamars": "calamares", "musclos": "mejillones", "cloisses": "almejas", "llagostins": "langostinos", "escamarlans": "cigalas",
+    "bacalla": "bacalao", "rap": "rape", "sardines": "sardinas", "anxoves": "anchoas", "seitons": "boquerones", "canelons": "canelones",
+    "galets": "caracolas", "fideus": "fideos", "torro": "turron", "neules": "barquillos", "bombons": "bombones", "torrades": "tostadas",
+    "croissants": "cruasanes", "coca": "coca", "pastis": "pastel", "tovallons": "servilletas", "bolquers": "pañales", "compreses": "compresas",
+    "raspall": "cepillo", "dents": "dientes", "desodorant": "desodorante", "sorra": "arena", "gats": "gatos", "gossos": "perros", "menjar": "comida",
+    "netejador": "limpiador", "neteja": "limpieza", "terra": "suelo", "vidres": "cristales", "fregall": "estropajo", "bosses": "bolsas",
+    "escombraries": "basura", "vinagre": "vinagre", "pebre": "pimienta", "sal": "sal", "llentia": "lenteja", "cigro": "garbanzo",
+    "grec": "griego", "grega": "griega", "blat": "trigo", "moro": "maiz", "nou": "nuez", "avellanes": "avellanas", "cacauets": "cacahuetes", "festucs": "pistachos", "pipes": "pipas",
+    "semidesnatada": "semidesnatada", "desnatada": "desnatada", "lactosa": "lactosa", "sucres": "azucares", "afegits": "añadidos",
+    "vermut": "vermut", "rosat": "rosado", "criança": "crianza", "crianca": "crianza", "escumos": "espumoso", "cigronet": "garbanzo", "gelat": "helado", "gelats": "helados", "aperitiu": "aperitivo", "pizza": "pizza",
 }
 NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|u|ud|uds)?$")   # los % se conservan: 70 % no es 85 % de cacao
 SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de decir lo mismo
@@ -63,7 +77,7 @@ SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de deci
     (r"\b0[.,']0\s*[%º]?(\s+sin alcohol)?|\bsin alcohol(\s+0[.,']0\s*[%º]?)?", "sinalcohol"), (r"\bs/\s*", "sin "), (r"\bc/\s*", "con "),
     (r"\bsemi\b", "semidesnatada"), (r"\bt(?:alla)?\s*[-.]?\s*(\d)\b", r"talla\1"), (r"(\w)['’]s\b", r"\1s"))]
 # palabras que no distinguen un producto de otro cuando marca y formato ya coinciden
-NEUTRAL = {"refresco", "grande", "original", "especial", "escoce", "dry", "gin", "licor", "aperitivo", "bitter", "clasico",
+NEUTRAL = {"refresco", "cola", "grande", "original", "especial", "escoce", "dry", "gin", "licor", "aperitivo", "bitter", "clasico",
            "clasica", "tradicional", "instantaneo", "soluble", "mese", "bebe", "energy", "mineral"}
 MIN_SCORE = 0.76
 # palabras que cambian el producto: si solo una de las dos lo dice, no son equivalentes
@@ -78,6 +92,14 @@ def strip_accents(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
+CATALAN = {"plusfresc", "bonpreu"}  # cadenas que nombran los productos en catalán
+
+
+def castellano(name: str) -> str:
+    """Palabras del nombre traducidas, para que "leche entera" encuentre "Llet sencera"."""
+    return " ".join(CA_ES[w] for w in re.findall(r"[a-z]+", strip_accents(name.lower())) if w in CA_ES and CA_ES[w] != w)
+
+
 def plain(s: str) -> str:
     s = strip_accents(s.lower())
     for rx, new in SAME_WORDS:
@@ -85,30 +107,38 @@ def plain(s: str) -> str:
     return s
 
 
-def head(name: str, brand: str | None) -> str:
-    """Primera palabra con significado: suele ser el tipo de producto (leche, champú, macarrones...)."""
-    for raw in re.findall(r"[a-z0-9%.,]+", plain(name)):
-        w = next(iter(tokens(raw, brand)), None)
-        if w:
-            return w
-    return ""
+def strip_brand(name: str, brand: str | None) -> tuple[str, set[str]]:
+    """Quita la marca del nombre: seguida si aparece así ("Llet sencera Llet Nostra" -> "llet sencera"); si no, palabra a palabra."""
+    text, bw = plain(name), re.findall(r"[a-z0-9]+", plain(brand or ""))
+    if bw:
+        text, n = re.subn(r"\b" + r"[^a-z0-9]*".join(map(re.escape, bw)) + r"\b", " ", text)
+        if n:
+            return text, set()
+    return text, set(bw) | {w[1:] for w in bw if w[0] in "ld" and len(w) > 2}  # "lor" también quita "l'or"
+
+
+def word(raw: str, brand_words: set[str]) -> str | None:
+    """Palabra normalizada (traducida, en singular), o None si no dice nada del producto."""
+    raw = raw.strip(".,")
+    w = CA_ES.get(raw, raw)
+    if len(w) > 4 and w.endswith(("ones", "ales", "eres")):  # plurales simples
+        w = w[:-2]
+    elif len(w) > 4 and w.endswith("s"):
+        w = w[:-1]
+    if {raw, w} & (STOP | OWN_BRANDS | brand_words) or NUM.match(w) or len(w) <= 1:
+        return None
+    return w
 
 
 def tokens(name: str, brand: str | None) -> frozenset[str]:
-    b = set(re.findall(r"[a-z0-9]+", plain(brand or "")))
-    b |= {w[1:] for w in b if w[0] in "ld" and len(w) > 2}  # "lor" también quita "l'or"
-    out = set()
-    for raw in re.findall(r"[a-z0-9%.,]+", plain(name)):
-        raw = raw.strip(".,")
-        w = CA_ES.get(raw, raw)
-        if len(w) > 4 and w.endswith(("ones", "ales", "eres")):  # plurales simples
-            w = w[:-2]
-        elif len(w) > 4 and w.endswith("s"):
-            w = w[:-1]
-        if {raw, w} & (STOP | OWN_BRANDS | b) or NUM.match(w) or len(w) <= 1:
-            continue
-        out.add(w)
-    return frozenset(out)
+    text, bw = strip_brand(name, brand)
+    return frozenset(w for raw in re.findall(r"[a-z0-9%.,]+", text) if (w := word(raw, bw)))
+
+
+def head(name: str, brand: str | None) -> str:
+    """Primera palabra con significado: suele ser el tipo de producto (leche, champú, macarrones...)."""
+    text, bw = strip_brand(name, brand)
+    return next((w for raw in re.findall(r"[a-z0-9%.,]+", text) if (w := word(raw, bw))), "")
 
 
 PACK = [re.compile(x) for x in (r"\bpack\s*-?\s*(\d+)\b", r"\b(\d+)\s?x\s?\d", r"\b(\d+)\s*(?:unidades|unidad|uds?|latas|botellas|bricks?|briks?)\b")]
@@ -298,13 +328,13 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         return [r["store"], str(r["store_product_id"]), name, r.get("brand") or "", r["price"],
                 r.get("price_per_unit"), r.get("reference_unit") or "", r.get("size"), r.get("size_unit") or "",
                 r.get("promo") or "", r.get("previous_price"), r.get("image") or "",
-                (r.get("subcategory") or r.get("category") or "")] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
+                castellano(r["name"]) if r["store"] in CATALAN else ""] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
 
     catalog = {
         "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores, "flyers": flyers,
                  "demo": bool(json.loads((src / "_demo").read_text()) if (src / "_demo").exists() else False)},
         "stores": [{"id": sid, "name": n, "available": sid in meta_stores} for sid, n in STORES],
-        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "cat", "flyer", "until"],  # flyer: número en meta.flyers
+        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "alias", "flyer", "until"],  # alias: nombre en castellano para el buscador; flyer: número en meta.flyers
         "p": [row(r) for r in rows],
         "same": {str(k): v for k, v in same.items()},
         "alt": {str(k): v for k, v in alt.items()},
