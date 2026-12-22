@@ -8,6 +8,8 @@ on:
     paths:
       - "web/**"
       - "build_web_data.py"
+      - "brands.py"
+      - "data/folletos/**"
       - ".github/workflows/web.yml"
   workflow_dispatch:
 

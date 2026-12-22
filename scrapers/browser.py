@@ -56,7 +56,11 @@ class JSONFetcher:
                       self.home, r.status_code)
             self.blocked = True
             return None
-        return r.text if r.status_code == 200 else None
+        if r.status_code != 200:
+            log.warning("%s -> HTTP %s", url, r.status_code)
+            return None
+        r.encoding = r.encoding if "charset" in r.headers.get("Content-Type", "").lower() else "utf-8"
+        return r.text
 
     def get(self, url: str):
         if self.blocked:
@@ -75,7 +79,7 @@ class JSONFetcher:
                       self.home, r.status_code)
             self.blocked = True
             return None
-        if r.status_code != 200:
+        if r.status_code not in (200, 206):  # 206: lista por partes (VTEX)
             log.warning("%s -> HTTP %s", url, r.status_code)
             return None
         try:

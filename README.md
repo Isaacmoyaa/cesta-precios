@@ -9,11 +9,33 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Mercadona | ✅ Listo (~5.000 productos) | API JSON de tienda.mercadona.es, por almacén (`MERCADONA_WH`, por defecto `bcn1`) |
 | Dia | ⛔ En pausa | Su API bloquea el acceso automático (Akamai). No se salta esa protección: hace falta permiso o un acuerdo de datos con Dia |
 | Alcampo | ⛔ En pausa | Su robots.txt lo permite, pero responde con un desafío anti-robots a los servidores de GitHub. Scraper listo (`python run.py alcampo`) |
-| Condis | 🧪 Beta | Páginas de categoría de compraonline.condis.es (su robots.txt lo permite); diagnóstico en el registro de la primera ejecución |
-| Consum | ⛔ Pendiente de permiso | Su robots.txt prohíbe leer su API (`/api/`) |
-| Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
+| Condis | ✅ Listo | Páginas de categoría de compraonline.condis.es con un navegador normal (`scrapers/render.py`), hasta el final de cada listado |
 | Carrefour | ✅ Con permiso de la cadena | API de listados por categorías (`/cloud-api/plp-food-papi`), con precio tachado y promociones |
+| Aldi | 🧪 Nuevo, a falta de la primera ejecución | Páginas de `aldi.es/productos` y `aldi.es/ofertas` |
+| La Sirena | 🧪 Nuevo, a falta de la primera ejecución | API pública de catálogo de lasirena.es |
+| Ametller Origen | 🧪 Nuevo, a falta de la primera ejecución | Páginas de categoría de su tienda online |
+| bonÀrea | 🧪 Nuevo, a falta de la primera ejecución | Páginas de categoría de bonarea-online.com con un navegador normal |
+| Consum | 📰 Ofertas del folleto | Su robots.txt prohíbe leer la API de la tienda (`/api/`): solo el folleto público (`data/folletos/`) |
+| Caprabo | 📰 Ofertas del folleto | Su tienda online bloquea el acceso automático: solo el folleto público (`data/folletos/`) |
+| Bonpreu-Esclat | ⛔ En pausa | Responde con un desafío anti-robots a los servidores de GitHub. El scraper está listo (`python run.py bonpreu`) para cuando haya permiso |
 | Lidl, Plusfresc | ⏳ Pendiente | Sin catálogo online completo: folletos de ofertas |
+
+Aldi, La Sirena, Ametller Origen, bonÀrea y Condis permiten la lectura en su `robots.txt`, pero no han dado un permiso expreso. Si alguna pide que se retiren sus datos, basta con quitarla de `DEFAULT` en `run.py` y borrar su archivo de `data/latest`.
+
+## Folletos de ofertas
+
+Cada folleto es un archivo en `data/folletos/<cadena>-<fecha de inicio>.json`:
+
+```json
+{"store": "consum", "title": "Oferta de Navidad", "from": "2026-12-17", "to": "2027-01-06", "url": "https://… (folleto original)", "area": "Tiendas Consum de Barcelona",
+ "offers": [{"name": "Cerveza 12x25 cl", "brand": "Estrella Damm", "size": 3.0, "unit": "l", "price": 6.96, "prev": 8.37, "page": 12}]}
+```
+
+- `promo`: oferta que baja el ticket (`2ª unidad -70%`, `3x2`, `2x6,50€`). `club`: ahorro que se acumula en la tarjeta; se muestra, pero no se descuenta del total.
+- `from` / `to` en una oferta: si vale menos días que el folleto. Cuando pasa su último día, la web la retira sola.
+- `eans`: códigos de barras, si el folleto los trae; sirven para emparejar con otras cadenas.
+- Solo se recogen datos (producto, precio, condiciones y fechas), nunca las fotos ni los textos del folleto, y siempre con enlace al original.
+- Al subir o cambiar un archivo de esa carpeta, la web se publica sola con las ofertas nuevas.
 
 ## Puesta en marcha
 
@@ -21,7 +43,7 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 2. En el repositorio: **Settings → Actions → General → Workflow permissions → Read and write**.
 3. **Settings → Pages → Source: GitHub Actions** (para publicar la web).
 4. Pestaña **Actions → Actualizar precios → Run workflow** para la primera ejecución (la primera tarda más porque pide la ficha de cada producto de Mercadona para tener marca y EAN; después solo las de los productos nuevos).
-5. A partir de ahí se ejecuta solo cada día a las 05:13 UTC.
+5. A partir de ahí se ejecuta solo cada día a las 03:13 UTC (04:13 en España en invierno).
 
 ## La web
 
@@ -32,7 +54,7 @@ Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvi
 - **Mi armario**: sus productos de siempre, con foto; un toque los añade a la lista.
 - **Lista**: reparto óptimo entre sus súpers con máximo de tiendas, coste de ir a una más, ofertas y *Máximo ahorro* (con opción de bloquear la marca de un producto).
 
-Las equivalencias las calcula `build_web_data.py`: mismo EAN = mismo producto; nombre parecido + mismo formato = alternativa.
+Las equivalencias las calcula `build_web_data.py`: mismo EAN, o misma marca + mismas palabras + mismo formato = mismo producto; nombre parecido + formato parecido = alternativa. Las marcas se reconocen con `brands.py`.
 
 Probar en local sin datos reales:
 
@@ -96,10 +118,9 @@ WHERE a.day = date('now','-7 day') AND b.day = date('now') AND b.price > a.price
 
 ## Próximos pasos
 
-1. Ajustar Dia con el registro de la primera ejecución y añadir Alcampo y Bonpreu-Esclat.
-2. **Emparejar productos iguales entre cadenas**: primero por EAN y después con IA (nombre + marca + formato) para las marcas propias, guardando la equivalencia en una tabla `matches`.
-3. Ofertas de folleto (3x2, 2ª unidad…) de Lidl y Plusfresc.
-4. Publicar `data/latest` como JSON para que la app lo lea directamente.
+1. Revisar el registro de la primera ejecución de las cadenas nuevas.
+2. Folletos de Bonpreu-Esclat, Plusfresc y Lidl, y lectura automática cada semana.
+3. Emparejar marcas propias entre cadenas con IA (nombre + formato), guardando la equivalencia en una tabla `matches`.
 
 ## Uso responsable
 

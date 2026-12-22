@@ -19,7 +19,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from scrapers import bonpreu, carrefour, condis, dia, mercadona
+from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, mercadona, vtex
 from scrapers.common import Product, save_json
 
 DATA = Path(__file__).parent / "data"
@@ -30,11 +30,18 @@ SCRAPERS = {
     "alcampo": lambda a: bonpreu.scrape("alcampo"),
     "carrefour": lambda a: carrefour.scrape(),
     "condis": lambda a: condis.scrape(),
+    "aldi": lambda a: aldi.scrape(),
+    "bonarea": lambda a: bonarea.scrape(),
+    "ametller": lambda a: ametller.scrape(),
+    "lasirena": lambda a: vtex.scrape("lasirena"),
 }
 # Dia y Bonpreu-Esclat bloquean las peticiones automáticas: no se ejecutan salvo que se pidan
 # expresamente (python run.py dia), por ejemplo si llegamos a un acuerdo de datos con ellas.
-DEFAULT = ["mercadona", "carrefour", "condis"]  # Carrefour: con permiso de la cadena (dic. 2026)
-MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000, "carrefour": 2000, "condis": 500}  # por debajo, algo ha fallado: no se sobrescribe
+# Carrefour: con permiso de la cadena (dic. 2026). Aldi, Ametller, La Sirena, bonÀrea y Condis: su
+# robots.txt permite leer los precios; si alguna bloquea o pide que no lo hagamos, se quita de aquí.
+DEFAULT = ["mercadona", "aldi", "lasirena", "ametller", "carrefour", "bonarea", "condis"]
+MIN_EXPECTED = {"mercadona": 2000, "dia": 1000, "bonpreu": 1000, "alcampo": 1000, "carrefour": 2000, "condis": 500,
+                "aldi": 500, "ametller": 500, "lasirena": 150, "bonarea": 400}  # por debajo, algo ha fallado: no se sobrescribe
 
 
 def write_history(store: str, products: list[Product]):

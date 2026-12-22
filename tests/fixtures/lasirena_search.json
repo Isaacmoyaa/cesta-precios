@@ -1,0 +1,9 @@
+[{"productId":"1441","productName":"Bogavante","brand":"La Sirena","linkText":"bogavante--1441","categories":["/Marisco/Bogavantes y langostas/","/Marisco/"],"link":"https://www.lasirena.es/bogavante--1441/p",
+"Información complementaria":["{\"caliber\":\"350/400 g\",\"netAmountGrams\":0.35,\"desUnidadMedidaEtiq\":\"KILOS\",\"cantidadUnidadMedidaEtiq\":0.35}"],
+"items":[{"itemId":"1441","name":"Bogavante","ean":"8414532014411","images":[{"imageUrl":"https://lasirena.vteximg.com.br/arquivos/ids/371751/bogavante-crudo-lasirena-online.jpg?v=638626928181430000"}],
+"sellers":[{"sellerId":"1","sellerDefault":true,"commertialOffer":{"Price":12.99,"ListPrice":12.99,"IsAvailable":true,"DiscountHighLight":[],"Teasers":[],"PromotionTeasers":[]}}]}]},
+{"productId":"2002","productName":"Croquetas de jamón","brand":"La Sirena","categories":["/Precocinados/Croquetas/"],"link":"https://www.lasirena.es/croquetas--2002/p",
+"Información complementaria":["{\"netAmountGrams\":0.5,\"desUnidadMedidaEtiq\":\"KILOS\",\"cantidadUnidadMedidaEtiq\":0.5}"],
+"items":[{"itemId":"2002","name":"Croquetas de jamón","ean":"8414532020021","images":[],
+"sellers":[{"sellerId":"1","sellerDefault":true,"commertialOffer":{"Price":3.99,"ListPrice":4.99,"IsAvailable":true,"DiscountHighLight":[],"Teasers":[{"<Name>k__BackingField":"2ª unidad 50% croquetas"}],"PromotionTeasers":[]}}]}]},
+{"productId":"2003","productName":"Agotado","brand":"La Sirena","categories":[],"items":[{"itemId":"2003","sellers":[{"commertialOffer":{"Price":0,"ListPrice":0,"IsAvailable":false}}]}]}]

@@ -1,6 +1,7 @@
 """Prepara los datos que usa la web: web/data/catalog.json
 
 - Catálogo compacto de todas las cadenas (solo los campos que necesita la web).
+- Ofertas de los folletos vigentes (data/folletos/*.json), con su fecha de fin y el enlace al folleto original.
 - Equivalencias entre productos para "Máximo ahorro":
     same: el mismo producto en otra cadena (mismo EAN).
     alt:  productos parecidos (mismo tipo y formato) de otras marcas, en cualquier cadena.
@@ -16,17 +17,22 @@ import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from brands import detector, norm_brand
 
 STORES = [  # orden en la web; las que no tienen datos aparecen como "próximamente"
-    ("mercadona", "Mercadona"), ("carrefour", "Carrefour"), ("condis", "Condis"), ("dia", "Dia"),
-    ("bonpreu", "Bonpreu-Esclat"), ("alcampo", "Alcampo"), ("consum", "Consum"),
-    ("lidl", "Lidl"), ("plusfresc", "Plusfresc"),
+    ("mercadona", "Mercadona"), ("condis", "Condis"), ("consum", "Consum"), ("caprabo", "Caprabo"), ("carrefour", "Carrefour"),
+    ("aldi", "Aldi"), ("lidl", "Lidl"), ("bonpreu", "Bonpreu-Esclat"), ("bonarea", "bonÀrea"), ("ametller", "Ametller Origen"),
+    ("lasirena", "La Sirena"), ("dia", "Dia"), ("alcampo", "Alcampo"), ("plusfresc", "Plusfresc"),
 ]
 OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
-              "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "condis", "consum", "milbona", "plusfresc", "lactea", "al", "punto"}
+              "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "condis", "consum", "milbona", "plusfresc", "lactea", "al", "punto",
+              "eroski", "seleqtia", "bonarea", "ametller", "milsani", "lyttos", "gutbio"}
 STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
         "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
-        "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb"}
+        "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb",
+        "do", "o", "gama", "senalada", "100%"}
 # Bonpreu-Esclat nombra en catalán: se traduce al castellano para emparejar con el resto
 CA_ES = {
     "llet": "leche", "sencera": "entera", "ous": "huevos", "ou": "huevo", "pa": "pan", "motlle": "molde", "oli": "aceite",
@@ -51,12 +57,20 @@ CA_ES = {
     "salsitxes": "salchichas", "llom": "lomo", "costella": "costilla", "embotit": "embutido", "fuet": "fuet", "crema": "crema",
     "nata": "nata", "flam": "flan", "gelat": "helado", "gelats": "helados", "aperitiu": "aperitivo", "pizza": "pizza",
 }
-NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|%|u|ud|uds)?$")
+NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|u|ud|uds)?$")   # los % se conservan: 70 % no es 85 % de cacao
+SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de decir lo mismo
+    (r"zero\s+azucar(es)?\s+zero\s+cafeina|zero\s+zero", "zerozero"), (r"zero\s+azucar(es)?", "zero"),
+    (r"\b0[.,']0\s*[%º]?(\s+sin alcohol)?|\bsin alcohol(\s+0[.,']0\s*[%º]?)?", "sinalcohol"), (r"\bs/\s*", "sin "), (r"\bc/\s*", "con "),
+    (r"\bsemi\b", "semidesnatada"), (r"\bt(?:alla)?\s*[-.]?\s*(\d)\b", r"talla\1"), (r"(\w)['’]s\b", r"\1s"))]
+# palabras que no distinguen un producto de otro cuando marca y formato ya coinciden
+NEUTRAL = {"refresco", "grande", "original", "especial", "escoce", "dry", "gin", "licor", "aperitivo", "bitter", "clasico",
+           "clasica", "tradicional", "instantaneo", "soluble", "mese", "bebe", "energy", "mineral"}
 MIN_SCORE = 0.76
 # palabras que cambian el producto: si solo una de las dos lo dice, no son equivalentes
 CRITICAL = {"sin", "lactosa", "gluten", "light", "extra", "eco", "ecologico", "bio", "integral", "desnatada",
             "semidesnatada", "entera", "zero", "descafeinado", "virgen", "fresco", "congelado", "azucar", "0%", "sal",
-            "vegetal", "cabra", "oveja", "infantil", "bebe", "talla", "blanca", "color", "negro", "rubio"}
+            "vegetal", "cabra", "oveja", "infantil", "bebe", "blanca", "color", "negro", "rubio", "zerozero", "sinalcohol",
+            "reserva", "crianza", "rosado", "tinto", "blanco", *(f"talla{n}" for n in range(9))}
 MAX_ALT = 8
 
 
@@ -64,10 +78,16 @@ def strip_accents(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
+def plain(s: str) -> str:
+    s = strip_accents(s.lower())
+    for rx, new in SAME_WORDS:
+        s = rx.sub(new, s)
+    return s
+
+
 def head(name: str, brand: str | None) -> str:
     """Primera palabra con significado: suele ser el tipo de producto (leche, champú, macarrones...)."""
-    t = re.findall(r"[a-z0-9%.,]+", strip_accents(name.lower()))
-    for raw in t:
+    for raw in re.findall(r"[a-z0-9%.,]+", plain(name)):
         w = next(iter(tokens(raw, brand)), None)
         if w:
             return w
@@ -75,10 +95,11 @@ def head(name: str, brand: str | None) -> str:
 
 
 def tokens(name: str, brand: str | None) -> frozenset[str]:
-    t = re.findall(r"[a-z0-9%.,]+", strip_accents(name.lower()))
-    b = set(re.findall(r"[a-z0-9]+", strip_accents((brand or "").lower())))
+    b = set(re.findall(r"[a-z0-9]+", plain(brand or "")))
+    b |= {w[1:] for w in b if w[0] in "ld" and len(w) > 2}  # "lor" también quita "l'or"
     out = set()
-    for raw in t:
+    for raw in re.findall(r"[a-z0-9%.,]+", plain(name)):
+        raw = raw.strip(".,")
         w = CA_ES.get(raw, raw)
         if len(w) > 4 and w.endswith(("ones", "ales", "eres")):  # plurales simples
             w = w[:-2]
@@ -88,6 +109,18 @@ def tokens(name: str, brand: str | None) -> frozenset[str]:
             continue
         out.add(w)
     return frozenset(out)
+
+
+PACK = [re.compile(x) for x in (r"\bpack\s*-?\s*(\d+)\b", r"\b(\d+)\s?x\s?\d", r"\b(\d+)\s*(?:unidades|unidad|uds?|latas|botellas|bricks?|briks?)\b")]
+
+
+def pack(r: dict) -> int | None:
+    """Número de envases, si se sabe: 12 latas de 33 cl y 2 botellas de 2 l suman casi lo mismo, pero no son lo mismo."""
+    for text in (r.get("packaging") or "", r["name"]):
+        for rx in PACK:
+            if m := rx.search(plain(text)):
+                return int(m[1])
+    return 1 if (r.get("packaging") or "") in ("Botella", "Lata", "Brik", "Botellín", "Garrafa") else None
 
 
 def size_ok(a, b) -> bool:
@@ -109,9 +142,59 @@ def previous_prices(src: Path, store: str, today: str) -> dict[str, float]:
         return {r["store_product_id"]: float(r["price"]) for r in csv.DictReader(fh) if r.get("price")}
 
 
-def build(src: Path, out: Path):
+TAIL = re.compile(r"\s(?:\(|\d+\s?x\s?\d|\d+(?:\+\d+)?\s(?:uds?|dosis|rollos|sobres)\b).*$")  # "12x33 cl", "20 uds", "(gama señalada)"
+
+
+def flyer_name(o: dict) -> str:
+    """'Cerveza 12x33 cl' + 'Estrella Damm' -> 'Cerveza Estrella Damm 12x33 cl'."""
+    name, brand = o["name"], o.get("brand")
+    if brand and not set(re.findall(r"\w+", plain(brand))) <= set(re.findall(r"\w+", plain(name))):
+        m = TAIL.search(name)
+        name = f"{name[:m.start()]} {brand}{name[m.start():]}" if m else f"{name} {brand}"
+    return name + (f", {o['note']}" if o.get("note") else "")
+
+
+def load_flyers(folder: Path, today: str) -> tuple[list[dict], list[dict]]:
+    """Ofertas de los folletos que valen hoy. Cada una lleva su último día para que la web la retire sola al caducar."""
+    flyers, rows = [], []
+    for f in sorted(folder.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if not d["from"] <= today <= d["to"]:
+            continue
+        n, ids = 0, set()
+        for o in d["offers"]:
+            until = min(o.get("to") or d["to"], d["to"])
+            if until < today or (o.get("from") or d["from"]) > today:
+                continue
+            name = flyer_name(o)
+            pid = base = "f-" + "-".join(re.findall(r"[a-z0-9]+", strip_accents(f"{name} {o['size'] or ''}{o['unit'] or ''}".lower())))
+            k = 2
+            while pid in ids:
+                pid, k = f"{base}-{k}", k + 1
+            ids.add(pid)
+            rows.append({"store": d["store"], "store_product_id": pid, "name": name, "brand": o.get("brand"), "price": o["price"],
+                         "price_per_unit": round(o["price"] / o["size"], 2) if o.get("size") else None, "reference_unit": o.get("unit"),
+                         "size": o.get("size"), "size_unit": o.get("unit"), "promo": o.get("promo") or o.get("club"),
+                         "previous_price": o.get("prev"), "eans": o.get("eans") or [], "flyer": len(flyers) + 1, "until": until})
+            n += 1
+        flyers.append({"store": d["store"], "title": d["title"], "from": d["from"], "to": d["to"], "url": d["url"],
+                       "area": d.get("area") or "", "read": d.get("read") or "", "n": n})
+    return flyers, rows
+
+
+def variants(name: str) -> list[str]:
+    """'Refresco de naranja o limón' son dos productos: devuelve el nombre de cada uno."""
+    m = re.search(r"((?:[a-z0-9]+, )*[a-z0-9]+) o ([a-z0-9]+)", plain(name))
+    if not m:
+        return [name]
+    s = plain(name)
+    return [s[:m.start()] + x + s[m.end():] for x in [*m[1].split(", "), m[2]]]
+
+
+def build(src: Path, out: Path, folletos: Path | None = None, today: str | None = None):
     rows = []
     meta_stores = {}
+    day = today or datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     for sid, _ in STORES:
         f = src / f"{sid}.json"
         if not f.exists():
@@ -129,39 +212,57 @@ def build(src: Path, out: Path):
             print(f"{sid}: {drops} bajadas de precio respecto al día anterior")
         meta_stores[sid] = {"n": len(data), "updated": max((r.get("scraped_at") or "" for r in data), default="")}
         rows += data
+    flyers, offers = load_flyers(folletos, day) if folletos else ([], [])
+    rows += offers
+    for f in flyers:
+        m = meta_stores.setdefault(f["store"], {"n": 0, "updated": ""})
+        m["offers"] = m.get("offers", 0) + f["n"]
+        print(f"{f['store']}: folleto «{f['title']}» hasta {f['to']}, {f['n']} ofertas vigentes hoy")
 
     # índices
-    toks = [tokens(r["name"], r.get("brand")) for r in rows]
-    heads = [head(r["name"], r.get("brand")) for r in rows]
+    find = detector(rows, OWN_BRANDS)
+    brand = [norm_brand(r.get("brand")) or find(r["name"]) or "" for r in rows]
+    toks = [tokens(r["name"], b) for r, b in zip(rows, brand)]
+    heads = [head(r["name"], b) for r, b in zip(rows, brand)]
     inv = defaultdict(list)
     for i, ts in enumerate(toks):
         for w in ts:
             inv[w].append(i)
     by_ean = defaultdict(list)
     for i, r in enumerate(rows):
-        if r.get("ean"):
-            by_ean[r["ean"]].append(i)
+        for e in r.get("eans") or [r.get("ean")]:  # en un folleto, una oferta puede valer para varios sabores
+            if e:
+                by_ean[e].append(i)
 
-    # mismo producto de marca de fabricante en otra cadena sin EAN (Carrefour, Dia...):
-    # misma marca, mismas palabras y mismo formato (±3 %)
-    def brand_key(r, ts):
-        b = strip_accents((r.get("brand") or "").lower()).strip()
-        if not b or set(re.findall(r"[a-z0-9]+", b)) & OWN_BRANDS or not ts or not r.get("size"):
-            return None
-        return (b, ts, r.get("reference_unit") or "")
+    packs = [pack(r) for r in rows]
+
+    def close(i, j, tol):
+        a, b = rows[i].get("size"), rows[j].get("size")
+        if a and b and a >= 1.5 and rows[i].get("reference_unit") == "l":
+            tol = min(tol, 0.006)  # 3,96 l son 12 latas; 4 l son 2 botellas
+        return (not a or not b or abs(a / b - 1) <= tol) and (not packs[i] or not packs[j] or packs[i] == packs[j])
+
+    # mismo producto de marca de fabricante en otra cadena sin EAN (Condis, folletos...):
+    # misma marca, mismas palabras (sin contar las que no distinguen) y mismo formato (±3 %)
+    def brand_keys(i):
+        r, b = rows[i], brand[i]
+        if not b or set(b.split()) & OWN_BRANDS or not r.get("size"):
+            return []
+        return [(b, tokens(v, b) - NEUTRAL, r.get("reference_unit") or "") for v in variants(r["name"])]
+    keys = [brand_keys(i) for i in range(len(rows))]
     by_brand = defaultdict(list)
-    for i, r in enumerate(rows):
-        k = brand_key(r, toks[i])
-        if k:
+    for i, ks in enumerate(keys):
+        for k in ks:
             by_brand[k].append(i)
 
     same, alt = {}, {}
     for i, r in enumerate(rows):
-        s = [j for j in by_ean.get(r.get("ean"), []) if j != i and rows[j]["store"] != r["store"]] if r.get("ean") else []
-        k = brand_key(r, toks[i])
-        if k:
-            s += [j for j in by_brand[k] if j != i and j not in s and rows[j]["store"] != r["store"]
-                  and abs(rows[j]["size"] / r["size"] - 1) <= 0.03]
+        s = []
+        for e in r.get("eans") or [r.get("ean")]:
+            s += [j for j in by_ean.get(e, []) if j not in s and rows[j]["store"] != r["store"]
+                  and close(i, j, 0.03 if len(r.get("eans") or []) > 1 or len(rows[j].get("eans") or []) > 1 else 0.2)] if e else []
+        for k in keys[i]:
+            s += [j for j in by_brand[k] if j not in s and rows[j]["store"] != r["store"] and close(i, j, 0.03)]
         if s:
             same[i] = s
         ti = toks[i]
@@ -192,16 +293,18 @@ def build(src: Path, out: Path):
             alt[i] = [j for _, _, j in scored[:MAX_ALT]]
 
     def row(r):
-        return [r["store"], str(r["store_product_id"]), r["name"], r.get("brand") or "", r["price"],
+        n = re.fullmatch(r"Pack-(\d+)", r.get("packaging") or "")
+        name = r["name"] + (f", pack de {n[1]}" if n and n[1] != "1" and "pack" not in r["name"].lower() else "")
+        return [r["store"], str(r["store_product_id"]), name, r.get("brand") or "", r["price"],
                 r.get("price_per_unit"), r.get("reference_unit") or "", r.get("size"), r.get("size_unit") or "",
                 r.get("promo") or "", r.get("previous_price"), r.get("image") or "",
-                (r.get("subcategory") or r.get("category") or "")]
+                (r.get("subcategory") or r.get("category") or "")] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
 
     catalog = {
-        "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores,
+        "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores, "flyers": flyers,
                  "demo": bool(json.loads((src / "_demo").read_text()) if (src / "_demo").exists() else False)},
         "stores": [{"id": sid, "name": n, "available": sid in meta_stores} for sid, n in STORES],
-        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "cat"],
+        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "cat", "flyer", "until"],  # flyer: número en meta.flyers
         "p": [row(r) for r in rows],
         "same": {str(k): v for k, v in same.items()},
         "alt": {str(k): v for k, v in alt.items()},
@@ -215,5 +318,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="data/latest")
     ap.add_argument("--out", default="web/data/catalog.json")
+    ap.add_argument("--folletos", default="data/folletos")
     a = ap.parse_args()
-    build(Path(a.src), Path(a.out))
+    build(Path(a.src), Path(a.out), Path(a.folletos))

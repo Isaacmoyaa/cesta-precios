@@ -1,9 +1,14 @@
+import contextlib
+import io
 import json
+import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
-from scrapers import bonpreu, carrefour, condis, dia, mercadona
-from scrapers.common import parse_size, to_float
+import build_web_data
+from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, mercadona, vtex
+from scrapers.common import Product, fix_size, parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -75,18 +80,161 @@ class Carrefour(unittest.TestCase):
             "/supermercado/bebidas/cat20003/c", "/supermercado/frescos/frutas/sandias-y-melones/cat370013/c",
             "/supermercado/frescos/frutas/uvas/cat220013/c"])
 
+class Sizes(unittest.TestCase):
+    def test_packs(self):
+        for text, want in {
+            "cerveza estrella damm 25 cl 12 unidades": (3.0, "l"), "cerveza est.damm botella 20cl 6 unidades": (1.2, "l"),
+            "Yogur natural 4 u. de 125 g": (0.5, "kg"), "pack de 8 x 125 g": (1.0, "kg"), "Agua 1,5 l 1 unidad": (1.5, "l"),
+            "Leche fresca A2 1,5L": (1.5, "l"), "Huevos L 12 unidades": (12, "ud"), "Caldo 2 uni x 1 l": (2.0, "l"),
+        }.items():
+            self.assertEqual(parse_size(text), want, text)
+
+    def test_fix_size(self):
+        # precio por litro mal puesto en origen (24,92 €/l): manda el formato del nombre
+        p = fix_size(Product("condis", "1", "cerveza 20cl 6 unidades", 2.99, size=1.2, size_unit="l", price_per_unit=24.92, reference_unit="l"))
+        self.assertEqual((p.size, p.price_per_unit), (1.2, 2.49))
+        # el nombre no dice el peso total: se deduce de precio ÷ €/l
+        p = fix_size(Product("condis", "2", "batido 3 unidades", 1.99, size=3, size_unit="ud", price_per_unit=3.32, reference_unit="l"))
+        self.assertEqual((p.size, p.size_unit), (0.599, "l"))
+
 
 class Condis(unittest.TestCase):
-    def test_cards(self):
+    def cards(self):
         from bs4 import BeautifulSoup
         soup = BeautifulSoup((FIX / "condis_category.html").read_text(encoding="utf-8"), "html.parser")
-        q, paleta, cerveza = condis.from_cards(soup, "Ofertas")
-        self.assertEqual((q.store_product_id, q.price, q.previous_price, q.price_per_unit, q.reference_unit),
-                         ("123456", 1.94, 1.95, 7.76, "kg"))
-        self.assertEqual(q.promo, "Segunda Unidad 50%")
-        self.assertEqual(q.name, "Quinoa sos 250 g")
-        self.assertEqual(paleta.promo, "2ªu 70%")
-        self.assertEqual((cerveza.price, cerveza.reference_unit, cerveza.size), (1.89, "l", 0.5))
+        return {p.store_product_id: p for p in condis.from_cards(soup, "Ofertas")}
+
+    def test_cards(self):
+        c = self.cards()
+        q = c["123456"]
+        self.assertEqual((q.name, q.price, q.previous_price, q.price_per_unit, q.reference_unit, q.promo),
+                         ("Quinoa sos 250 g", 1.94, 1.95, 7.76, "kg", "Segunda Unidad 50%"))
+        self.assertEqual(c["777"].promo, "2ªu 70%")
+        self.assertEqual(c["616041"].image, "https://cdn.condis.es/fit-in/190x200/es/products/616041.jpg")
+
+    def test_direct_discount(self):
+        p = self.cards()["616041"]  # 14,39 € con "Dto 2.20€ en la unidad": se pagan 12,19 €
+        self.assertEqual((p.price, p.previous_price, p.price_per_unit), (12.19, 15.19, 17.42))
+
+    def test_sizes_are_not_offers(self):
+        self.assertIsNone(self.cards()["222333"].promo)  # servilletas 33x33
+
+    def test_never_takes_price_from_neighbour(self):
+        c = self.cards()
+        self.assertEqual((c["190001"].price, c["190001"].price_per_unit), (3.48, 6.96))  # al peso: "€/Kg"
+        self.assertNotIn("190002", c)  # sin precio visible: se descarta, no hereda el del vecino
+
+
+class Aldi(unittest.TestCase):
+    TODAY = date(2026, 12, 22)
+
+    def test_category(self):
+        prods, links = aldi.parse_page((FIX / "aldi_category.html").read_text(encoding="utf-8"), self.TODAY)
+        zero, limon, tonica, cola = prods
+        self.assertEqual((zero.store_product_id, zero.price, zero.size, zero.price_per_unit), ("794400", 2.19, 2.0, 1.1))
+        self.assertEqual((limon.price, limon.previous_price), (1.85, None))      # la oferta empieza el 26: aún no vale
+        self.assertEqual((tonica.price, tonica.promo), (1.83, "2ª ud al -50%"))  # 0,91 es el precio de la 2ª unidad
+        self.assertEqual((cola.brand, cola.price), ("River", 0.34))
+        self.assertIn("/productos/bebidas/zumos.html", links)
+        later = aldi.parse_page((FIX / "aldi_category.html").read_text(encoding="utf-8"), date(2026, 12, 27))[0]
+        self.assertEqual((later[1].price, later[1].previous_price), (1.5, 1.85))
+        self.assertIsNone(later[2].promo)  # la 2ª unidad acabó el 22
+
+    def test_offers(self):
+        o = aldi.parse_offers((FIX / "aldi_ofertas.html").read_text(encoding="utf-8"), self.TODAY)
+        self.assertEqual([p.store_product_id for p in o], ["601502100", "601502200"])  # ni menaje ni lo que empieza el 26
+        self.assertEqual((o[1].price, o[1].previous_price), (5.99, 7.99))
+
+
+class OtherStores(unittest.TestCase):
+    def test_lasirena(self):
+        data = json.loads((FIX / "lasirena_search.json").read_text(encoding="utf-8"))
+        bog, cro, out = [vtex.normalize("lasirena", d) for d in data]
+        self.assertEqual((bog.price, bog.size, bog.price_per_unit, bog.ean, bog.previous_price), (12.99, 0.35, 37.11, "8414532014411", None))
+        self.assertEqual((cro.previous_price, cro.promo), (4.99, "2ª unidad 50% croquetas"))
+        self.assertIsNone(out)  # agotado
+
+    def test_ametller(self):
+        prods, more = ametller.parse_page((FIX / "ametller_category.html").read_text(encoding="utf-8"))
+        pina, galletas, yogur = prods
+        self.assertTrue(more)
+        self.assertEqual((pina.price, pina.promo, pina.size, pina.price_per_unit), (3.79, "2x6,50€", 1.7, 2.23))
+        self.assertEqual(galletas.promo, "2ªu - 30%")
+        self.assertEqual((yogur.brand, yogur.price, yogur.size), ("Ametller Origen", 1.99, 0.5))
+
+    def test_bonarea(self):
+        prods, cat = bonarea.parse((FIX / "bonarea_category.html").read_text(encoding="utf-8"))
+        leche, lomo, huevos, banana = prods
+        self.assertEqual((cat, leche.store_product_id, leche.price, leche.size, leche.price_per_unit), ("Leche", "0003", 5.76, 6.0, 0.96))
+        self.assertEqual((lomo.promo, lomo.size, lomo.packaging), ("Bajada de precio", 0.121, "peso aproximado"))
+        self.assertEqual((huevos.reference_unit, huevos.size), ("ud", 12))
+        self.assertEqual(banana.price, 2.04)
+
+
+class WebData(unittest.TestCase):
+    """Folletos y equivalencias entre cadenas."""
+
+    def build(self, today, rows=(), offers=()):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "latest").mkdir()
+            (d / "folletos").mkdir()
+            for store in {r["store"] for r in rows}:
+                (d / "latest" / f"{store}.json").write_text(json.dumps([r for r in rows if r["store"] == store]), encoding="utf-8")
+            (d / "folletos" / "a.json").write_text(json.dumps({"store": "caprabo", "title": "t", "from": "2026-12-17", "to": "2027-01-06",
+                                                               "url": "https://x", "offers": list(offers)}), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                build_web_data.build(d / "latest", d / "out.json", d / "folletos", today)
+            return json.loads((d / "out.json").read_text(encoding="utf-8"))
+
+    OFFERS = [{"name": "Cerveza 12x25 cl", "brand": "Estrella Damm", "size": 3.0, "unit": "l", "price": 6.5, "prev": 7.0},
+              {"name": "Cola de rape", "brand": None, "size": 1.0, "unit": "kg", "price": 23.99, "to": "2026-12-25"},
+              {"name": "Refresco de naranja o limón 2x2 l", "brand": "Fanta", "size": 4.0, "unit": "l", "price": 3.0},
+              {"name": "Leche semidesnatada", "brand": "Asturiana", "size": 1.0, "unit": "l", "price": 1.0, "club": "2ª unidad -50% (se acumula en la tarjeta)"}]
+
+    @staticmethod
+    def p(store, pid, name, price, size, unit="l", **k):
+        return {"store": store, "store_product_id": pid, "name": name, "price": price, "size": size, "reference_unit": unit, "size_unit": unit, **k}
+
+    def test_offers_expire(self):
+        self.assertEqual(len(self.build("2026-12-22", offers=self.OFFERS)["p"]), 4)
+        c = self.build("2026-12-26", offers=self.OFFERS)
+        self.assertNotIn("Cola de rape", [r[2] for r in c["p"]])         # esa oferta acababa el 25
+        self.assertEqual({r[14] for r in c["p"]}, {"2027-01-06"})        # las demás llevan su último día
+        self.assertEqual(self.build("2027-01-07", offers=self.OFFERS)["p"], [])
+        self.assertEqual(self.build("2026-12-16", offers=self.OFFERS)["p"], [])
+
+    def test_same_product_across_stores(self):
+        rows = [self.p("mercadona", "1", "Cerveza Estrella Damm", 6.96, 3.0, brand="Estrella Damm", packaging="Pack-12"),
+                self.p("mercadona", "2", "Cerveza Estrella Damm", 8.28, 3.96, brand="Estrella Damm", packaging="Pack-12"),
+                self.p("mercadona", "3", "Refresco Fanta naranja", 3.4, 4.0, brand="Fanta", packaging="Pack-2"),
+                self.p("condis", "4", "Cerveza estrella damm 25 cl 12 unidades", 6.99, 3.0),
+                self.p("condis", "5", "Cerveza free damm sin alcohol 25 cl 12 unidades", 6.99, 3.0),
+                self.p("condis", "6", "Leche asturiana semi botella 1 l", 1.12, 1.0),
+                self.p("condis", "7", "Leche asturiana sin lactosa semi 1 l", 1.22, 1.0)]
+        c = self.build("2026-12-22", rows, self.OFFERS)
+        ids = [r[1] for r in c["p"]]
+        same = {ids[int(k)]: {ids[j] for j in v} for k, v in c["same"].items()}
+        beer = next(i for i in ids if "estrella-damm" in i)
+        self.assertEqual(same["1"], {"4", beer})          # mismo formato: 12 x 25 cl
+        self.assertNotIn("2", same)                       # 12 x 33 cl no es lo mismo
+        self.assertNotIn("5", same)                       # ni la sin alcohol
+        self.assertEqual({i[:9] for i in same["3"]}, {"f-refresc"})  # "naranja o limón" vale para la de naranja
+        self.assertEqual({i[:7] for i in same["6"]}, {"f-leche"})    # semi = semidesnatada
+        self.assertNotIn("7", same)
+
+    def test_real_flyers(self):
+        for f in (Path(__file__).parent.parent / "data" / "folletos").glob("*.json"):
+            d = json.loads(f.read_text(encoding="utf-8"))
+            self.assertLessEqual(d["from"], d["to"], f.name)
+            self.assertTrue(d["url"].startswith("https://"), f.name)
+            self.assertIn(d["store"], dict(build_web_data.STORES), f.name)
+            for o in d["offers"]:
+                self.assertGreater(o["price"], 0, o)
+                self.assertTrue(o["name"], o)
+                if o.get("prev"):
+                    self.assertGreater(o["prev"], o["price"], o)
+                self.assertLessEqual(o.get("to") or d["to"], d["to"], o)
 
 
 if __name__ == "__main__":

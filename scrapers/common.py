@@ -94,32 +94,108 @@ def norm_unit(u: str | None) -> str | None:
     return UNIT_ALIASES.get(u.strip().lower().rstrip("."), u.strip().lower())
 
 
-SIZE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|g|gr|l|ml|cl|ud|uds|unidades)\b", re.I)
+SIZE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|litros|litro|l|ml|cl|uds|ud|unidades|unidad|u)\b", re.I)
+_VOL = r"(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|litros|litro|l|ml|cl)"
+_UDS = r"(?:uds?|unidades|unidad|unid|uni|un|u|latas?|botellas?|botellines|bricks?|briks?|brics?|tarrinas?|sobres?|vasitos?|bolsitas?|packs?)"
+# formatos con varias unidades: "6 x 1 L", "12 latas de 33 cl", "4 u. de 125 g" / "25 cl pack 6 unidades", "125 g x 4 uds"
+MULTI_RES = (
+    re.compile(r"(?<![\d.,])(\d{1,2})\s*[x×*]\s*" + _VOL + r"\b", re.I),
+    re.compile(r"(?<![\d.,])(\d{1,2})\s*" + _UDS + r"\.?\s*(?:de|x)\s*" + _VOL + r"\b", re.I),
+)
+MULTI_AFTER = re.compile(_VOL + r"\b\.?\s*(?:lata|botella|brick)?\s*(?:pack|x|-|·|paq\.?|p-)?\s*(?:de\s*)?(?<![\d.,])(\d{1,2})\s*" + _UDS + r"\b", re.I)
 
 
-MULTI_RE = re.compile(r"(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|gr|l|ml|cl)\b", re.I)
+def _to_base(n: float, u: str) -> tuple[float, str]:
+    u = norm_unit(u)
+    if u == "g":
+        return round(n / 1000, 4), "kg"
+    if u == "ml":
+        return round(n / 1000, 4), "l"
+    if u == "cl":
+        return round(n / 100, 4), "l"
+    return n, u
 
 
 def parse_size(text: str) -> tuple[float | None, str | None]:
-    """Saca '500 g' -> (0.5, 'kg'), '1,5 l' -> (1.5, 'l'), '6 uds' -> (6, 'ud'), '6 x 1 L' -> (6, 'l')."""
-    mm = MULTI_RE.search(text or "")
-    if mm:
-        n, size = int(mm.group(1)), to_float(mm.group(2))
-        s, u = parse_size(f"{size} {mm.group(3)}")
-        return (round(n * s, 3), u) if s else (None, None)
-    m = None
-    for m in SIZE_RE.finditer(text or ""):
-        pass  # nos quedamos con la última coincidencia (suele ser el formato)
-    if not m:
-        return None, None
-    n, u = to_float(m.group(1)), norm_unit(m.group(2))
-    if u == "g":
-        return n / 1000, "kg"
-    if u == "ml":
-        return n / 1000, "l"
-    if u == "cl":
-        return n / 100, "l"
-    return n, u
+    """Saca '500 g' -> (0.5, 'kg'), '1,5 l' -> (1.5, 'l'), '6 uds' -> (6, 'ud'), '6 x 1 L' -> (6, 'l'),
+    '25 cl pack 6 unidades' -> (1.5, 'l'), '4 u. de 125 g' -> (0.5, 'kg')."""
+    text = text or ""
+    for rx in MULTI_RES:
+        m = rx.search(text)
+        if m:
+            s, u = _to_base(to_float(m.group(2)), m.group(3))
+            return round(int(m.group(1)) * s, 3), u
+    m = MULTI_AFTER.search(text)
+    if m and int(m.group(3)) > 1:
+        s, u = _to_base(to_float(m.group(1)), m.group(2))
+        return round(int(m.group(3)) * s, 3), u
+    best = None
+    for m in SIZE_RE.finditer(text):  # la última coincidencia suele ser el formato; peso o volumen antes que unidades
+        n, u = _to_base(to_float(m.group(1)), m.group(2))
+        if n and (best is None or u != "ud" or best[1] == "ud"):
+            best = (n, u)
+    return best or (None, None)
+
+
+def fix_size(p: "Product") -> "Product":
+    """Cuadra formato y precio por unidad: si la cadena da €/kg o €/l, el formato es precio ÷ €/unidad.
+
+    Corrige dos fallos habituales: nombres sin el peso total ("3 unidades" de 200 ml) y precios por
+    unidad mal puestos en origen por un factor 10, 100 o 1000."""
+    ppu, ref = p.price_per_unit, p.reference_unit
+    if ppu and ref in ("kg", "l"):
+        calc = p.price / ppu
+        if p.size and p.size_unit == ref:
+            r = p.size / calc
+            if 0.9 <= r <= 1.1:
+                return p
+            if r >= 1.8 and any(rx.search(p.name) for rx in (*MULTI_RES, MULTI_AFTER)):  # "4 x 75 g": la cadena ha contado una sola unidad
+                p.price_per_unit = round(p.price / p.size, 2)
+                return p
+            if any(0.9 <= r / f <= 1.1 for f in (10, 100, 1000, 0.1, 0.01, 0.001)):
+                p.price_per_unit = round(p.price / p.size, 2)
+                return p
+        p.size, p.size_unit = round(calc, 3), ref
+    elif p.size and p.size_unit in ("kg", "l") and (not ref or ref == "ud"):
+        p.price_per_unit, p.reference_unit = round(p.price / p.size, 2), p.size_unit
+    elif p.size and p.size_unit == "ud" and not ref:
+        p.price_per_unit, p.reference_unit = round(p.price / p.size, 2), "ud"
+    return p
+
+
+PRICE_IN = re.compile(r"\d[.,]\d{2}")
+
+
+def product_tiles(soup, pattern: str, limit: int = 900):
+    """(id, url, bloque) de cada producto de una página: el bloque más grande que solo enlaza a ese producto.
+
+    `pattern` es una expresión regular con el id del producto en el primer grupo. No depende de los
+    nombres de las clases CSS, que las webs cambian a menudo."""
+    rx = re.compile(pattern)
+    ids: dict[int, set] = {}
+    links = []
+    for a in soup.find_all("a", href=True):
+        m = rx.search(a["href"])
+        if not m:
+            continue
+        links.append((m.group(1), a))
+        for node in (a, *a.parents):
+            ids.setdefault(id(node), set()).add(m.group(1))
+    seen = set()
+    for pid, a in links:
+        if pid in seen:
+            continue
+        seen.add(pid)
+        node = a
+        heads = 0
+        for up in a.parents:
+            if up.name in ("body", "main", "html", "[document]") or ids[id(up)] != {pid} or len(up.get_text(" ", strip=True)) > limit:
+                break
+            n = len(up.find_all(["h1", "h2", "h3", "h4", "h5"]))
+            if heads and n > heads and PRICE_IN.search(node.get_text(" ", strip=True)):
+                break  # el bloque ya está completo: lo siguiente es el título de la sección
+            node, heads = up, n
+        yield pid, a["href"], node
 
 
 def save_json(products: list[Product], path: Path):

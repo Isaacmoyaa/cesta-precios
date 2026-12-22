@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="band head">
@@ -26,6 +26,7 @@
   <a href="#lista" id="t-lista">Lista <b id="cnt" hidden></b></a>
 </nav>
 <main class="band">
+  <p class="news" id="news" hidden></p>
   <section id="v-supers" hidden>
     <h1>¿Dónde sueles comprar?</h1>
     <p class="sub">Elige los supermercados que te pillan bien. Solo usaremos estos para buscar productos y repartir tu lista.</p>
@@ -45,6 +46,7 @@
     <div class="top"><div><h1>Ofertas del día</h1><p class="sub">Promociones y bajadas de precio en tus súpers. <span id="offn"></span></p></div></div>
     <div class="seg pills" id="ofs" role="group" aria-label="Filtrar por supermercado"></div>
     <input type="search" id="oq" placeholder="Filtrar ofertas: café, detergente, yogur…" autocomplete="off" style="margin-top:12px">
+    <div class="flyers" id="flyers"></div>
     <div class="shelf" id="offers" style="margin-top:16px"></div>
   </section>
 
@@ -71,7 +73,7 @@
   </section>
 </main>
 <footer class="band note foot">
-  <p>Precios de las tiendas online de cada cadena; en tienda física pueden variar. Sin relación con los supermercados: las marcas y fotos pertenecen a sus dueños.</p>
+  <p>Precios de las tiendas online de cada cadena; en tienda física pueden variar. Las ofertas de folleto se leen del folleto público de cada cadena, con sus fechas, y pueden no valer en todas las tiendas. Sin relación con los supermercados: las marcas y fotos pertenecen a sus dueños.</p>
   <p><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <button class="linkbtn" data-open-fb="1">Danos tu opinión</button></p>
 </footer>
 <button class="fab" data-open-fb="1" aria-haspopup="dialog">Opinar</button>
@@ -91,7 +93,7 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -53,8 +53,7 @@ def scrape() -> list[Product]:
     out: dict[str, Product] = {}
     polite = Polite(0.8, 1.6)
     with JSONFetcher(BASE + "/") as f:
-        r = f.s.get(CAT_SITEMAP, timeout=30)
-        cats = leaf_categories(r.text) if r.status_code == 200 else []
+        cats = leaf_categories(f.get_text(CAT_SITEMAP) or "")  # get_text registra el código HTTP si falla o bloquea
         log.info("Carrefour: %d categorías finales", len(cats))
         for path in cats:
             if f.blocked:
