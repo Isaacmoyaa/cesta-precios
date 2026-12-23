@@ -51,6 +51,9 @@ def normalize(store: str, d: dict) -> Product | None:
             size, unit = (g if g < 20 else g / 1000), "kg"
     except (TypeError, ValueError):
         pass
+    granel = str(it.get("measurementUnit") or "").lower() == "kg"
+    if granel:  # se vende al peso: "Price" es el precio por kilo
+        size, unit = 1.0, "kg"
     cats = [c for c in (d.get("categories") or [""])[0].split("/") if c]
     promos = _names(off.get("PromotionTeasers")) + _names(off.get("Teasers")) + _names(off.get("DiscountHighLight"))
     promo = next((t for t in promos if re.search(r"\d\s*x\s*\d|%|2[ªa]", t)), None)
@@ -58,7 +61,7 @@ def normalize(store: str, d: dict) -> Product | None:
     return fix_size(Product(
         store=store, store_product_id=str(d.get("productId")), name=name, price=price, brand=d.get("brand") or None,
         ean=it.get("ean") or None, category=cats[0] if cats else None, subcategory=cats[1] if len(cats) > 1 else None,
-        size=size, size_unit=unit, price_per_unit=round(price / size, 2) if size else None, reference_unit=unit,
+        size=size, size_unit=unit, price_per_unit=round(price / size, 2) if size else None, reference_unit=unit, packaging="granel" if granel else None,
         previous_price=lst if lst and lst > price else None, promo=promo,
         image=re.sub(r"(/arquivos/ids/\d+)(?=/)", r"\1-300-300", img) if img else None, url=d.get("link")))
 

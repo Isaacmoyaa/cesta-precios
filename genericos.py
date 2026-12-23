@@ -18,6 +18,7 @@ Antes de comparar, a los nombres se les quita la marca, los acentos y "de", "del
 from __future__ import annotations
 
 import re
+from statistics import median
 
 GRUPOS: dict[str, str] = {
 "🥛 Lácteos y huevos": """
@@ -632,7 +633,7 @@ def medida(g: dict, r: dict, full: str) -> tuple[float, bool] | None:
         return (round(size * g["pz"], 3), False) if g["pz"] else None
     if not size or su not in ("kg", "l"):
         return None
-    granel = g["peso"] and su == "kg" and r["store"] != "mercadona" and ("granel" in full or (size == 1 and not NO_GRANEL.search(MEDIDA_PIEZA.sub("", full))))
+    granel = r.get("packaging") == "granel" or g["peso"] and su == "kg" and r["store"] != "mercadona" and ("granel" in full or (size == 1 and not NO_GRANEL.search(MEDIDA_PIEZA.sub("", full))))
     if granel and g["q"] < 1 and PIEZA_GRANDE.search(full):
         granel = False  # como mínimo, 1 kg
     return float(size), granel
@@ -656,6 +657,23 @@ def clasificar(rows: list[dict], brands: list[str], plain, strip_brand, ca_es, c
                 continue
             g["p"].append((i, m[0], m[1]))
     return gens, {i: p[0] for i, p in enumerate(prep)}
+
+
+def cadenas_raras(gens: list[dict], rows: list[dict], minimo: int = 20) -> dict[str, float]:
+    """Cadenas cuyos precios no cuadran con los de las demás (un lector que confunde el precio del envase con el del kilo).
+
+    Compara el precio por kilo, litro o unidad de cada genérico con la mediana del resto de cadenas."""
+    ratios: dict[str, list[float]] = {}
+    for g in gens:
+        por: dict[str, float] = {}
+        for i, medida, _ in g["p"]:
+            s, u = rows[i]["store"], rows[i]["price"] / medida
+            por[s] = min(u, por.get(s, u))
+        for s, u in por.items():
+            otros = [v for t, v in por.items() if t != s]
+            if len(otros) >= 2:
+                ratios.setdefault(s, []).append(u / median(otros))
+    return {s: round(m, 2) for s, r in ratios.items() if len(r) >= minimo and not 0.5 <= (m := median(r)) <= 2}
 
 
 def para_web(gens: list[dict], rows: list[dict]) -> tuple[list[dict], list[str]]:

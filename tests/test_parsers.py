@@ -8,7 +8,7 @@ from pathlib import Path
 
 import build_web_data
 from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, plusfresc, vtex
-from scrapers.common import Product, fix_size, parse_size, to_float
+from scrapers.common import Product, clean_previous, fix_size, parse_size, to_float
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -146,7 +146,39 @@ class Aldi(unittest.TestCase):
         self.assertEqual((o[1].price, o[1].previous_price), (5.99, 7.99))
 
 
+    def test_split_texts(self):
+        """La web real parte los textos en trozos: "kg = " y "5.17" no son un precio de antes."""
+        tile = lambda *t: "<h1>Dulces</h1><a href='/producto/x-%s.html'>" % t[0] + "<p>SWEET LAND®</p><h2>Gominolas</h2>" + "".join(f"<span>{x}</span>" for x in t[1:]) + "</a>"  # noqa: E731
+        html = tile("1", "1.55", "0,3 kg unidad", "kg = ", "5.17") + tile("2", "2.99", "3.99", "0,15 kg unidad", "kg", "=", "19.93") + tile("3", "1.59", "200 ml unidad", "100-ml = ", "0.80")
+        a, b, c = aldi.parse_page(html, self.TODAY)[0]
+        self.assertEqual((a.price, a.previous_price, a.price_per_unit, a.reference_unit), (1.55, None, 5.17, "kg"))
+        self.assertEqual((b.price, b.previous_price), (2.99, 3.99))
+        self.assertEqual((c.price, c.previous_price, c.price_per_unit), (1.59, None, 8.0))
+
+
 class OtherStores(unittest.TestCase):
+    def test_lasirena_al_peso(self):
+        """"measurementUnit": "kg": el precio es por kilo, no por pieza."""
+        d = json.loads((FIX / "lasirena_search.json").read_text(encoding="utf-8"))[0]
+        d["items"][0].update(measurementUnit="kg", unitMultiplier=0.25)
+        p = vtex.normalize("lasirena", d)
+        self.assertEqual((p.price, p.size, p.size_unit, p.price_per_unit, p.packaging), (12.99, 1.0, "kg", 12.99, "granel"))
+
+    def test_ametller_split_texts(self):
+        """Con el precio partido no se puede confundir "1,46€/L" con lo que cuesta la botella."""
+        tile = lambda i, name, *t: f"<a href='/es/x/{i}.html'><img alt='{name}' src='/a.jpg'>" + "".join(f"<span>{x}</span>" for x in (name, *t)) + "</a>"  # noqa: E731
+        html = (tile(1, "Leche fresca entera A2 Llet Llet 1,5L", "2,19", " €/", "u.", "Unidad: 1500 ml", "1,46€/L") + tile(2, "Olivada verde 100g", "Unidad: 100 g", "22,90€/Kg")
+                + tile(3, "Huevos frescos ecológicos L - 6uds.", "3,29", " €/", "pack", "6,58€/docena") + tile(4, "Jamón de pato curado Collverd", "65,75 €/Kg") + tile(5, "Yogur natural 125g - 4uds.", "1", ",99 €/pack", "Pack: 500 g", "3,98€/Kg"))
+        got = [(p.price, p.size, p.size_unit, p.price_per_unit) for p in ametller.parse_page(html)[0]]
+        self.assertEqual(got, [(2.19, 1.5, "l", 1.46), (2.29, 0.1, "kg", 22.9), (3.29, 6, "ud", 0.55), (65.75, 1.0, "kg", 65.75), (1.99, 0.5, "kg", 3.98)])
+
+    def test_precios_de_antes_falsos(self):
+        mk = lambda price, prev, size: Product(store="x", store_product_id="1", name="x", price=price, size=size, size_unit="kg", previous_price=prev)  # noqa: E731
+        ps = [mk(1.0, 4.0, 0.25) for _ in range(20)] + [mk(2.0, 2.5, 0.5)]
+        self.assertEqual(clean_previous(ps), 20)
+        self.assertEqual((ps[0].previous_price, ps[-1].previous_price), (None, 2.5))
+        self.assertEqual(clean_previous([mk(2.0, 4.0, 0.5), mk(2.0, 2.5, 0.5)]), 0)  # una coincidencia suelta puede ser una rebaja real
+
     def test_lasirena(self):
         data = json.loads((FIX / "lasirena_search.json").read_text(encoding="utf-8"))
         bog, cro, out = [vtex.normalize("lasirena", d) for d in data]

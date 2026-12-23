@@ -163,6 +163,26 @@ def fix_size(p: "Product") -> "Product":
     return p
 
 
+def clean_previous(products: list["Product"]) -> int:
+    """Quita los precios "de antes" que en realidad son el precio por kilo o litro, o que no son creíbles.
+
+    Una rebaja del 50 % en un envase de medio kilo coincide por casualidad: solo se quita si le pasa a muchos."""
+    def is_base(p):
+        if not (p.previous_price and p.size and p.size_unit in ("kg", "l")):
+            return False
+        base = p.price / p.size
+        return any(abs(p.previous_price - b) <= max(0.011, 0.006 * b) for b in (base, base / 10))
+    bad = [p for p in products if is_base(p)]
+    if len(bad) <= max(5, 0.02 * len(products)):
+        bad = []
+    bad += [p for p in products if p.previous_price and p.previous_price > 3 * p.price and p not in bad]
+    for p in bad:
+        p.previous_price = None
+    if bad:
+        log.warning("%s: %d precios «de antes» descartados", bad[0].store, len(bad))
+    return len(bad)
+
+
 PRICE_IN = re.compile(r"\d[.,]\d{2}")
 
 

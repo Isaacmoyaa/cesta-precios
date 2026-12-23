@@ -76,6 +76,14 @@ class Genericos(unittest.TestCase):
             self.assertTrue(g["inc"], g["name"])
             self.assertGreater(g["q"], 0, g["name"])
 
+    def test_cadena_mal_leida(self):
+        """El 23-dic el lector de Ametller guardó el precio por kilo como precio del envase: no debe llegar a la web."""
+        nombres = [("Arroz redondo", 1.0, "kg", "Arroz", 1.2), ("Macarrones", 0.5, "kg", "Pasta", 0.9), ("Azúcar blanco", 1.0, "kg", "Azúcar", 1.1), ("Leche entera", 1.0, "l", "Leche", 1.0),
+                   ("Mayonesa", 0.45, "kg", "Salsas", 1.3), ("Tomate frito", 0.4, "kg", "Conservas", 0.9), ("Queso rallado", 0.2, "kg", "Quesos", 1.6), ("Café molido natural", 0.25, "kg", "Café", 2.6)]
+        rows = [fila(s, n, z, u, c, p / z if s == "ametller" else p) for s in ("mercadona", "condis", "aldi", "ametller") for n, z, u, c, p in nombres]
+        gens, _ = genericos.clasificar(rows, [""] * len(rows), B.plain, B.strip_brand, B.CA_ES, B.CATALAN)
+        self.assertEqual(list(genericos.cadenas_raras(gens, rows, 5)), ["ametller"])
+
     def test_formato_para_la_web(self):
         rows = [fila("mercadona", "Leche entera Hacendado", 1, "l", "Leche"), fila("caprabo", "Gambón 20-30 piezas", 1, "kg", "")]
         gens, _ = genericos.clasificar(rows, ["", ""], B.plain, B.strip_brand, B.CA_ES, B.CATALAN)

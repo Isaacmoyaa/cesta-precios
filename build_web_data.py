@@ -248,13 +248,13 @@ def variants(name: str) -> list[str]:
     return [s[:m.start()] + x + s[m.end():] for x in [*m[1].split(", "), m[2]]]
 
 
-def build(src: Path, out: Path, folletos: Path | None = None, today: str | None = None):
+def build(src: Path, out: Path, folletos: Path | None = None, today: str | None = None, skip: tuple[str, ...] = ()):
     rows = []
     meta_stores = {}
     day = today or datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     for sid, _ in STORES:
         f = src / f"{sid}.json"
-        if not f.exists():
+        if not f.exists() or sid in skip:
             continue
         data = [r for r in json.loads(f.read_text(encoding="utf-8")) if r.get("price")]
         today = max((r.get("scraped_at") or "")[:10] for r in data) if data else ""
@@ -262,7 +262,7 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         drops = 0
         for r in data:  # bajada de precio respecto al último día guardado: se muestra como oferta
             old = prev.get(str(r["store_product_id"]))
-            if old and r["price"] < old * 0.99 and not r.get("previous_price"):
+            if old and old * 0.4 < r["price"] < old * 0.99 and not r.get("previous_price"):
                 r["previous_price"], r["promo"] = old, r.get("promo") or "Ha bajado de precio"
                 drops += 1
         if drops:
@@ -353,6 +353,10 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
             alt[i] = [j for _, _, j in scored[:MAX_ALT]]
 
     gens, _ = genericos.clasificar(rows, brand, plain, strip_brand, CA_ES, CATALAN)
+    if raras := {s: x for s, x in genericos.cadenas_raras(gens, rows).items() if s not in skip and s in meta_stores and meta_stores[s]["n"]}:
+        for s, x in raras.items():
+            print(f"::warning::{s}: sus precios salen a {x} veces los del resto. Parece un error de lectura: no se publica hasta revisarlo")
+        return build(src, out, folletos, today, (*skip, *raras))
     gen, grupos = genericos.para_web(gens, rows)
 
     def row(r):

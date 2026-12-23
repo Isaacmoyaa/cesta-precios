@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 from scrapers import aldi, ametller, bonarea, bonpreu, carrefour, condis, dia, lidl, mercadona, plusfresc, vtex
-from scrapers.common import Product, save_json
+from scrapers.common import Product, clean_previous, save_json
 
 DATA = Path(__file__).parent / "data"
 SCRAPERS = {
@@ -77,6 +77,7 @@ def main() -> int:
             logging.error("%s: solo %d productos (mínimo esperado %d). No se guarda.", store, len(products), MIN_EXPECTED[store])
             failed.append(store)
             continue
+        clean_previous(products)
         save_json(products, DATA / "latest" / f"{store}.json")
         write_history(store, products)
     if failed:

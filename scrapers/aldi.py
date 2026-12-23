@@ -28,8 +28,8 @@ SKIP = {"marcas", "juguetes", "bazar"}          # repetidos por marca o que no s
 LAST = {"gourmet", "dulces-de-navidad"}          # temporales: solo aportan lo que no esté en su categoría
 NOT_FOOD = re.compile(r"\b(hogar|menaje|cocina|bricolaje|moda|ropa|juguetes?|jard[ií]n|deportes?|oficina|electr[oó]nica|textil|decoraci[oó]n|bazar)\b", re.I)
 PRICE = re.compile(r"^\d{1,3}[.,]\d{2}$")
-BASEP = re.compile(r"^(kg|l|litro|unidad|ud|100 g|100 ml|lavado|m|rollo)\s*=\s*(\d+[.,]\d+)", re.I)
-REF = {"kg": "kg", "l": "l", "litro": "l", "unidad": "ud", "ud": "ud"}
+BASEP = re.compile(r"(?:^|\s)(kg|l|litro|unidad|ud|100[ -]?g|100[ -]?ml|lavado|m|rollo)\s*=\s*(\d+[.,]\d+)", re.I)
+REF = {"kg": ("kg", 1), "l": ("l", 1), "litro": ("l", 1), "unidad": ("ud", 1), "ud": ("ud", 1), "100g": ("kg", 10), "100ml": ("l", 10)}
 MONTHS = {m: i + 1 for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
 
 
@@ -79,17 +79,19 @@ def parse_tile(pid: str, url: str, node, cat: str | None, today: date) -> Produc
         elif not re.search(r"\d", t) and len(t) < 40 and not re.match(r"(nuevo|novedad|oferta|agotado|vegano|bio)$", t, re.I):
             brand = t.replace("®", "").replace("™", "").strip().title() or None
     prices, badge, size_txt, ppu, ref, sugar = [], None, None, None, None, False
+    after = after[:next((k for k, t in enumerate(after) if t == name), len(after))]
+    # "kg = 5.17" puede llegar partido en trozos ("kg = ", "5.17"): lo que sigue al "=" es el precio por kilo, no un precio de antes
+    eq = next((k for k, t in enumerate(after) if "=" in t), None)
+    if eq is not None:
+        if (m := BASEP.search(" ".join(after[max(0, eq - 1):eq + 2]))) and (r := REF.get(re.sub(r"[ -]", "", m[1].lower()))):
+            ref, ppu = r[0], round(to_float(m[2]) * r[1], 2)
+        after = after[:eq]
     for t in after:
-        if t == name:
-            break
         if t == "*":
             sugar = True
         elif PRICE.match(t.rstrip("*").strip()):
             prices.append(to_float(t.rstrip("*")))
             sugar |= t.endswith("*")
-        elif m := BASEP.match(t):
-            if REF.get(m[1].lower()):
-                ref, ppu = REF[m[1].lower()], to_float(m[2])
         elif re.search(r"%|\d\s*x\s*\d+\s*$|gratis", t, re.I) and not size_txt and len(t) < 40 and not prices:
             badge = t
         elif size_txt is None and prices:
