@@ -3,6 +3,7 @@
 - Catálogo compacto de todas las cadenas (solo los campos que necesita la web).
 - Ofertas de los folletos vigentes (data/folletos/*.json), con su fecha de fin y el enlace al folleto original.
 - Condiciones de cada oferta, listas para echar la cuenta (ofertas.py).
+- Correcciones hechas a mano (data/correcciones.json), que mandan sobre lo que se ha leído.
 - Equivalencias entre productos, de más a menos segura:
     same: exactamente el mismo producto en otra cadena (mismo EAN, o misma marca, palabras y formato).
     fmt:  el mismo producto en otro tamaño.
@@ -289,10 +290,40 @@ def variants(name: str) -> list[str]:
     return [s[:m.start()] + x + s[m.end():] for x in [*m[1].split(", "), m[2]]]
 
 
+CAMPOS = {"nombre": "name", "marca": "brand", "precio": "price", "cantidad": "size", "unidad": "size_unit", "no_es": "no_es"}
+
+
+def corregir(data: list[dict], arreglos: dict[str, dict]) -> list[dict]:
+    """Aplica las correcciones hechas a mano a los productos de una cadena (las claves, en supabase/README.md)."""
+    out = []
+    for r in data:
+        c = arreglos.get(str(r["store_product_id"]))
+        if c and c.get("ocultar"):
+            continue
+        if c:
+            r = {**r, **{campo: c[k] for k, campo in CAMPOS.items() if k in c}}
+            if c.get("sin_oferta"):
+                r["previous_price"] = r["promo"] = None
+            if r.get("size") and {"precio", "cantidad", "unidad"} & c.keys():
+                r["price_per_unit"], r["reference_unit"] = round(r["price"] / r["size"], 2), r["size_unit"]
+        out.append(r)
+    return out
+
+
+def arreglos_en_vigor(archivo: Path, day: str) -> dict[str, dict[str, dict]]:
+    """{cadena: {producto: cambio}} de data/correcciones.json."""
+    por: dict[str, dict[str, dict]] = defaultdict(dict)
+    for c in json.loads(archivo.read_text(encoding="utf-8")) if archivo.exists() else []:
+        if not c.get("hasta") or c["hasta"] >= day:
+            por[c["cadena"]][str(c["producto"])] = c["cambio"]
+    return por
+
+
 def build(src: Path, out: Path, folletos: Path | None = None, today: str | None = None, skip: tuple[str, ...] = ()):
     rows = []
     meta_stores = {}
     day = today or datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    arreglos = arreglos_en_vigor(src.parent / "correcciones.json", day)
     for sid, _ in STORES:
         f = src / f"{sid}.json"
         if not f.exists() or sid in skip:
@@ -302,6 +333,7 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         if read and (date.fromisoformat(day) - date.fromisoformat(read)).days > CADUCA:
             print(f"::warning::{sid}: sus precios son del {read}. No se publica hasta que se pueda leer otra vez")
             continue
+        data = corregir(data, arreglos.get(sid, {}))
         prev = previous_prices(src, sid, read)
         drops = 0
         for r in data:  # bajada de precio respecto al último día guardado: se muestra como oferta

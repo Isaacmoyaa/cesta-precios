@@ -651,7 +651,7 @@ def clasificar(rows: list[dict], brands: list[str], plain, strip_brand, ca_es, c
         pre = re.compile("|".join(rx.pattern for regla in g["inc"] for _, rx in regla[0]))  # descarte rápido: sin su primera palabra no hay nada que mirar
         for i, r in enumerate(rows):
             t, full, cat = prep[i]
-            if not (pre.search(t) or pre.search(full)) or not vale(g, t, full, cat):
+            if not (pre.search(t) or pre.search(full)) or not vale(g, t, full, cat) or g["id"] in r.get("no_es", ()):   # no_es: corregido a mano
                 continue
             m = medida(g, r, full)
             if not m or not m[0] or (g["min"] and m[0] < g["min"] and not m[1]) or (g["max"] and m[0] > g["max"] and not m[1]):
