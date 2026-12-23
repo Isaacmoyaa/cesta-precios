@@ -328,6 +328,8 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
             r["price_per_unit"] = round(r["price_per_unit"] * r["price"] / old, 2)
         if (o := r["oferta"]) and o.get("club") and o["t"] != "info":
             clubs[r["store"]] = o["club"]
+    if nuevas := ofertas.raras(rows):
+        print("::warning::Hay ofertas que no se saben contar. Añade su texto en ofertas.py: " + "; ".join(f"{x} ({n})" for x, n in nuevas))
     for f in flyers:
         m = meta_stores.setdefault(f["store"], {"n": 0, "updated": ""})
         m["offers"] = m.get("offers", 0) + f["n"]

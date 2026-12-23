@@ -46,7 +46,7 @@ El 23 de diciembre de 2026 la primera lectura real de tres cadenas confundió el
 
 - El precio de un producto es siempre el que paga cualquiera por una unidad. Lo que es solo para socios (Lidl Plus, Club Ametller Origen) va como oferta con `club`, y solo se cuenta si el usuario dice que tiene esa tarjeta.
 - Una oferta solo se aplica si la lista ya llega a las unidades que pide. Si falta poco, se avisa, pero nunca se añade nada.
-- Si una cadena estrena una forma de escribir sus ofertas, se añade en `ofertas.py` con un caso en `tests/test_ofertas.py`. Esa prueba también avisa si aparecen muchos textos que no se entienden.
+- Si una cadena estrena una forma de escribir sus ofertas, se añade en `ofertas.py` con un caso en `tests/test_ofertas.py`. Si aparecen muchos textos que no se saben contar, queda un aviso en la ejecución de GitHub.
 
 ## Folletos de ofertas
 

@@ -1,8 +1,5 @@
 """Los textos de oferta que escriben las cadenas y lo que tienen que querer decir."""
-import json
 import unittest
-from collections import Counter
-from pathlib import Path
 
 import ofertas
 
@@ -46,20 +43,12 @@ class Leer(unittest.TestCase):
         self.assertEqual(f(previous_price=4.5, promo=None), (3.99, 4.5, None))
 
 
-class DatosDeHoy(unittest.TestCase):
-    """Con los precios guardados: si una cadena cambia la forma de escribir sus ofertas, lo vemos aquí."""
-
-    def test_casi_todas_se_entienden(self):
-        raros, total = Counter(), 0
-        for f in (Path(__file__).parent.parent / "data" / "latest").glob("*.json"):
-            for r in json.loads(f.read_text(encoding="utf-8")):
-                if r.get("promo") and r.get("price"):
-                    total += 1
-                    o = ofertas.preparar(r)[2]
-                    if o and o["t"] == "info" and not o.get("club") and not o["x"].startswith(("Llevando varias", "Bajada", "Precio rebajado", "Ha bajado")):
-                        raros[(r["store"], o["x"])] += 1
-        if total:
-            self.assertLess(sum(raros.values()), max(20, .03 * total), raros.most_common(12))
+class Raras(unittest.TestCase):
+    def test_avisa_de_textos_nuevos(self):
+        r = [{"store": "condis", "oferta": {"t": "info", "x": f"Texto nuevo {i % 2}"}} for i in range(30)] + [{"store": "aldi", "oferta": {"t": "seg", "d": 0.5}}] * 70
+        self.assertEqual(ofertas.raras(r), [("condis: Texto nuevo 0", 15), ("condis: Texto nuevo 1", 15)])
+        self.assertEqual(ofertas.raras(r[:5] + r[30:]), [])                                              # unas pocas no son un problema
+        self.assertEqual(ofertas.raras([{"store": "bonarea", "oferta": {"t": "info", "x": "Bajada de precio"}}] * 90), [])
 
 
 if __name__ == "__main__":

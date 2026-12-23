@@ -42,6 +42,8 @@ jobs:
         run: python build_db.py
       - name: Datos para la web
         run: python build_web_data.py
+      - name: Prueba de la web en un navegador (si falla, sigue publicada la del día anterior)
+        run: python -m unittest tests.test_web -v
       - name: Preparar la web para GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
@@ -53,6 +55,7 @@ jobs:
           path: data/cesta.db
           retention-days: 14
       - name: Guardar cambios en el repositorio
+        if: ${{ !cancelled() }}   # los precios leídos se guardan aunque falle la prueba de la web
         run: |
           git config user.name "cesta-bot"
           git config user.email "actions@users.noreply.github.com"

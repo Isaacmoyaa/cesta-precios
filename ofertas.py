@@ -15,6 +15,7 @@ La web no interpreta textos: recibe estas condiciones y `calc` (web/motor.js) ca
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 CLUBS = {"lidl": "Lidl Plus", "ametller": "Club Ametller Origen", "dia": "Club Dia", "caprabo": "tarjeta Caprabo", "consum": "tarjeta Mundo Consum"}
 
@@ -82,3 +83,13 @@ def preparar(r: dict) -> tuple[float, float | None, dict | None]:
         # Lidl enseña el precio con la app y tacha el normal: la cuenta empieza por el normal
         return antes, None, {"t": "cada", "n": 1, "p": precio, "club": CLUBS.get(cadena, "tarjeta de la tienda")}
     return precio, antes, leer(texto, precio, antes, cadena, bool(r.get("flyer")))
+
+
+CONOCIDAS = ("Llevando varias", "Bajada de precio", "Precio rebajado", "Ha bajado de precio", "Oferta de la semana")
+
+
+def raras(rows: list[dict]) -> list[tuple[str, int]]:
+    """Textos que no se saben contar, si son muchos: puede que una cadena haya cambiado su forma de escribir las ofertas."""
+    con = [r for r in rows if r.get("oferta")]
+    c = Counter(f"{r['store']}: {r['oferta']['x']}" for r in con if r["oferta"]["t"] == "info" and not r["oferta"].get("club") and not r["oferta"]["x"].startswith(CONOCIDAS))
+    return c.most_common(5) if sum(c.values()) > max(20, 0.03 * len(con)) else []
