@@ -127,7 +127,7 @@ class Web(unittest.TestCase):
         pg.click("#menu summary")
         pg.click("#m-lists")
         pg.click("#lsok")
-        self.assertTrue(pg.is_visible("#v-lista"))                        # «Listo» lleva a la lista
+        pg.wait_for_selector("#v-lista:not([hidden])", timeout=5000)      # «Listo» lleva a la lista
         self.assertEqual(self.fallos, [])
 
     def test_buscar_mira_todos_los_supers(self):
