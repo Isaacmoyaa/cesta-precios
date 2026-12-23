@@ -195,6 +195,7 @@ class OtherStores(unittest.TestCase):
         ps = [mk(1.0, 4.0, 0.25) for _ in range(20)] + [mk(2.0, 2.5, 0.5)]
         self.assertEqual(clean_previous(ps), 20)
         self.assertEqual((ps[0].previous_price, ps[-1].previous_price), (None, 2.5))
+        self.assertEqual(clean_previous([mk(4.49, 11225.0, None)]), 1)            # "Preu quilo: 11.225,00 €" del azafrán
         self.assertEqual(clean_previous([mk(2.0, 4.0, 0.5), mk(2.0, 2.5, 0.5)]), 0)  # una coincidencia suelta puede ser una rebaja real
 
     def test_lasirena(self):

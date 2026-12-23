@@ -2,7 +2,7 @@
 // y los precios del día); sin conexión, usa lo guardado.
 // Al activarse borra las cachés de versiones anteriores y recarga las pestañas abiertas,
 // para que nadie se quede con una versión antigua a medias.
-const CACHE = 'cesta-v7';
+const CACHE = 'cesta-v8';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys();

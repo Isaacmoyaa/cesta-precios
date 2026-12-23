@@ -185,7 +185,7 @@ def clean_previous(products: list["Product"]) -> int:
     bad = [p for p in products if is_base(p)]
     if len(bad) <= max(5, 0.02 * len(products)):
         bad = []
-    bad += [p for p in products if p.previous_price and p.previous_price > 3 * p.price and p not in bad]
+    bad += [p for p in products if p.previous_price and p.previous_price > 3 * p.price and not p.promo and p not in bad]
     for p in bad:
         p.previous_price = None
     if bad:
