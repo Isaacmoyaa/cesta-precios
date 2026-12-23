@@ -5,6 +5,7 @@ valen para cada genérico; la web solo compara precios.
 
 Cada fila de GRUPOS es:  nombre | cantidad normal | incluye | excluye | también se dice | opciones
 
+- el dibujo del principio tiene que ser de los antiguos (Emoji 12 o menos): Windows 10 pinta los nuevos como un cuadradito.
 - cantidad: lo que se compra normalmente ("1 l", "500 g", "12 ud"). Detrás de ";" cómo se enseña si no es en kilos o litros
   ("0.2 kg;1 barra/barras", "6 ud;6 huevos/huevos;x2" = se empieza con 2 medias docenas). "env" = se cuenta por envases.
 - incluye: todas las palabras deben estar en el nombre. "^x" = el nombre empieza por x; "a/b" = vale cualquiera; "x=" = palabra
@@ -108,16 +109,16 @@ GRUPOS: dict[str, str] = {
 🍝 Placas de canelones | 0.08 kg;1 paquete/paquetes | ^canelon placa/precocid || ^placa canelon | carne atun espinaca bechamel #frio | canelones placas; canelones para rellenar
 🍚 Cuscús | 0.5 kg | ^cuscus/^couscous/^cous_cous | ensalada microondas vasito pollo verdura cocid plato | couscous; cous cous
 🌾 Quinoa | 0.25 kg | ^quinoa | vasito microondas cocid ensalada hamburguesa bebida galleta verdura listisimo | quinua
-🫘 Lentejas secas | 1 kg | ^lenteja | cocid bote guiso rioj verdura lata pasta chorizo estofad plato microondas ensalada frasco casera jardinera arroz tarro lista receta natural_ listo | lentejas| min=0.45
-🫘 Lentejas cocidas | 0.4 kg | ^lenteja cocid/bote/frasco/tarro | chorizo verdura estofad guiso ensalada rioj arroz | lentejas de bote | max=1
-🫘 Garbanzos secos | 1 kg | ^garbanzo | cocid bote guiso espinaca lata estofad plato microondas ensalada frasco harina frito snack tostad cocido_ callos tarro receta listo | garbanzos| min=0.45
-🫘 Garbanzos cocidos | 0.4 kg | ^garbanzo cocid/bote/frasco/tarro | espinaca bacalao estofad guiso ensalada callos | garbanzos de bote | max=1
-🫘 Alubias secas | 1 kg | ^alubia/^judia_blanca/^judia_pinta/^faba=/^fabes | cocid bote guiso lata estofad plato frasco almeja tomate verde chorizo tarro receta listo | alubias; judías blancas; judías pintas; fabes| min=0.45
-🫘 Alubias cocidas | 0.4 kg | ^alubia cocid/bote/frasco/tarro || ^judia_blanca cocid/bote/frasco || ^judia blanca cocid | chorizo estofad guiso almeja tomate | alubias de bote; judías blancas cocidas; judías cocidas | max=1
+🟤 Lentejas secas | 1 kg | ^lenteja | cocid bote guiso rioj verdura lata pasta chorizo estofad plato microondas ensalada frasco casera jardinera arroz tarro lista receta natural_ listo | lentejas| min=0.45
+🟤 Lentejas cocidas | 0.4 kg | ^lenteja cocid/bote/frasco/tarro | chorizo verdura estofad guiso ensalada rioj arroz | lentejas de bote | max=1
+🟡 Garbanzos secos | 1 kg | ^garbanzo | cocid bote guiso espinaca lata estofad plato microondas ensalada frasco harina frito snack tostad cocido_ callos tarro receta listo | garbanzos| min=0.45
+🟡 Garbanzos cocidos | 0.4 kg | ^garbanzo cocid/bote/frasco/tarro | espinaca bacalao estofad guiso ensalada callos | garbanzos de bote | max=1
+⚪ Alubias secas | 1 kg | ^alubia/^judia_blanca/^judia_pinta/^faba=/^fabes | cocid bote guiso lata estofad plato frasco almeja tomate verde chorizo tarro receta listo | alubias; judías blancas; judías pintas; fabes| min=0.45
+⚪ Alubias cocidas | 0.4 kg | ^alubia cocid/bote/frasco/tarro || ^judia_blanca cocid/bote/frasco || ^judia blanca cocid | chorizo estofad guiso almeja tomate | alubias de bote; judías blancas cocidas; judías cocidas | max=1
 """,
-"🫒 Aceites, salsas y conservas": """
-🫒 Aceite de oliva | 1 l | ^aceite oliva | virgen orujo corporal spray atun trufa limon ajo bebe masaje girasol aroma guindilla monodosis | aceite; aceite de oliva suave; aceite de oliva intenso
-🫒 Aceite de oliva virgen extra | 1 l | ^aceite virgen extra || ^aove | spray coco aguacate ajo trufa guindilla albahaca limon monodosis linaza sesamo girasol aroma romero naranja nuez | aove; aceite virgen extra; aceite de oliva virgen
+"🥫 Aceites, salsas y conservas": """
+🏺 Aceite de oliva | 1 l | ^aceite oliva | virgen orujo corporal spray atun trufa limon ajo bebe masaje girasol aroma guindilla monodosis | aceite; aceite de oliva suave; aceite de oliva intenso
+🏺 Aceite de oliva virgen extra | 1 l | ^aceite virgen extra || ^aove | spray coco aguacate ajo trufa guindilla albahaca limon monodosis linaza sesamo girasol aroma romero naranja nuez | aove; aceite virgen extra; aceite de oliva virgen
 🌻 Aceite de girasol | 1 l | ^aceite girasol | spray oliva coco | aceite gira sol
 🍶 Vinagre | 1 l | ^vinagre | limpieza balsamico modena jerez manzana arroz limpia cava frambuesa crema sidra spray reduccion_ multiuso desincrust umeboshi | vinagre de vino; vinagre blanco
 🍶 Vinagre balsámico | 0.25 l | ^vinagre balsamico/modena || ^aceto || ^balsamico | crema limpieza spray | vinagre de módena; balsámico
@@ -132,9 +133,9 @@ GRUPOS: dict[str, str] = {
 🐚 Berberechos | 0.11 kg;1 lata/latas | ^berberecho | vivo fresco #frio | berberechos al natural
 🐟 Anchoas | 0.05 kg;1 lata/latas | ^anchoa/^filete_anchoa/^filete/^anchoa anchoa/^anchoa | pate salsa aceituna pasta rellen crema | anchoas en aceite; filetes de anchoa
 🐟 Bonito del norte | 0.11 kg | ^bonito | rodaja fresco lomo tataki pate #frio ensalada seco | bonito
-🫒 Aceitunas rellenas | 0.15 kg | ^aceituna rellen | gazpacha | aceitunas rellenas de anchoa; olivas; aceitunas
-🫒 Aceitunas negras | 0.15 kg | ^aceituna negra | pate rodaja | olivas negras; aceitunas negras sin hueso
-🫒 Aceitunas verdes | 0.15 kg | ^aceituna manzanilla/verde/hueso/arbequina/campo/gordal/gazpach | rellen negra pate pimiento_ neg= | aceitunas sin hueso; aceitunas con hueso; olivas verdes; aceitunas arbequinas
+🟢 Aceitunas rellenas | 0.15 kg | ^aceituna rellen | gazpacha | aceitunas rellenas de anchoa; olivas; aceitunas
+⚫ Aceitunas negras | 0.15 kg | ^aceituna negra | pate rodaja | olivas negras; aceitunas negras sin hueso
+🟢 Aceitunas verdes | 0.15 kg | ^aceituna manzanilla/verde/hueso/arbequina/campo/gordal/gazpach | rellen negra pate pimiento_ neg= | aceitunas sin hueso; aceitunas con hueso; olivas verdes; aceitunas arbequinas
 🥒 Pepinillos | 0.2 kg | ^pepinillo | relish salsa | pepinillos en vinagre; variantes
 🌽 Maíz dulce | 0.28 kg | ^maiz dulce/grano || ^maiz= | mazorca palomita tortita harina frito tostad snack almidon pan chocolate cereal gusanito kikos #frio molido gofio | maíz; maíz en lata; maiz de lata
 🥫 Espárragos blancos | 0.2 kg | ^esparrago blanco || ^esparrago extra/grueso/yema/entero/corto/muy/tallo/mediano | verde triguero #frio crema | espárragos; espárragos en lata; espárragos en conserva
@@ -236,7 +237,7 @@ GRUPOS: dict[str, str] = {
 🍇 Uvas | 0.5 kg | ^uva=/^uvas= | pasa mosto zumo lata pelada doce_ | uva; uva blanca; uvas blancas; uva sin semillas | peso
 🥝 Kiwis | 0.5 kg | ^kiwi | zumo batido deshidrat amarillo_ | kiwi; kiwis verdes | pz=0.1 peso
 🍓 Fresas | 0.4 kg | ^fresa=/^fresas=/^freson | #frio mermelada yogur batido zumo helado gominola deshidrat | fresones; fresón; fresa | peso
-🫐 Arándanos | 0.125 kg | ^arandano | deshidrat seco mermelada zumo rojo #frio yogur | arándano | peso
+🔵 Arándanos | 0.125 kg | ^arandano | deshidrat seco mermelada zumo rojo #frio yogur | arándano | peso
 🍇 Frambuesas | 0.125 kg | ^frambuesa | #frio mermelada yogur zumo | frambuesa | peso
 🥑 Aguacates | 0.4 kg | ^aguacate | aceite guacamole untable crema mitades hamburguesa #frio | aguacate | pz=0.2 peso
 🍍 Piña | 1.5 kg;1 piña/piñas | ^pina | rodaja trocead jugo almibar lata zumo colada deshidrat cortada pelada carpaccio refresco helado #frio troceada | piña natural; piña entera | pz=1.6 peso min=0.9
@@ -264,7 +265,7 @@ GRUPOS: dict[str, str] = {
 🍠 Boniato | 1 kg | ^boniato/^batata | microondas frit chips #frio pure | boniatos; batata | pz=0.35 peso
 🥕 Zanahorias | 1 kg | ^zanahoria | rallad palito mini= baby bote conserva zumo #frio cocid pure pastel tarro trocead encurtid | zanahoria | pz=0.1 peso
 🌶️ Pimiento rojo | 0.5 kg | ^pimiento rojo | asado piquillo tira bote morron frito conserva polvo seco #frio lata tricolor crema | pimientos rojos | pz=0.3 peso
-🫑 Pimiento verde | 0.4 kg | ^pimiento verde/italiano/freir | asado tira bote conserva #frio lata tricolor padron frito rojo | pimientos verdes; pimiento italiano | pz=0.13 peso
+🌶️ Pimiento verde | 0.4 kg | ^pimiento verde/italiano/freir | asado tira bote conserva #frio lata tricolor padron frito rojo | pimientos verdes; pimiento italiano | pz=0.13 peso
 🌶️ Pimientos de Padrón | 0.2 kg | ^pimiento padron | #frio | pimientos padrón | peso
 🥒 Calabacín | 0.5 kg | ^calabacin | espagueti crema #frio rellen espiral microondas chips flor | calabacines | pz=0.35 peso
 🍆 Berenjena | 0.4 kg | ^berenjena | rellen crema asada encurtid #frio caviar empanad frit chips | berenjenas | pz=0.35 peso
@@ -272,7 +273,7 @@ GRUPOS: dict[str, str] = {
 🥦 Brócoli | 0.45 kg | ^brocoli/^brecol/^brocol | crema #frio microondas rallad | brocoli; brecol | pz=0.45 peso
 🥬 Coliflor | 1 kg;1 coliflor/coliflores | ^coliflor | crema #frio microondas rallad arroz | | pz=1.1 peso
 🥬 Repollo o col | 0.8 kg | ^repollo/^medio_repollo || ^col= | bruselas #frio lombarda china ensalada fermentad crispy | col; repollo | pz=1.2 peso
-🫛 Judías verdes | 0.4 kg | ^judia verde | #frio bote lata frasco conserva trocead cocid tarro patata | judía verde; judías; alubias verdes | peso
+🌱 Judías verdes | 0.4 kg | ^judia verde | #frio bote lata frasco conserva trocead cocid tarro patata | judía verde; judías; alubias verdes | peso
 🥬 Espinacas | 0.3 kg | ^espinaca | #frio crema canelon garbanzo ajillo bechamel hamburguesa | espinacas frescas; espinaca | peso
 🥬 Acelgas | 0.3 kg | ^acelga | #frio bote conserva tarro frasco | acelga | pz=0.5 peso
 🍄 Champiñones | 0.25 kg | ^champinon | lata bote conserva #frio crema rellen ajillo sopa tarro frasco pate | champiñón; champis | peso
@@ -356,8 +357,8 @@ GRUPOS: dict[str, str] = {
 🦑 Sepia | 0.4 kg | ^sepia/^sepion | tinta albondiga salsa lata croqueta | sepia limpia | peso
 """,
 "🧊 Congelados y platos": """
-🫛 Guisantes congelados | 0.5 kg | ^guisante | lata bote jamon conserva frasco snack seco pure tarro pasta cocid | guisantes; guisantes finos | frio
-🫛 Judías verdes congeladas | 0.5 kg | ^judia verde | bote lata frasco patata ajo | judías congeladas | frio
+🟢 Guisantes congelados | 0.5 kg | ^guisante | lata bote jamon conserva frasco snack seco pure tarro pasta cocid | guisantes; guisantes finos | frio
+🌱 Judías verdes congeladas | 0.5 kg | ^judia verde | bote lata frasco patata ajo | judías congeladas | frio
 🥬 Espinacas congeladas | 0.4 kg | ^espinaca | pasas ajillo crema bechamel garbanzo queso canelon | | frio
 🥦 Brócoli congelado | 0.45 kg | ^brocoli/^brecol | crema queso salteado mezcla | | frio
 🥕 Menestra de verduras | 0.5 kg | ^menestra || ^verdura/^mezcla/^salteado verdura/^verdura | lata bote crema caldo hamburguesa croqueta arroz rebozad palito sofrito asad sofregit | menestra; verduras congeladas; salteado de verduras | frio
@@ -387,13 +388,13 @@ GRUPOS: dict[str, str] = {
 "🥤 Bebidas": """
 💧 Agua mineral | 6 l | ^agua= | con_gas gasificad oxigenad destilad micelar coco sabor limon colonia azahar termal infantil bebe perfumad planch mar= tonica rosas vichy lavanda gas= hialuronic maquillaje demineral aromatizad bateria | agua; garrafa de agua; botella de agua; agua mineral natural | min=0.9
 💧 Agua en botellas (pack) | 9 l;1 pack/packs | ^agua= | con_gas gasificad oxigenad destilad micelar coco sabor limon colonia azahar termal infantil bebe planch vichy gas= demineral | pack de agua; botellas de agua; agua 1,5 l; agua embotellada | min=8.5 max=9.5
-🫧 Agua con gas | 1 l | ^agua con_gas/gasificad/gas= || vichy_catalan | sabor limon lima | agua mineral con gas; vichy
+💧 Agua con gas | 1 l | ^agua con_gas/gasificad/gas= || vichy_catalan | sabor limon lima | agua mineral con gas; vichy
 🥤 Refresco de cola | 2 l | ^refresco cola= || ^cola= || coca_cola || ^pepsi | zero light sin_azucar sin_cafeina cherry cereza vainilla blanca pegamento loca rape gambon langostino | cola; coca cola; cocacola; coca-cola; pepsi
 🥤 Refresco de cola zero | 2 l | ^refresco cola= zero/light/sin_azucar/zerozero || ^cola= zero/light/zerozero || coca_cola zero/light/zerozero || ^pepsi max/zero/light | cherry cereza vainilla limon rape gambon langostino | coca cola zero; cocacola zero; cola zero; coca-cola zero; cola light; coca cola light
 🍊 Refresco de naranja | 2 l | ^refresco naranja || ^fanta naranja || ^naranja refresco || ^kas naranja | zumo zero sin_azucar light | fanta de naranja; fanta; refresco naranja
 🍋 Refresco de limón | 2 l | ^refresco limon || ^fanta limon || ^kas limon || ^schweppes limon | zumo zero sin_azucar light te= lima cola= isotonic | fanta de limón; refresco limon
-🫧 Gaseosa | 1.5 l | ^gaseosa/^casera | tinto limon vino | la casera; casera
-🫧 Tónica | 1 l | ^tonica || ^refresco tonica || ^agua_tonica | facial zero light capilar locion rosa pink hibiscus | tonica; agua tónica
+🥤 Gaseosa | 1.5 l | ^gaseosa/^casera | tinto limon vino | la casera; casera
+🥤 Tónica | 1 l | ^tonica || ^refresco tonica || ^agua_tonica | facial zero light capilar locion rosa pink hibiscus | tonica; agua tónica
 🥤 Bebida isotónica | 1.5 l | ^bebida isotonica || ^isotonic || ^aquarius || ^refresco isotonic || ^bebida refrescante_limon isotonic || ^gatorade/^powerade | polvo zero sin_azucar | aquarius; bebida para deportistas; isotónico
 ⚡ Bebida energética | 0.5 l | ^bebida energetica || ^energetica || red_bull || ^monster | zero sin_azucar light | red bull; monster; energética
 🍺 Cerveza | 1.98 l;6 latas/latas | ^cerveza | sin_alcohol sinalcohol radler limon negra trigo tostada ipa artesan doble_malta sin_gluten reserva 00 clara abadia blanca tostad ale= stout caldero levadura gengibre jengibre extra_ | cervezas; pack de cervezas; latas de cerveza
@@ -428,9 +429,9 @@ GRUPOS: dict[str, str] = {
 ✨ Abrillantador | 0.5 l | ^abrillantador lavavajilla || ^abrillantador | suelo mueble madera parquet inox metal | abrillantador lavavajillas
 🧂 Sal para lavavajillas | 2 kg | ^sal= lavavajilla | | sal lavavajillas
 🧴 Lejía | 2 l | ^lejia | ropa_ detergente color neutrex gel pistola spray bano densa | lejia
-🪣 Friegasuelos | 1 l | ^friegasuelo/^fregasuelo/^limpiasuelo || ^limpiador suelo/hogar || ^limpiahogar | madera parquet toallita tarima recambio tiras | fregasuelos; limpiasuelos; limpiador de suelos
+🧼 Friegasuelos | 1 l | ^friegasuelo/^fregasuelo/^limpiasuelo || ^limpiador suelo/hogar || ^limpiahogar | madera parquet toallita tarima recambio tiras | fregasuelos; limpiasuelos; limpiador de suelos
 🧴 Limpiador multiusos | 0.7 l | ^limpiador multiuso/multisuperficie/universal/general || ^multiuso | toallita bano recambio | multiusos; limpiador
-🪟 Limpiacristales | 0.7 l | ^limpiacristal || ^limpiador cristal | gafas toallita recambio parabrisas coche | limpiacristales spray; cristasol
+✨ Limpiacristales | 0.7 l | ^limpiacristal || ^limpiador cristal | gafas toallita recambio parabrisas coche | limpiacristales spray; cristasol
 🧴 Quitagrasas | 0.7 l | ^quitagrasa/^desengrasante || ^limpiador quitagrasa/desengrasante/cocina/grasa | toallita horno recambio vitro | desengrasante; kh7; kh-7
 🚿 Limpiador de baño | 0.7 l | ^limpiador/^antical/^limpiabano bano/antical/cal/^antical/^limpiabano | wc toallita recambio lavadora inodoro | antical; limpiador baño
 🚽 Limpiador WC | 0.7 l | ^limpiador/^gel/^desincrustante/^pato wc/inodoro | pastilla bloque colgador toallita recambio | gel wc; pato wc; limpiador de inodoro
@@ -439,14 +440,14 @@ GRUPOS: dict[str, str] = {
 🧽 Estropajos | 3 ud;3 estropajos/estropajos | ^estropajo || ^fregador | bano corporal acero_ nanas aluminio guante | estropajo; esponjas de cocina; scotch-brite
 🧽 Bayetas | 3 ud;3 bayetas/bayetas | ^bayeta | cristal suelo gamuza_coche rollo | bayeta; paños de cocina
 🧤 Guantes de fregar | 1 env;1 par/pares | ^guante | latex_desechable nitrilo vinilo horno jardin desechabl crema exfoliant examen capuch | guantes; guantes de goma
-🫓 Papel de aluminio | 1 env;1 rollo/rollos | ^papel_aluminio || ^aluminio | bandeja molde tapa recipient | aluminio; papel albal; papel de plata
+🧻 Papel de aluminio | 1 env;1 rollo/rollos | ^papel_aluminio || ^aluminio | bandeja molde tapa recipient | aluminio; papel albal; papel de plata
 🎞️ Film transparente | 1 env;1 rollo/rollos | ^film || ^papel_film | solar movil | film de cocina; papel film
 📜 Papel de horno | 1 env;1 rollo/rollos | ^papel_horno || ^papel_vegetal || ^papel horno | bandeja molde | papel vegetal
 🔋 Pilas AA | 4 ud;4 pilas/pilas | ^pila aa=/lr06/lr6 | aaa= boton recargable | pilas; pilas alcalinas aa
 🔋 Pilas AAA | 4 ud;4 pilas/pilas | ^pila aaa=/lr03/lr3 | boton recargable | pilas aaa
 🧹 Fregona | 1 env;1 fregona/fregonas | ^fregona | recogedor cubo palo_ | recambio de fregona
 🧹 Escoba | 1 env;1 escoba/escobas | ^escoba | palo_ exterior recogedor | 
-🪰 Insecticida | 1 env;1 bote/botes | ^insecticida mosca/mosquito | electrico recambio aparato | matamoscas; matamosquitos
+🦟 Insecticida | 1 env;1 bote/botes | ^insecticida mosca/mosquito | electrico recambio aparato | matamoscas; matamosquitos
 🌸 Ambientador | 1 env;1 envase/envases | ^ambientador spray/aerosol/automatico || ^ambientador | coche recambio electrico wc inodoro armario | ambientador spray
 """,
 "🧴 Higiene y cuidado": """
@@ -456,7 +457,7 @@ GRUPOS: dict[str, str] = {
 🧴 Mascarilla de pelo | 0.25 l | ^mascarilla cabello/capilar/pelo/repair/nutritiva/reparadora | facial tela quirurgica ffp2 noche | mascarilla capilar; mascarilla
 🌬️ Desodorante | 1 env;1 envase/envases | ^desodorante | pies calzado viaje wc zapato mini= | desodorante roll-on; desodorante spray
 🦷 Pasta de dientes | 1 env;1 tubo/tubos | ^pasta_dientes || ^pasta_dental || ^dentifrico || ^crema_dental || ^pasta dental/dentifrica | infantil nino junior protesis adhesiv viaje kids mini= anos | dentífrico; pasta dental; colgate
-🪥 Cepillo de dientes | 1 ud;1 cepillo/cepillos | ^cepillo_dientes || ^cepillo_dental || ^cepillo dientes/dental/medio/suave/duro | electrico recambio infantil interdental viaje nino junior ropa pelo cabezal bebe protesis | cepillo dental; cepillos de dientes
+🦷 Cepillo de dientes | 1 ud;1 cepillo/cepillos | ^cepillo_dientes || ^cepillo_dental || ^cepillo dientes/dental/medio/suave/duro | electrico recambio infantil interdental viaje nino junior ropa pelo cabezal bebe protesis | cepillo dental; cepillos de dientes
 💧 Enjuague bucal | 0.5 l | ^enjuague || ^colutorio || ^elixir | infantil nino viaje | colutorio; listerine; elixir bucal
 🧼 Jabón de manos | 0.3 l | ^jabon mano || ^jabon liquido/dermo || ^gel mano || ^crema_lavamanos | pastilla intimo hidroalcoholic afeitar platos lagarto facial ropa | jabón líquido; jabón
 🧼 Jabón en pastilla | 0.25 kg | ^jabon pastilla/tocador/glicerina/natural || ^pastilla jabon | lagarto ropa lavavajilla caldo liquido marsella_ropa | pastilla de jabón
@@ -498,7 +499,7 @@ NO_FRESCO = re.compile(r"conserv|encurtid|zumo|refresco|postre|mermelada|melmela
                        r"bodega|licor|yogur|helado|caldo|cremas|dietetic|panes|bolleria|arroz|legumbres|aceite|gaseosa|secos|cervez")
 NO_CARNE = re.compile(r"conserv|platos|plats|precuinat|^(?!carne).*charcut|pizza|caldo|pasta|snack|salsas|sushi|precocinad")
 NO_CONSERVA = re.compile(r"^(?!.*(conserv|encurtid)).*\b(verdura|hortaliza|fruta|frescos)")  # champiñón fresco: no es el de lata
-NO_CATEGORIA = {"🫒": NO_CONSERVA, "🍎": NO_FRESCO, "🥬": NO_FRESCO, "🍗": NO_CARNE, "🐟": NO_CARNE}
+NO_CATEGORIA = {"🥫": NO_CONSERVA, "🍎": NO_FRESCO, "🥬": NO_FRESCO, "🍗": NO_CARNE, "🐟": NO_CARNE}
 NO_GRANEL = re.compile(r"\b(\d+([.,]\d+)?\s?(kg|kilos?|g|gr|grs)\b|malla|bolsa|caja|bandeja|paquete|pack|bote|lata|saco|unidad|uds?\b)")
 MEDIDA_PIEZA = re.compile(r"\bal corte\b|\bmas \d+ ?g\b|\bpieza \d a \d ?kg\b")  # "calamar de más de 400 g": es a precio por kilo
 PIEZA_GRANDE = re.compile(r"\bxxl\b|\bformato (ahorro|familiar)\b|\bcuartos\b|\bmitades\b|\benter[oa]s?\b|\bpieza \d a \d ?kg\b")  # va a precio por kilo, pero no te venden 300 g

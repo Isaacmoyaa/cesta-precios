@@ -78,9 +78,9 @@ const ICONS = [[/\b(vino|cava|corpinnat|lambrusco|vermut|sangria)/, '🍷'], [/c
   [/\b(gamb|langostin|marisc|cigala|carabiner|buey de mar|bogavante)/, '🦐'], [/\b(calamar|pulpo|sepia|chipiron)/, '🐙'], [/\b(mejill|ostra|almeja|vieira|navaja)/, '🦪'], [/\b(salmon|bacalao|merluza|rape|rodaballo|lubina|dorada|atun|bonito|anchoa|surimi|gula|pescado|lenguado|sardina)/, '🐟'],
   [/\b(pollo|pavo|pato|capon|pularda)/, '🍗'], [/\b(ternera|vacuno|vaca|cerdo|cordero|cabrito|solomillo|entrecot|carne|hamburguesa|costilla|cochinillo|conejo|carpaccio)/, '🥩'], [/\b(foie|pate)/, '🥫'], [/turron|chocolate|bombon|cacao/, '🍫'], [/\b(helado|sorbete)/, '🍨'],
   [/\b(tronco|pastel|tarta|panettone|roscon)/, '🍰'], [/\b(galleta|barquillo|melindro|marquesa|polvoron|mantecado|neula)/, '🍪'], [/napolitana|croissant|bolleria/, '🥐'], [/\b(pan|panecillo|tosta|hojaldre|masa)/, '🥖'], [/pizza/, '🍕'], [/\b(patatas fritas|snack|nachos)/, '🍟'],
-  [/\b(nuez|nueces|almendra|pistacho|cacahuete|pipas|anacardo|fruto)/, '🥜'], [/aceituna/, '🫒'], [/aceite/, '🫒'], [/arroz/, '🍚'], [/\b(pasta|macarron|tortellini|canelon|penne|rigatoni|tagliatelle|espagueti|fideo)/, '🍝'], [/\b(caldo|sopa|crema)/, '🍲'], [/huevo/, '🥚'],
+  [/\b(nuez|nueces|almendra|pistacho|cacahuete|pipas|anacardo|fruto)/, '🥜'], [/aceituna/, '🟢'], [/aceite/, '🏺'], [/arroz/, '🍚'], [/\b(pasta|macarron|tortellini|canelon|penne|rigatoni|tagliatelle|espagueti|fideo)/, '🍝'], [/\b(caldo|sopa|crema)/, '🍲'], [/huevo/, '🥚'],
   [/naranja|mandarina/, '🍊'], [/pina/, '🍍'], [/mango/, '🥭'], [/aguacate/, '🥑'], [/uva/, '🍇'], [/manzana/, '🍎'], [/platano|banana/, '🍌'], [/fresa|freson|arandano|frambuesa/, '🍓'], [/tomate/, '🍅'], [/cebolla/, '🧅'], [/patata/, '🥔'], [/\b(lechuga|ensalada|menestra|guisante|esparrago|verdura|alcachofa|escarola|cardo|judia)/, '🥬'], [/seta|champinon/, '🍄'],
-  [/\bagua/, '💧'], [/refresco|tonica|cola|zumo|nectar|bebida/, '🥤'], [/panal/, '👶'], [/papel|servilleta/, '🧻'], [/detergente|suavizante|limpiador|lavavajillas|lejia/, '🧼'], [/champu|gel|desodorante|jabon|colonia|perfume/, '🧴'], [/cepillo|dentifric/, '🪥'], [/pila/, '🔋'], [/mayonesa|salsa|ketchup/, '🥫']];
+  [/\bagua/, '💧'], [/refresco|tonica|cola|zumo|nectar|bebida/, '🥤'], [/panal/, '👶'], [/papel|servilleta/, '🧻'], [/detergente|suavizante|limpiador|lavavajillas|lejia/, '🧼'], [/champu|gel|desodorante|jabon|colonia|perfume/, '🧴'], [/cepillo|dentifric/, '🦷'], [/pila/, '🔋'], [/mayonesa|salsa|ketchup/, '🥫']];
 const icon = p => { const n = norm(p.name); for (const [r, e] of ICONS) if (r.test(n)) return e; return ''; };
 function img(p, cls = 'img') {
   const o = offerOf(p), burst = o ? `<b class="burst">${esc(o.label)}</b>` : '';
@@ -260,15 +260,26 @@ function itemCard(x) {
 /* dónde empieza lo último que se está escribiendo (la coma de "1,5 l" no separa) */
 const sugCut = t => Math.max(t.lastIndexOf('\n'), t.search(/,(?!\d)(?:[^,]|,(?=\d))*$/));
 function renderSug() {
-  const text = $('add').value, last = text.slice(sugCut(text) + 1), empty = !entries().length;
+  const text = $('add').value, last = text.slice(sugCut(text) + 1), empty = !entries().length && !$('pick').open;   // con las secciones abiertas, sobran
   const chip = (g, n) => `<button type="button" class="chip" data-sug="g:${esc(g.i)}" data-n="${n}">${esc(g.e)} ${esc(g.n)}${n !== (g.d || 1) ? ' · ' + esc(M.amount(g, n)) : ''}</button>`;
   if (last.trim()) $('sug').innerHTML = M.suggest(last, 6).map(x => chip(x.g, x.n)).join('');
   else $('sug').innerHTML = empty ? '<small>O toca lo que te haga falta:</small>' + G_QUICK.map(id => M.generic('g:' + id)).filter(g => g?.p.length).map(g => chip(g, g.d || 1)).join('') : '';
 }
+/* las secciones, separadas por líneas: en el móvil los productos salen debajo de la que se toca; en el ordenador, al lado */
+const WIDE = matchMedia('(min-width:860px)');
 function renderPick() {
-  const gs = C.grupos || []; pickG ??= 0;
-  $('pgroups').innerHTML = gs.map((n, i) => `<button type="button" class="chip" data-pg="${i}" aria-pressed="${i === pickG}">${esc(n)}</button>`).join('');
-  $('pitems').innerHTML = M.all().filter(g => g.g === pickG && g.p.length).map(g => `<button type="button" class="chip" data-tog="g:${esc(g.i)}" aria-pressed="${!!st.list['g:' + g.i]}">${esc(g.e)} ${esc(g.n)}</button>`).join('');
+  const all = M.all().filter(g => g.p.length), gs = (C.grupos || []).map((n, i) => ({i, e: n.split(' ')[0], n: n.replace(/^\S+ /, ''), its: all.filter(g => g.g === i)})).filter(s => s.its.length), rows = Math.ceil(gs.length / 2);
+  if (WIDE.matches && !gs.some(s => s.i === pickG)) pickG = gs[0]?.i;   // al lado siempre hay una abierta
+  const has = g => !!st.list['g:' + g.i];
+  $('aisles').style.setProperty('--n', rows);
+  $('aisles').innerHTML = gs.map((s, j) => { const on = s.i === pickG, got = s.its.filter(has).length;
+    return `<button type="button" class="aisle" data-pg="${s.i}" aria-expanded="${on}" style="--r:${j % rows + 1};--k:${Math.floor(j / rows) + 1}"><span class="em" aria-hidden="true">${esc(s.e)}</span><b>${esc(s.n)}</b>${got ? `<small aria-label="${got} en la lista">${got}</small>` : ''}<i class="chev" aria-hidden="true"></i></button>${on ? `<div class="aitems" role="group" aria-label="${esc(s.n)}"><h3>${esc(s.n)}</h3><div class="chips">${s.its.map(g => `<button type="button" class="chip" data-tog="g:${esc(g.i)}" aria-pressed="${has(g)}">${esc(g.e)} ${esc(g.n)}</button>`).join('')}</div></div>` : ''}`; }).join('');
+}
+/* que lo que se acaba de tocar no salte de sitio al repintar */
+function hold(sel, fn) {
+  const top = () => document.querySelector(sel)?.getBoundingClientRect().top, a = top(), focus = document.activeElement?.matches(sel); fn(); const b = top();
+  if (focus) document.querySelector(sel)?.focus({preventScroll: true});
+  if (a != null && b != null && Math.abs(b - a) > 1) window.scrollBy({top: b - a, behavior: 'instant'});
 }
 function renderList() {
   const xs = entries().map(e => entry(e)), A = sel(), many = xs.length > 0, part = A.filter(s => !C.meta.stores[s]?.n);
@@ -356,14 +367,15 @@ function addText(text, extra) {
   if (wide) { const gi = C.grupos.findIndex(x => x.startsWith(wide.wide)); if (gi >= 0) { pickG = gi; $('pick').open = true; } }
   render();
   toast(bad.length ? `No encontramos «${nameOf(bad[0].k)}», pero queda apuntado` : wide ? `Elige en «${C.grupos[pickG]?.replace(/^\S+ /, '')}» lo que necesitas` : its.length === 1 ? `${nameOf(its[0].k)}: ${amountOf(entry([its[0].k, st.list[its[0].k]], []))}` : `${its.length} productos añadidos`);
-  if (wide) { renderPick(); const g = $('pgroups'), b = g.querySelector('[aria-pressed=true]'); if (b) g.scrollLeft = b.offsetLeft - g.offsetLeft - 20; $('pick').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  if (wide) setTimeout(() => (WIDE.matches ? $('pick') : document.querySelector('.aisle[aria-expanded=true]'))?.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
 }
 const grow = () => { const t = $('add'); t.style.height = ''; if (t.value) t.style.height = Math.max(50, Math.min(t.scrollHeight + 4, 220)) + 'px'; };
 $('addform')?.addEventListener('submit', e => { e.preventDefault(); if (C) addText($('add').value); });
 $('add')?.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (C) addText($('add').value); } });
 $('add')?.addEventListener('beforeinput', e => { if (/^insert(LineBreak|Paragraph)$/.test(e.inputType)) { e.preventDefault(); if (C) addText($('add').value); } });
 $('add')?.addEventListener('input', () => { grow(); if (C) renderSug(); });
-$('pick')?.addEventListener('toggle', () => { if (C && $('pick').open) renderPick(); });
+WIDE.addEventListener?.('change', () => { if (C && $('pick').open) renderPick(); });
+$('pick')?.addEventListener('toggle', () => { if (!C) return; renderSug(); if (!$('pick').open) return; renderPick(); if ($('pick').getBoundingClientRect().top < 60) $('pick').scrollIntoView({block: 'start'}); });
 document.addEventListener('click', e => {
   if (!e.target.closest('#menu')) $('menu').open = false; else if (e.target.closest('a,.mbox button')) $('menu').open = false;
   const b = e.target.closest('button,[data-exp]'); if (!b || !C && !b.dataset.openFb) return; const d = b.dataset;
@@ -375,8 +387,8 @@ document.addEventListener('click', e => {
   else if (d.unfav) st.fav = st.fav.filter(x => x !== d.unfav);
   else if (d.sug) { const t = $('add').value, c = sugCut(t); addText(c > 0 ? t.slice(0, c) : '', {k: d.sug, n: +d.n}); return; }
   else if (d.addg) { addList(d.addg, M.generic(d.addg)?.d || 1); toast(`${nameOf(d.addg)} en la lista`); track('lista/anadir', 'Añadir a la lista'); }
-  else if (d.pg) { pickG = +d.pg; renderPick(); return; }
-  else if (d.tog) { if (st.list[d.tog]) dropItem(d.tog); else { addList(d.tog, M.generic(d.tog).d || 1); toast(`${nameOf(d.tog)} en la lista`); track('lista/anadir', 'Añadir a la lista'); } }
+  else if (d.pg) { hold(`[data-pg="${d.pg}"]`, () => { pickG = pickG === +d.pg && !WIDE.matches ? null : +d.pg; renderPick(); }); return; }
+  else if (d.tog) { hold(`[data-tog="${d.tog}"]`, () => { if (st.list[d.tog]) dropItem(d.tog); else { addList(d.tog, M.generic(d.tog).d || 1); toast(`${nameOf(d.tog)} en la lista`); track('lista/anadir', 'Añadir a la lista'); } render(); }); return; }
   else if (d.exp) openIt = openIt === d.exp ? null : d.exp;
   else if (d.inc) { const g = isGen(d.inc) && M.generic(d.inc); st.list[d.inc] = g ? M.step(g, st.list[d.inc], 1) : (st.list[d.inc] || 0) + 1; }
   else if (d.dec) { const g = isGen(d.dec) && M.generic(d.dec), n = g ? M.step(g, st.list[d.dec], -1) : st.list[d.dec] - 1; if (n > 0) st.list[d.dec] = n; else dropItem(d.dec); }

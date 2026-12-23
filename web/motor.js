@@ -134,7 +134,7 @@ function dictated(ws, raw) {
 /* palabras demasiado amplias: la web abre esa sección para elegir ("fruta" -> 🍎) */
 const WIDE = {};
 for (const [e, names] of [['🍎', 'fruta frutas fruita fruites'], ['🥬', 'verdura verduras hortaliza hortalizas verdures'], ['🍗', 'carne carnes carn'], ['🐟', 'pescado pescados marisco mariscos peix'], ['🥓', 'embutido embutidos fiambre fiambres embotit embotits'],
-  ['🧊', 'congelado congelados congelats'], ['🥤', 'bebida bebidas refresco refrescos begudes'], ['🧽', 'limpieza neteja'], ['🧴', 'higiene'], ['🧂', 'especia especias especies'], ['🫒', 'conserva conservas conserves salsa salsas'], ['🥖', 'bolleria'], ['🧀', 'quesos formatges']]) for (const n of names.split(' ')) WIDE[n] = e;
+  ['🧊', 'congelado congelados congelats'], ['🥤', 'bebida bebidas refresco refrescos begudes'], ['🧽', 'limpieza neteja'], ['🧴', 'higiene'], ['🧂', 'especia especias especies'], ['🥫', 'conserva conservas conserves salsa salsas'], ['🥖', 'bolleria'], ['🧀', 'quesos formatges']]) for (const n of names.split(' ')) WIDE[n] = e;
 /** Texto de una o varias cosas -> [{k: 'g:leche-entera' | 't:coca cola', n: veces la cantidad normal, unknown} | {wide: '🍎', name}] */
 function parse(text) {
   const out = [];

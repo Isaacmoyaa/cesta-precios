@@ -1,5 +1,7 @@
 """El diccionario de productos genéricos: que "leche entera" sea leche entera y no leche en polvo."""
+import re
 import unittest
+from pathlib import Path
 
 import build_web_data as B
 import genericos
@@ -85,6 +87,14 @@ class Genericos(unittest.TestCase):
         de = clasifica([fila("lasirena", "Rodaja de salmón", 1, "kg", "Pescado", 21.99, packaging="granel"), fila("ametller", "Nuggets de pollo para Airfryer", 1, "kg", "Carne", 14.5, packaging="granel")])
         self.assertEqual(de[0]["salmon"], (1.0, True))
         self.assertEqual(de[1], {})                                    # al peso y sin saber cuánto te llevas: no se puede comparar con un paquete
+
+    def test_dibujos_que_se_ven_en_todas_partes(self):
+        """Windows 10 no sabe pintar los emojis de 2020 en adelante (aceituna, judías, cepillo de dientes…): salen como un cuadradito."""
+        nuevos = re.compile("[\U0001FA74-\U0001FA77\U0001FA7B-\U0001FA7F\U0001FA83-\U0001FA8F\U0001FA96-\U0001FAFF\U0001F6D6-\U0001F6D7\U0001F6DC-\U0001F6DF\U0001F6FB\U0001F6FC"
+                            "\U0001F7F0\U0001F90C\U0001F972\U0001F977-\U0001F979\U0001F9A3\U0001F9A4\U0001F9AB-\U0001F9AD\U0001F9CB\U0001F9CC]")
+        raiz = Path(__file__).parent.parent
+        for f in ("genericos.py", "web/app.js", "web/motor.js", "web/index.html"):
+            self.assertEqual(nuevos.findall((raiz / f).read_text(encoding="utf-8")), [], f)
 
     def test_tabla(self):
         gens = genericos.cargar(B.plain)
