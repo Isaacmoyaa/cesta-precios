@@ -10,18 +10,26 @@ Base de datos de productos y precios de supermercados españoles, actualizada ca
 | Dia | ⛔ En pausa | Su API bloquea el acceso automático (Akamai). No se salta esa protección: hace falta permiso o un acuerdo de datos con Dia |
 | Alcampo | ⛔ En pausa | Su robots.txt lo permite, pero responde con un desafío anti-robots a los servidores de GitHub. Scraper listo (`python run.py alcampo`) |
 | Condis | ✅ Listo | Páginas de categoría de compraonline.condis.es con un navegador normal (`scrapers/render.py`), hasta el final de cada listado |
-| Carrefour | ✅ Con permiso de la cadena | API de listados por categorías (`/cloud-api/plp-food-papi`), con precio tachado y promociones |
-| Aldi | 🧪 Nuevo, a falta de la primera ejecución | Páginas de `aldi.es/productos` y `aldi.es/ofertas` |
-| La Sirena | 🧪 Nuevo, a falta de la primera ejecución | API pública de catálogo de lasirena.es |
-| Ametller Origen | 🧪 Nuevo, a falta de la primera ejecución | Páginas de categoría de su tienda online |
-| bonÀrea | 🧪 Nuevo, a falta de la primera ejecución | Páginas de categoría de bonarea-online.com con un navegador normal |
+| Carrefour | ⏳ Con permiso, a falta de acceso | Su web responde 403 (protección anti-robots) a los servidores de GitHub y no se salta: hace falta que abran el acceso. Scraper listo (`python run.py carrefour`): API de listados por categorías, con precio tachado y promociones |
+| Aldi | ✅ Listo (~2.500 productos) | Páginas de `aldi.es/productos` y `aldi.es/ofertas` |
+| La Sirena | ✅ Listo (~800 productos) | API pública de catálogo de lasirena.es |
+| Ametller Origen | ✅ Listo (~3.300 productos) | Páginas de categoría de su tienda online |
+| bonÀrea | ✅ Listo (~800 productos) | Páginas de categoría de bonarea-online.com con un navegador normal |
 | Consum | 📰 Ofertas del folleto | Su robots.txt prohíbe leer la API de la tienda (`/api/`): solo el folleto público (`data/folletos/`) |
 | Caprabo | 📰 Ofertas del folleto | Su tienda online bloquea el acceso automático: solo el folleto público (`data/folletos/`) |
 | Bonpreu-Esclat | 📰 Ofertas del folleto | Su tienda online responde con un desafío anti-robots: solo el folleto público (`data/folletos/`). El scraper de la tienda está listo (`python run.py bonpreu`) para cuando haya permiso |
-| Lidl | 🧪 Nuevo, a falta de la primera ejecución | No tiene catálogo online de alimentación: se leen las ofertas de la semana que publica en `lidl.es/c/alimentacion` |
-| Plusfresc | 🧪 Nuevo, a falta de la primera ejecución | Tienda online compra.plusfresc.cat (sin robots.txt), con un navegador normal y los precios de su zona por defecto (Lleida) |
+| Lidl | ✅ Listo, solo ofertas de la semana (~120) | No tiene catálogo online de alimentación: se leen las ofertas de la semana que publica en `lidl.es/c/alimentacion` |
+| Plusfresc | ✅ Listo (~5.600 productos) | Tienda online compra.plusfresc.cat (sin robots.txt), con un navegador normal y los precios de su zona por defecto (Lleida) |
 
 Aldi, Lidl, La Sirena, Ametller Origen, bonÀrea, Condis y Plusfresc permiten la lectura (su `robots.txt` lo permite o no tienen), pero no han dado un permiso expreso. Si alguna pide que se retiren sus datos, basta con quitarla de `DEFAULT` en `run.py` y borrar su archivo de `data/latest`.
+
+### Control de los precios leídos
+
+El 23 de diciembre de 2026 la primera lectura real de tres cadenas confundió el precio por kilo con el del envase. Desde entonces:
+
+- `run.py` descarta los precios «de antes» que en realidad son el precio por kilo o litro (`clean_previous`).
+- `build_web_data.py` compara cada cadena con las demás: si el precio por kilo, litro o unidad de sus productos genéricos sale a menos de la mitad o a más del doble, esa cadena **no se publica** hasta revisarla y queda un aviso en la ejecución de GitHub (`cadenas_raras` en `genericos.py`).
+- El «Precio Club» de Ametller Origen, solo para socios, se enseña, pero en las cuentas entra el precio normal.
 
 ## Folletos de ofertas
 
@@ -51,10 +59,15 @@ Cada folleto es un archivo en `data/folletos/<cadena>-<fecha de inicio>.json`:
 
 Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvil como app). Cada ejecución diaria genera `web/data/catalog.json` y la publica en GitHub Pages: `https://<tu-usuario>.github.io/<repositorio>/`.
 
-- **Lista**: se escribe lo que hace falta sin marcas («leche entera, 6 huevos, 2 kg de patatas», también en catalán, pegado de otra app o dictado). La web busca lo más barato de cada súper, enseña la comparativa y reparte la compra: qué comprar en cada uno yendo a 1, 2 o 3 súpers, cuánto se ahorra y cuál compensa.
-- **Mis súpers**: el usuario elige en qué cadenas compra; todo lo demás se limita a ellas.
-- **Buscar**: precios y precio por kilo/litro en sus súpers, con botón *Comparar* (mismo producto en otras cadenas y alternativas parecidas).
-- **Mi armario**: sus productos de siempre, con su marca; un toque los añade a la lista. Con *Máximo ahorro* se comparan con los de cualquier marca.
+Son tres pasos, siempre a la vista:
+
+1. **Súpers**: el usuario elige en qué cadenas compra; todo lo demás se limita a ellas.
+2. **Mi lista**: se escribe lo que hace falta sin marcas («leche entera, 6 huevos, 2 kg de patatas», también en catalán, pegado de otra app o dictado). Cada producto es una tarjeta con su precio en cada súper, del más barato al más caro, cuánto más cuesta en los demás (en rojo) y cuánto se ahorra (en amarillo). «Ver productos» enseña cuál es en cada súper, con su foto, y permite cambiarlo.
+3. **Dónde comprar**: cuánto se ahorra en total, las maneras de hacer la compra (todo en un súper o repartida en 2 o 3) y qué coger en cada uno, con lo que costaría en el otro.
+
+En **Ofertas** están las promociones y bajadas de precio; en el menú, **Buscar** (precios por marca, con *Comparar*), **Mi armario** (los productos de siempre; con *Máximo ahorro* se comparan con los de cualquier marca) y la opinión.
+
+El ahorro de un producto solo cuenta los súpers donde te llevas una cantidad parecida (hasta un 35 % más). Si todos los demás traen más, se compara el precio por kilo o litro (`saving` en `motor.js`).
 
 ### Productos genéricos
 
@@ -63,7 +76,7 @@ Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvi
 - **Si la web elige un producto equivocado**, se añade una palabra a la columna «excluye» de su fila y un caso en `tests/test_genericos.py`.
 - Lo que no está en la tabla se busca por texto en todos los nombres («queso azul», «champú anticaspa»).
 - Dentro de un súper, llevarse más cantidad por casi el mismo precio cuenta a favor; entre súpers se compara lo que se paga de verdad.
-- Primero se intenta comprar todo; después, el menor precio. Ir a un súper más solo se recomienda si ahorra más de 1 € (se cambia en la propia lista).
+- Primero se intenta comprar todo; después, el menor precio. Ir a un súper más solo se recomienda si ahorra más de 1 €.
 
 Las equivalencias las calcula `build_web_data.py`: mismo EAN, o misma marca + mismas palabras + mismo formato = mismo producto; nombre parecido + formato parecido = alternativa. Las marcas se reconocen con `brands.py`.
 

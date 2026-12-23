@@ -1,7 +1,9 @@
 """Ametller Origen: tienda online (www.ametllerorigen.com). Las páginas llegan montadas desde el servidor.
 
-Cada categoría enseña 48 productos y un enlace "Mostrar más" a ?page=2, ?page=3... Cada ficha trae:
-nombre, "3,79 €/u.", promoción ("2x6,50€" = 2 unidades por 6,50 €, "2ªu - 30%"), "Unidad: 1700 g" y "2,23€/Kg".
+Cada categoría enseña 48 productos y un enlace "Mostrar más" a ?page=2, ?page=3... Cada ficha dice, por ejemplo:
+    3,79 €/u. · 2x6,50€ (= 2 unidades por 6,50 €) o 2ªu - 30% · Unidad: 1700 g · 2,23€/Kg
+    0,65 €/u. 0,89 €/u. · PRECIO CLUB (el primero, solo para socios) · Unidad: 330 ml · 1,97€/L 2,70€/L
+    0,81 €/u. · *Peso unidad aprox.: 290 g · 2,79€/Kg (se pesa)
 Los textos pueden llegar partidos ("3,79", "€/", "u."), así que los precios se buscan en el texto seguido de la ficha
 y se comprueban: precio = precio por kilo x formato.
 """
@@ -26,6 +28,10 @@ PRICE = re.compile(r"(\d+(?:[.,]\d{1,2})?)\s*€\s*/\s*(100\s*g|100\s*ml|[a-zñ]
 BASE_UNITS = {"kg": ("kg", 1), "l": ("l", 1), "100g": ("kg", 10), "100ml": ("l", 10), "docena": ("ud", 1 / 12)}  # -> unidad y factor
 PLAIN = re.compile(r"^(\d+(?:[.,]\d{1,2})?)\s*€$")
 PROMO = re.compile(r"^\d+\s*x\s*\d+(?:[.,]\d+)?\s*€?$|2\s*[ªa]\s*u|%|promo", re.I)
+FORMAT = re.compile(r"(?:unidad|pack|peso|envase|bandeja|caja|manojo)[^:\d]*:\s*(\d+(?:[.,]\d+)?\s*(?:kg|g|ml|cl|l))\b", re.I)
+WEIGHED = re.compile(r"peso\s+unidad\s+aprox", re.I)                    # se pesa: el precio de la unidad es aproximado
+PACKED = re.compile(r"\b(bolsa|bandeja|malla|caja|pack|bote|tarrina|manojo|cesta|\d+\s*uds?)\b", re.I)
+CLUB = re.compile(r"pre(?:cio|u)\s+club", re.I)
 MAX_PAGES = 25
 
 
@@ -35,40 +41,39 @@ def parse_tile(pid: str, url: str, node, cat: str | None) -> Product | None:
     name = (img.get("alt") or "").strip() if img else ""
     if not name:
         name = next((t for t in txt if len(t) > 8 and "€" not in t and "wishlist" not in t.lower()), "")
-    price = prev = base = ref = promo = size = unit = None
-    whole = re.sub(r"\s+", " ", " ".join(txt)).replace(name, " ")
+    whole = re.sub(r"\s+", " ", " ".join(txt)).replace(name, " ") if name else ""
+    units, bases = [], []                                               # rebajado: "0,65 €/u. 0,89 €/u." y "1,97€/L 2,70€/L"
     for m in PRICE.finditer(whole):
         if b := BASE_UNITS.get(re.sub(r"\s", "", m[2].lower())):
-            if base is None:
-                ref, base = b[0], to_float(m[1]) * b[1]
-        elif price is None:
-            price = to_float(m[1])
-    for t in txt:
-        if m := PLAIN.match(t):  # precio tachado sin unidad
-            prev = max(prev or 0, to_float(m[1]))
-        elif re.match(r"(unidad|pack|peso|envase|bandeja|caja|manojo)[^:]*:", t, re.I):
-            size, unit = parse_size(t)
-        elif t != name and PROMO.search(t) and len(t) < 30:
-            promo = re.sub(r"\s+", " ", t)
-    if not size and (m := re.search(r"(?:unidad|pack|peso|envase|bandeja|caja|manojo)\s*:\s*(\d+(?:[.,]\d+)?\s*(?:kg|g|ml|cl|l))\b", whole, re.I)):
-        size, unit = parse_size(m[1])
-    if not size:
-        size, unit = parse_size(name)
-    if base and size and unit == ref:  # se cuadra con el precio por kilo; si no coincide, manda la cuenta
+            bases.append((to_float(m[1]) * b[1], b[0]))
+        else:
+            units.append(to_float(m[1]))
+    price = units[0] if units else None
+    base, ref = bases[0] if bases else (None, None)
+    prev = next((x for x in units[1:] if price and x > price), None) or max((to_float(m[1]) for t in txt if (m := PLAIN.match(t))), default=None)
+    promo = next((re.sub(r"\s+", " ", t) for t in txt if t != name and len(t) < 30 and PROMO.search(t)), None)
+    if CLUB.search(whole) and (prev or len(bases) > 1):                 # solo para socios: contamos lo que paga todo el mundo
+        promo = f"{price:.2f} € con tarjeta Club".replace(".", ",") if price else "Rebajado con tarjeta Club"
+        price, prev = prev or None, None
+        base = bases[1][0] if len(bases) > 1 else base
+    size, unit = parse_size(m[1]) if (m := FORMAT.search(whole)) else parse_size(name)
+    loose = False
+    if WEIGHED.search(whole) and base and ref == "kg" and not PACKED.search(name) and not parse_size(name)[0]:
+        price, prev, size, unit, loose = base, None, 1.0, "kg", True    # fruta, carne o pescado sueltos: a precio por kilo
+    elif base and size and unit == ref:                                 # se cuadra con el precio por kilo; si no coincide, manda la cuenta
         calc = round(base * size, 2)
         if price is None or abs(price - calc) > max(0.03, 0.12 * calc):
             price = calc
-    elif base and not price and not size and ref == "kg":  # al peso
-        price, size, unit = base, 1.0, "kg"
-    if not name or not price:
+    elif base and not price and not size and ref == "kg":
+        price, size, unit, loose = base, 1.0, "kg", True
+    if not name or not price or loose and price > 300:                  # el azafrán a precio por kilo no dice cuánto cuesta el bote
         return None
-    ppu = round(base, 2) if base else None
     brand = "Ametller Origen" if "ametller origen" in name.lower() else None
     src = (img.get("src") or "") if img else ""
     return fix_size(Product(
-        store="ametller", store_product_id=pid, name=name, price=price, brand=brand, category=cat, size=size, size_unit=unit,
-        packaging="granel" if size == 1.0 and unit == "kg" and price == ppu and not parse_size(name)[0] else None,
-        price_per_unit=ppu, reference_unit=ref, previous_price=prev if prev and prev > price else None, promo=promo,
+        store="ametller", store_product_id=pid, name=name, price=round(price, 2), brand=brand, category=cat, size=size, size_unit=unit,
+        packaging="granel" if loose else None, price_per_unit=round(base, 2) if base else None, reference_unit=ref,
+        previous_price=prev if prev and prev > price else None, promo=promo,
         image=urljoin(BASE, src) if src and not src.startswith("data:") else None, url=urljoin(BASE, url)))
 
 

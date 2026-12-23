@@ -33,8 +33,8 @@ GRUPOS: dict[str, str] = {
 🍫 Batido de chocolate | 1 l | ^batido chocolate/cacao || ^cacaolat | proteina polvo soja vegetal soluble helado sustitutiv saciante | cacaolat; batido de cacao; batidos de chocolate
 🥚 Huevos | 6 ud;6 huevos/huevos;x2 | ^huevo | codorniz cocid hilad chocolate sorpresa clara liquid kinder pascua rellen duro batid pasteuriz revuelto frito plancha juguete | huevos l; huevos m; docena de huevos; cartón de huevos | max=36
 🥚 Huevos camperos | 6 ud;6 huevos/huevos;x2 | ^huevo camper/libertad/ecologic/pica_terra/aire_libre/tierra | codorniz cocid chocolate | huevos ecológicos; huevos de corral | max=36
-🥣 Yogur natural | 0.44 kg;4 yogures/yogures | ^yogur natural | liquido beber soja cabra oveja coco proteina fresa limon sabor bifidus skyr infantil fruta avena miel azucar edulcorad vainilla grieg | yogures naturales; yogur; yogures
-🥣 Yogur natural azucarado | 0.44 kg;4 yogures/yogures | ^yogur natural azucar/edulcorad | liquido beber soja cabra coco proteina fresa bifidus skyr yogomix 0%_mg grieg | yogur con azúcar; yogur azucarado
+🥣 Yogur natural | 0.44 kg;4 yogures/yogures | ^yogur natural | liquido beber soja cabra oveja coco proteina fresa limon sabor bifidus skyr infantil fruta avena miel azucar edulcorad vainilla grieg 0% | yogures naturales; yogur; yogures
+🥣 Yogur natural azucarado | 0.44 kg;4 yogures/yogures | ^yogur natural azucar/edulcorad | liquido beber soja cabra coco proteina fresa bifidus skyr yogomix 0%_mg grieg sin_azucar | yogur con azúcar; yogur azucarado
 🍓 Yogur de sabores | 0.44 kg;4 yogures/yogures | ^yogur sabor/fresa/limon/platano/macedonia/coco/fruta | liquido beber desnatad soja proteina infantil danonino 0% kefir yogomix vegetal cabra grieg | yogures de sabores; yogur de fresa; yogures de fresa; yogur de limón; yogur de frutas
 🥣 Yogur griego | 0.44 kg;4 yogures/yogures | ^yogur/^griego griego/^griego/grieg= | liquido beber soja coco proteina fresa limon stracciatel miel mango melocoton manzana frutos fruta dulce_leche sabor bosque alpro vegetal pasion | yogur griego natural; yogures griegos
 🥣 Yogur desnatado 0% | 0.44 kg;4 yogures/yogures | ^yogur desnatad/0% | liquido beber soja proteina infantil skyr vegetal grieg | yogur 0%; yogur desnatado; yogures desnatados
@@ -42,10 +42,10 @@ GRUPOS: dict[str, str] = {
 🥣 Bífidus | 0.44 kg;4 yogures/yogures | ^bifidus/^activia || ^yogur bifidus || ^leche_fermentada bifidus | liquido beber | bifidus natural; activia; actibi
 🥣 Kéfir | 0.4 kg | kefir | champu crema_facial agua beber liquido fresa mango arandano frutos | kefir natural
 🍮 Natillas | 0.44 kg;4 natillas/natillas | ^natilla | sobre polvo preparado proteina vegetal soja infantil | natillas de vainilla; natillas de chocolate
-🍮 Flan | 0.4 kg;4 flanes/flanes | ^flan= huevo/vainilla/caramelo/queso/cafe/coco || ^flan=/^flanes= | sobre polvo preparado mandarin cartuchos vegetal | flanes; flan de huevo; flan de vainilla
+🍮 Flan | 0.4 kg;4 flanes/flanes | ^flan= huevo/vainilla/caramelo/queso/cafe/coco || ^flan=/^flanes= | sobre polvo preparado mandarin cartuchos vegetal royal helado | flanes; flan de huevo; flan de vainilla
 🍚 Arroz con leche | 0.4 kg | ^arroz_con_leche | avena |
 🍫 Mousse de chocolate | 0.2 kg | ^mousse chocolate || ^copa chocolate | pato foie proteina gato | copa de chocolate; mousse
-🍮 Gelatina | 0.4 kg | ^gelatina | hoja lamina neutra polvo sobre capilar bano gato perro | gelatinas
+🍮 Gelatina | 0.4 kg | ^gelatina | hoja lamina neutra polvo sobre capilar bano gato perro | gelatinas| min=0.3
 🧈 Mantequilla | 0.25 kg | ^mantequilla | cacahuete almendra cacao corporal ajo karite pescado galleta sabor popcorn trufa hierbas light | mantequilla sin sal; mantequilla con sal
 🧈 Margarina | 0.4 kg | ^margarina | horno |
 🥛 Nata para cocinar | 0.2 l | ^nata cocina | montar vegetal soja avena sin_lactosa spray | nata liquida; nata; crema de leche; nata cocina | max=1.2
@@ -56,16 +56,16 @@ GRUPOS: dict[str, str] = {
 🧀 Queso rallado | 0.2 kg | ^queso rallado || ^mezcla queso rallado || ^mozzarella rallad || ^emmental rallado | parmesano padano reggiano sin_lactosa vegan pan polvo | queso para gratinar; queso rallado 4 quesos; mozzarella rallada; queso para pizza
 🧀 Queso en lonchas | 0.2 kg | ^queso loncha || ^loncha queso || ^gouda/^edam/^havarti/^emmental/^maasdam loncha | fundido sandwich vegan sin_lactosa cabra oveja jamon pavo trufa salmon curado brie provolone cheddar mozzarella parmesano ahumado | lonchas de queso; queso gouda; queso edam; queso havarti; queso
 🧀 Queso fundido para sándwich | 0.2 kg | ^queso loncha fundid/sandwich || ^tranchete/^tranchet || ^loncha fundid/sandwich | vegan porcion | tranchetes; queso en tranchetes; lonchas de queso fundido; queso para sandwich
-🧀 Quesitos en porciones | 0.2 kg | ^queso porcion || ^quesito/^porcion queso/^quesito || ^quesito | babybel palito vegan mini | quesitos; el caserio
-🧀 Queso fresco | 0.25 kg | ^queso fresco burgos/tierno/vaca/natural || ^queso_burgos | batid rallad untar cabra mascarpone mozzarella mato ricotta feta skyr | queso de burgos; queso fresco burgos
+🧀 Quesitos en porciones | 0.2 kg | ^queso porcion || ^quesito/^porcion queso/^quesito || ^quesito | babybel palito vegan mini emmental brie semicurado | quesitos; el caserio
+🧀 Queso fresco | 0.25 kg | ^queso fresco burgos/tierno/vaca/natural || ^queso_burgos || ^queso_fresco | batid rallad untar cabra mascarpone mozzarella mato ricotta feta skyr cottage mini proteina | queso de burgos; queso fresco burgos
 🥣 Queso fresco batido | 0.5 kg | ^queso batid || ^skyr batid | untar | queso batido
 🧀 Queso para untar | 0.25 kg | ^queso untar/crema || ^crema_queso || ^philadelphia | cabra azul salmon hierba sin_lactosa ajo pimiento camembert roquefort trufa cebolla light dulce cheddar batid mousse loncha | queso crema; philadelphia; queso philadelphia; crema de queso; queso de untar
 🧀 Mozzarella fresca | 0.125 kg | ^mozzarella || ^queso mozzarella | rallad pizza palito empanad loncha barrita pan tomate stick taco | mozzarella; mozzarella de bufala
 🧀 Queso tierno | 0.3 kg | ^queso tierno | loncha rallad fresco burgos cabra oveja sin_lactosa cunita trufa | cuña de queso tierno | peso
-🧀 Queso semicurado | 0.3 kg | ^queso semicurado/semidesnatada | loncha rallad cabra oveja sin_lactosa trufa fresco batid untar mahon | queso semi | peso
+🧀 Queso semicurado | 0.3 kg | ^queso semicurado/semidesnatada | loncha rallad cabra oveja sin_lactosa trufa fresco batid untar mahon porcion rie | queso semi | peso
 🧀 Queso curado | 0.3 kg | ^queso curado= || ^queso viejo= || ^queso manchego | loncha rallad cheddar trufa polvo dados taco aceite crema snack | queso manchego; queso viejo; cuña de queso | peso
-🧀 Queso de cabra | 0.18 kg | ^queso/^rulo cabra | loncha untar rallad fresco semicurado curado tierno pina arandano ensalada pizza | rulo de cabra; queso de cabra rulo | peso
-🧀 Parmesano | 0.15 kg | parmesano/grana_padano/parmigiano/p.reggiano | salsa pasta pizza snack galleta pate patata ravioli tortellini mezzelune garofalo jamon tarta | queso parmesano; grana padano; queso parmesano rallado | peso
+🧀 Queso de cabra | 0.18 kg | ^queso/^rulo cabra | loncha untar rallad fresco semicurado curado tierno pina arandano ensalada pizza crema philadelph | rulo de cabra; queso de cabra rulo | peso
+🧀 Parmesano | 0.15 kg | ^queso/^parmesano/^grana/^parmigiano/^cuna parmesano/grana_padano/parmigiano/reggiano | salsa pasta pizza snack galleta pate patata ravioli tortellini mezzelune garofalo jamon tarta | queso parmesano; grana padano; queso parmesano rallado | peso
 🧀 Queso feta | 0.18 kg | ^feta/^queso feta | ensalada pizza empanad | feta | peso
 🧀 Queso brie | 0.2 kg | ^queso/^brie brie | loncha pizza trufa empanad pan rellen cabra | brie | peso
 🧀 Requesón o mató | 0.2 kg | ^requeson || ^mato= || ^queso mato=/requeson/ricotta || ^ricotta | ravioli tortellini pasta pizza | requesón; mató; ricotta
@@ -80,12 +80,12 @@ GRUPOS: dict[str, str] = {
 🌭 Pan de perrito | 4 ud;4 panes/panes | ^pan=/^panecillo perrito/hot_dog/hotdog/frankfurt | mini= gluten hamburguesa | pan de hot dog; pan para perritos | pz=0.06
 🌯 Tortillas de trigo | 0.3 kg;1 paquete/paquetes | ^tortilla/^wrap/^fajita trigo/wrap/fajita/burrito/mexican/mejican || ^wrap/^fajita | patata chips queso nacho francesa kit salsa pollo pavo condimento ensalada texas cesar gluten | fajitas; wraps; tortillas mexicanas; tortillas para fajitas
 🍞 Pan tostado | 0.27 kg | ^pan_tostado || ^biscote/^biscotte || ^tostada pan/tradicional/integral/trigo || ^pan= biscotte | tomate mini= mantequilla francesa redond frutos arandano ajo | biscotes; tostadas
-🥨 Picos y colines | 0.2 kg | ^pico=/^picos= || ^colin/^colines || ^rosquilleta || ^regana | loro pala maiz | picos; colines; rosquilletas; regañás
+🥨 Picos y colines | 0.2 kg | ^pico=/^picos= || ^colin/^colines || ^rosquilleta || ^regana | loro pala maiz glut schar | picos; colines; rosquilletas; regañás
 🍞 Pan rallado | 0.5 kg | ^pan_rallado | ajo panko gluten casero |
 🧁 Magdalenas | 0.35 kg;1 bolsa/bolsas | ^magdalena | chocolate integral rellen gluten pepita sin_azucar light | magdalena; muffins
-🥐 Cruasanes | 0.25 kg | ^croissant/^cruasan/^cruasane/^mini_croissant/^mini_cruasan | chocolate cacao rellen jamon queso sandwich nutella nocilla gluten crema almendra salado pistacho | croissants; cruasán; croissant
+🥐 Cruasanes | 0.25 kg | ^croissant/^cruasan/^cruasane/^mini_croissant/^mini_cruasan | chocolate cacao rellen jamon queso sandwich nutella nocilla gluten crema almendra salado pistacho frutos parmesano | croissants; cruasán; croissant
 🍩 Donuts | 0.2 kg | ^donut/^berlina/^dot= || ^rosquilla glase | gluten mini_popcorn | rosquillas; berlinas
-🍰 Bizcocho | 0.35 kg | ^bizcocho | borracho soletilla harina preparado polvo gluten proteina capas plancha rellen | bizcochos
+🍰 Bizcocho | 0.35 kg | ^bizcocho | borracho soletilla harina preparado polvo gluten proteina capas plancha rellen stollen navidad | bizcochos
 🍪 Galletas María | 0.8 kg | ^galleta maria || ^maria= | chocolate gluten integral 0% rellen infantil bebe sin_azucar cereales nata avena | galletas maria; galletas; galletas maría dorada
 🍪 Galletas digestive | 0.4 kg | ^galleta digestive || ^digestive | chocolate gluten sin_azucar avena naranja | digestive
 🍪 Galletas saladas | 0.25 kg | ^cracker || ^galleta salad/cracker || ^crackers | gluten queso_untar perro gato | crackers; galletitas saladas
@@ -100,19 +100,19 @@ GRUPOS: dict[str, str] = {
 🍚 Arroz bomba | 1 kg | ^arroz bomba | cocid microondas | arroz para paella
 🍝 Macarrones | 0.5 kg | ^macarron || ^pasta macarron || ^pluma/^penne || ^pasta pluma/penne | gluten integral queso salsa bolonesa boloñesa carbonara fresc cocinad lenteja guisante tomate carne atun vegetal plato #frio listo microondas | pasta; penne; plumas
 🍝 Espaguetis | 0.5 kg | ^espagueti/^spaghetti || ^pasta espagueti/spaghetti | gluten integral salsa bolonesa carbonara fresc cocinad konjac calabacin lenteja negro marisco #frio nero spaghettini maiz | espagueti; spaghetti
-🍝 Hélices de pasta | 0.5 kg | ^helice/^espiral/^fusilli/^tornillo/^lazo || ^pasta helice/espiral/fusilli/lazo | gluten integral fresc lenteja guisante ensalada queso #frio lunghi vegetales cacao chocolate hojaldre | espirales; fusilli; lazos; hélices
+🍝 Hélices de pasta | 0.5 kg | ^helice/^espiral/^fusilli/^tornillo/^lazo || ^pasta helice/espiral/fusilli/lazo | gluten integral fresc lenteja guisante ensalada queso #frio lunghi vegetales cacao chocolate hojaldre arruabarrena | espirales; fusilli; lazos; hélices
 🍝 Pasta integral | 0.5 kg | ^macarron/^espagueti/^spaghetti/^helice/^espiral/^pasta/^fideo/^pluma integral | gluten fresc salsa #frio | macarrones integrales; espaguetis integrales
-🍜 Fideos | 0.25 kg | ^fideo | arroz chino yakisoba noodle soja gluten chocolate azucar vahine cacao salto pollo udon ramen instantane | fideos finos; fideos gruesos
+🍜 Fideos | 0.25 kg | ^fideo | arroz chino yakisoba noodle soja gluten chocolate azucar vahine cacao salto pollo udon ramen instantane marisco listisimo gamba con= | fideos finos; fideos gruesos
 🍝 Pasta fresca rellena | 0.25 kg | ^ravioli/^tortellini/^tortelloni/^raviolon/^raviole || ^pasta_fresca rellen/ravioli/tortellini | lata salsa #frio seca | ravioli; tortellini; pasta fresca; raviolis
 🍝 Placas de lasaña | 0.2 kg | ^placa lasana || ^lasana placa/lamina || ^pasta lasana | bolonesa carne verdura atun congelad #frio gluten receta | lasaña placas; placas para lasaña | max=0.6
 🍝 Placas de canelones | 0.08 kg;1 paquete/paquetes | ^canelon placa/precocid || ^placa canelon | carne atun espinaca bechamel #frio | canelones placas; canelones para rellenar
 🍚 Cuscús | 0.5 kg | ^cuscus/^couscous/^cous_cous | ensalada microondas vasito pollo verdura cocid plato | couscous; cous cous
-🌾 Quinoa | 0.25 kg | ^quinoa | vasito microondas cocid ensalada hamburguesa bebida galleta | quinua
-🫘 Lentejas secas | 1 kg | ^lenteja | cocid bote guiso rioj verdura lata pasta chorizo estofad plato microondas ensalada frasco casera jardinera arroz tarro lista receta natural_ listo | lentejas
+🌾 Quinoa | 0.25 kg | ^quinoa | vasito microondas cocid ensalada hamburguesa bebida galleta verdura listisimo | quinua
+🫘 Lentejas secas | 1 kg | ^lenteja | cocid bote guiso rioj verdura lata pasta chorizo estofad plato microondas ensalada frasco casera jardinera arroz tarro lista receta natural_ listo | lentejas| min=0.45
 🫘 Lentejas cocidas | 0.4 kg | ^lenteja cocid/bote/frasco/tarro | chorizo verdura estofad guiso ensalada rioj arroz | lentejas de bote | max=1
-🫘 Garbanzos secos | 1 kg | ^garbanzo | cocid bote guiso espinaca lata estofad plato microondas ensalada frasco harina frito snack tostad cocido_ callos tarro receta listo | garbanzos
+🫘 Garbanzos secos | 1 kg | ^garbanzo | cocid bote guiso espinaca lata estofad plato microondas ensalada frasco harina frito snack tostad cocido_ callos tarro receta listo | garbanzos| min=0.45
 🫘 Garbanzos cocidos | 0.4 kg | ^garbanzo cocid/bote/frasco/tarro | espinaca bacalao estofad guiso ensalada callos | garbanzos de bote | max=1
-🫘 Alubias secas | 1 kg | ^alubia/^judia_blanca/^judia_pinta/^faba=/^fabes | cocid bote guiso lata estofad plato frasco almeja tomate verde chorizo tarro receta listo | alubias; judías blancas; judías pintas; fabes
+🫘 Alubias secas | 1 kg | ^alubia/^judia_blanca/^judia_pinta/^faba=/^fabes | cocid bote guiso lata estofad plato frasco almeja tomate verde chorizo tarro receta listo | alubias; judías blancas; judías pintas; fabes| min=0.45
 🫘 Alubias cocidas | 0.4 kg | ^alubia cocid/bote/frasco/tarro || ^judia_blanca cocid/bote/frasco || ^judia blanca cocid | chorizo estofad guiso almeja tomate | alubias de bote; judías blancas cocidas; judías cocidas | max=1
 """,
 "🫒 Aceites, salsas y conservas": """
@@ -121,7 +121,7 @@ GRUPOS: dict[str, str] = {
 🌻 Aceite de girasol | 1 l | ^aceite girasol | spray oliva coco | aceite gira sol
 🍶 Vinagre | 1 l | ^vinagre | limpieza balsamico modena jerez manzana arroz limpia cava frambuesa crema sidra spray reduccion_ multiuso desincrust umeboshi | vinagre de vino; vinagre blanco
 🍶 Vinagre balsámico | 0.25 l | ^vinagre balsamico/modena || ^aceto || ^balsamico | crema limpieza spray | vinagre de módena; balsámico
-🧂 Sal | 1 kg | ^sal= | gorda maldon escama rosa himalaya ajo perejil apio hierba lavavajilla fruta carne parrilla sodio bano horno humo negra ahumad especia sin_sal gruesa molinillo frutas limon lava ibicenca | sal fina; sal de mesa
+🧂 Sal | 1 kg | ^sal= | gorda maldon escama rosa himalaya ajo perejil apio hierba lavavajilla fruta carne parrilla sodio bano horno humo negra ahumad especia sin_sal gruesa molinillo frutas limon lava ibicenca finish | sal fina; sal de mesa
 🍅 Tomate frito | 0.35 kg | ^tomate frito | cebolla albahaca sin_azucar ajo picante ecolog setas receta artesan | salsa de tomate; tomate frito brik
 🍅 Tomate triturado | 0.4 kg | ^tomate triturad || ^tomate natural triturad | pina concentrad | tomate natural triturado
 🍅 Tomate natural en conserva | 0.4 kg | ^tomate natural/entero/pelado pelado/entero/pera || ^tomate_natural | triturad ensalada fresco rallad frito zumo | tomate pelado; tomate entero pelado; tomate en lata | max=1
@@ -138,7 +138,7 @@ GRUPOS: dict[str, str] = {
 🥒 Pepinillos | 0.2 kg | ^pepinillo | relish salsa | pepinillos en vinagre; variantes
 🌽 Maíz dulce | 0.28 kg | ^maiz dulce/grano || ^maiz= | mazorca palomita tortita harina frito tostad snack almidon pan chocolate cereal gusanito kikos #frio molido gofio | maíz; maíz en lata; maiz de lata
 🥫 Espárragos blancos | 0.2 kg | ^esparrago blanco || ^esparrago extra/grueso/yema/entero/corto/muy/tallo/mediano | verde triguero #frio crema | espárragos; espárragos en lata; espárragos en conserva
-🌶️ Pimientos del piquillo | 0.18 kg | ^pimiento piquillo || ^piquillo | rellen crema | piquillos
+🌶️ Pimientos del piquillo | 0.18 kg | ^pimiento piquillo || ^piquillo | rellen crema bacalao | piquillos
 🍄 Champiñones en lata | 0.18 kg | ^champinon lata/laminad/bote/conserva/entero | fresco bandeja limpio ajillo #frio cortado_ portobello blanco | champiñón laminado; setas en conserva | max=0.5
 🍍 Piña en su jugo | 0.23 kg | ^pina jugo/rodaja/lata/trocead/almibar/conserva | fresca natural_ zumo cortada bandeja yogur | piña en lata; piña en conserva | max=1
 🍑 Melocotón en almíbar | 0.42 kg | ^melocoton almibar/lata/mitade/jugo/conserva | zumo yogur | melocotón en lata | max=1.2
@@ -160,7 +160,7 @@ GRUPOS: dict[str, str] = {
 🍲 Sopa de sobre | 0.07 kg;1 sobre/sobres | ^sopa sobre/fideo/pollo/ave/estrella/cocido/marisco/cebolla | brik liquid fresca plato noodle ramen vaso miso | sopa; sopa de fideos | max=0.2
 """,
 "🍪 Desayuno, dulces y básicos": """
-🌾 Harina de trigo | 1 kg | ^harina trigo || ^harina | integral fuerza reposter bizcocho maiz garbanzo arroz avena centeno espelta rebozar gluten tempura almendra pan= pizza freir fina_ algarroba coco sarraceno buñuelo bunuelo croqueta leudante | harina
+🌾 Harina de trigo | 1 kg | ^harina trigo || ^harina | integral fuerza reposter bizcocho maiz garbanzo arroz avena centeno espelta rebozar gluten tempura almendra pan= pizza freir fina_ algarroba coco sarraceno buñuelo bunuelo croqueta leudante fritura | harina
 🌾 Harina de fuerza | 1 kg | ^harina fuerza || ^harina panificable | gluten integral |
 🌽 Maicena | 0.4 kg | ^maizena/^maicena || ^almidon maiz || ^harina fina maiz | express salsa | maizena; almidón de maíz; harina de maíz
 🍚 Azúcar | 1 kg | ^azucar | moreno glas vainill avainillad cana panela stevia terron sobre coco invertido integral sin_azucar abedul flor_ glac | azúcar blanco
@@ -175,25 +175,25 @@ GRUPOS: dict[str, str] = {
 ☕ Café molido descafeinado | 0.25 kg | ^cafe molido descafeinad || ^cafe descafeinad mezcla/natural || ^descafeinado molido | capsula soluble grano monodosis leche sobres | café descafeinado
 ☕ Café en cápsulas | 10 ud;10 cápsulas/cápsulas;x2 | ^cafe capsula || ^capsula cafe || ^capsula espresso/ristretto/intenso/lungo/fuerte | dolce_gusto descafeinad leche cortado chocolate tassimo infusion latte capuccino cappuccino monodosis te= macchiato mocha capuchino | cápsulas de café; cápsulas nespresso; capsulas | min=8
 ☕ Cápsulas Dolce Gusto | 12 ud;12 cápsulas/cápsulas | dolce_gusto || ^cafe monodosis leche/cortado/espresso | descafeinad chocolate te= | dolce gusto | min=8
-☕ Café soluble | 0.18 kg | ^cafe soluble/instantaneo || ^nescafe classic | descafeinad leche capuccino latte cappuccino caramelo vainilla sobres | nescafé; nescafe
+☕ Café soluble | 0.18 kg | ^cafe soluble/instantaneo || ^nescafe classic | descafeinad leche capuccino latte cappuccino caramelo vainilla sobres 3_en_1 2_en_1 | nescafé; nescafe
 ☕ Café en grano | 0.5 kg | ^cafe grano | descafeinad chocolate |
 🍵 Manzanilla | 20 ud;20 bolsitas/bolsitas | manzanilla ^infusion/^manzanilla/^te= | anis_ champu gel crema infantil vino aceituna bebe locion intimo miel_ senorita fina 75_cl sanlucar solear pasada | manzanilla infusión; infusión de manzanilla; infusiones | pz=0.0013
 🍵 Té verde | 20 ud;20 bolsitas/bolsitas | ^te= verde || ^infusion te= verde | menta frio bebida champu gel crema limon jengibre refresco lata matcha frutos granel hojas | te verde | pz=0.0016
-🍵 Té negro | 20 ud;20 bolsitas/bolsitas | ^te= negro/rojo/breakfast || ^infusion te= negro | frio bebida limon refresco canela vainilla frutos naranja | te negro; té | pz=0.0018
+🍵 Té negro | 20 ud;20 bolsitas/bolsitas | ^te= negro/breakfast || ^infusion te= negro | frio bebida limon refresco canela vainilla frutos naranja rojo | te negro; té | pz=0.0018
 🍵 Poleo menta | 20 ud;20 bolsitas/bolsitas | poleo | gel champu | infusión de poleo; menta poleo | pz=0.0014
-🥣 Cereales de maíz | 0.5 kg | corn_flakes/copos_maiz || ^cereal maiz/corn | chocolate miel barrita gluten azucarad | corn flakes; cereales; copos de maíz
+🥣 Cereales de maíz | 0.5 kg | corn_flakes/copos_maiz || ^cereal maiz/corn | chocolate miel barrita gluten azucarad rellen cacao avellana | corn flakes; cereales; copos de maíz
 🥣 Cereales de chocolate | 0.4 kg | ^cereal chocolate/cacao/chocolateados || ^copos chocolate/cacao || ^bolita cacao/chocolate || chocapic/choco_krispies/chocos= | barrita galleta yogur soluble polvo gluten relleno tableta | chocapic; choco krispies; cereales chocapic
 🥣 Cereales integrales | 0.4 kg | ^cereal integral/fibra/linea/fitness/arroz_trigo/bienestar || ^copos arroz trigo || special_k/fitness/all_bran | barrita chocolate gluten galleta fresa leche frutos | special k; cereales fitness; cereales sin azúcar
 🥣 Muesli | 0.5 kg | ^muesli/^granola | barrita yogur chocolate gluten proteina | granola
-🥣 Copos de avena | 0.5 kg | ^copos avena || ^avena copos || ^avena= | bebida galleta barrita pan crema gel jabon salvado harina infantil chocolate gluten preparado porridge tortita leche molida | avena; avena en copos
+🥣 Copos de avena | 0.5 kg | ^copos avena || ^avena copos || ^avena= | bebida galleta barrita pan crema gel jabon salvado harina infantil chocolate gluten preparado porridge tortita leche molida cocid cuit | avena; avena en copos
 🍘 Tortitas de arroz o maíz | 0.12 kg | ^tortita arroz/maiz | chocolate yogur mini= queso caramelo lenteja infantil | tortitas de arroz; tortitas de maíz; tortitas
-🍫 Chocolate con leche | 0.15 kg;1 tableta/tabletas | ^chocolate_con_leche || ^chocolate leche | almendra avellana rellen galleta taza bombon chocolatina barrita polvo fundir postre blanco negro 0% sin_azucar inflad kinder huevo caramelo oreo nuez snack crujiente frutos turron mini= sticks cacahuete grageas praline yogur lentejas figura moneda lacasito | chocolate; tableta de chocolate | max=0.6
-🍫 Chocolate negro | 0.1 kg;1 tableta/tabletas | ^chocolate negro | almendra avellana rellen galleta taza bombon barrita polvo fundir postre naranja menta nuez 0% sin_azucar caramelo frutos turron sal_ mini= frambuesa pistacho arandano cobertura | chocolate puro | max=0.6
+🍫 Chocolate con leche | 0.15 kg;1 tableta/tabletas | ^chocolate_con_leche || ^chocolate leche | almendra avellana rellen galleta taza bombon chocolatina barrita polvo fundir postre blanco negro 0% sin_azucar inflad kinder huevo caramelo oreo nuez snack crujiente frutos turron mini= sticks cacahuete grageas praline yogur lentejas figura moneda lacasito pretzel | chocolate; tableta de chocolate | max=0.6
+🍫 Chocolate negro | 0.1 kg;1 tableta/tabletas | ^chocolate negro | almendra avellana rellen galleta taza bombon barrita polvo fundir postre naranja menta nuez 0% sin_azucar caramelo frutos turron sal_ mini= frambuesa pistacho arandano cobertura reposteria | chocolate puro | max=0.6
 🍫 Chocolate para fundir | 0.2 kg;1 tableta/tabletas | ^chocolate fundir/postre/cobertura/reposteria || ^cobertura chocolate | blanco leche_ sin_azucar pepitas liquid | chocolate para postres; chocolate de repostería | max=0.6
 🍬 Turrón blando | 0.25 kg | ^turron blando/jijona | sin_azucar 0% helado cacahuete caramel chocolate coco yema nata trufa | turrón de jijona; turrón
 🍬 Turrón duro | 0.25 kg | ^turron duro/alicante | sin_azucar 0% helado cacahuete caramel chocolate | turrón de alicante
 🍬 Turrón de chocolate | 0.2 kg | ^turron chocolate | sin_azucar 0% helado licor |
-🍫 Bombones | 0.2 kg;1 caja/cajas | ^bombon || ^caja bombon | helad licor sin_azucar menorquina | bombón; caja de bombones; bombones surtidos | nofrio
+🍫 Bombones | 0.2 kg;1 caja/cajas | ^bombon || ^caja bombon | helad licor sin_azucar menorquina donut lacasito | bombón; caja de bombones; bombones surtidos | nofrio
 """,
 "🧂 Especias": """
 🌶️ Pimienta negra | 1 env;1 bote/botes | ^pimienta negra | rosa blanca salsa queso pate | pimienta; pimienta molida
@@ -202,19 +202,19 @@ GRUPOS: dict[str, str] = {
 🌿 Orégano | 1 env;1 bote/botes | ^oregano | pizza queso | orégano seco
 🟤 Canela | 1 env;1 bote/botes | ^canela | te= galleta azucar yogur | canela molida; canela en rama
 🟤 Comino | 1 env;1 bote/botes | ^comino | queso | cominos; comino molido
-🟡 Curry | 1 env;1 bote/botes | ^curry | salsa pollo pasta noodle | curry en polvo
+🟡 Curry | 1 env;1 bote/botes | ^curry | salsa pollo pasta noodle lenteja garbanzo verdura | curry en polvo
 🧄 Ajo en polvo | 1 env;1 bote/botes | ^ajo= polvo/molido/granulad | sal= | ajo molido; ajo granulado
 🌿 Laurel | 1 env;1 bote/botes | ^laurel || ^hoja laurel | | hojas de laurel
 🌿 Tomillo | 1 env;1 bote/botes | ^tomillo | | 
 🌿 Romero | 1 env;1 bote/botes | ^romero | miel aceite | 
 🟤 Nuez moscada | 1 env;1 bote/botes | ^nuez moscada | | 
-🟡 Colorante o azafrán | 1 env;1 envase/envases | ^colorante alimenta || ^azafran || ^sazonador paella/amarillo || ^preparado paella | marisco verdura congelad caldo | azafrán; colorante; colorante para paella
+🟡 Colorante o azafrán | 1 env;1 envase/envases | ^colorante alimenta || ^azafran || ^sazonador paella/amarillo | marisco verdura congelad caldo oetker | azafrán; colorante; colorante para paella
 """,
 "🥜 Aperitivos y frutos secos": """
 🥔 Patatas fritas | 0.15 kg;1 bolsa/bolsas | ^patata_frita || ^patata frita/lisa/ondulad/churreria/chips/sal/clasica || ^patata lay || ^chips patata | congelad prefrit #frio horno jamon queso campesina barbacoa vinagre pimienta trufa tubo stick paja light limon huevo onion crema mostaza kebab boletus bravas york vegetales lima sin_sal jalap precocinad gajo microondas picante | patatas chips; patatas de bolsa; bolsa de patatas; patatas fritas de bolsa
 🌽 Nachos | 0.2 kg | ^nacho/^tortilla_chips/^triangulo_maiz || ^aperitivo maiz nacho | salsa kit queso_ helado | nachos de maíz; doritos
-🍿 Palomitas | 0.27 kg | ^palomita || ^maiz palomita | caramelo dulce chocolate | palomitas para microondas; palomitas de maíz
-🥜 Almendras | 0.2 kg | ^almendra | chocolate bebida turron harina molida laminad granillo crema leche helado aceite palito miel cruda_ lamina | almendras fritas; almendras tostadas
+🍿 Palomitas | 0.27 kg | ^palomita || ^maiz palomita | caramelo dulce chocolate maiz_para | palomitas para microondas; palomitas de maíz
+🥜 Almendras | 0.2 kg | ^almendra | chocolate bebida turron harina molida laminad granillo crema leche helado aceite palito miel cruda_ lamina almendrado | almendras fritas; almendras tostadas
 🌰 Nueces | 0.2 kg | ^nuez/^nuece | moscada macadamia chocolate pecana brasil cascara pan helado queso caramel | nueces peladas; nuez
 🥜 Cacahuetes | 0.25 kg | ^cacahuete | chocolate crema miel cobertura mantequilla recubiert salsa picante caramel | cacahuetes fritos
 🥜 Pistachos | 0.2 kg | ^pistacho | chocolate crema helado turron | pistacho
@@ -245,10 +245,10 @@ GRUPOS: dict[str, str] = {
 🥭 Mango | 0.4 kg;1 mango/mangos | ^mango | zumo batido helado deshidrat trocead chutney salsa #frio yogur sorbete | mangos | pz=0.4 peso
 🟠 Caquis | 0.5 kg | ^caqui/^kaki | zumo | kakis; kaki; caqui | pz=0.25 peso
 🔴 Granada | 0.35 kg;1 granada/granadas | ^granada | zumo grano desgranada infusion | granadas | pz=0.35 peso
-🍑 Melocotones | 1 kg | ^melocoton/^paraguayo | almibar zumo jugo yogur lata mitad mermelada nectar deshidrat celorrio vis condis_ postre extra_ | melocotón; paraguayos | pz=0.17 peso
+🍑 Melocotones | 1 kg | ^melocoton/^paraguayo | almibar zumo jugo yogur lata mitad mermelada nectar deshidrat celorrio vis condis_ postre extra_ almivar | melocotón; paraguayos | pz=0.17 peso
 🍑 Nectarinas | 1 kg | ^nectarina | zumo | nectarina | pz=0.15 peso
 🍒 Cerezas | 0.4 kg | ^cereza/^picota | almibar mermelada licor chocolate marrasquino yogur zumo confitad #frio | cereza; picotas | peso
-🟣 Ciruelas | 0.5 kg | ^ciruela | pasa seca hueso california mermelada zumo borges almibar deshidrat | ciruela | pz=0.07 peso
+🟣 Ciruelas | 0.5 kg | ^ciruela | pasa seca hueso california mermelada zumo borges almibar deshidrat sin_hueso pinyol sense | ciruela | pz=0.07 peso
 """,
 "🥬 Verdura y hortalizas": """
 🍅 Tomates | 1 kg | ^tomate/^rama_tomate/^rama | frito triturad cherry seco rallad salsa ketchup zumo conserva pelado natural concentrad untar deshidrat trocead mermelada gazpacho sofrito tamizad rellen entero kumato anhel rosa mallorca sal= aliñad alinad lata receta albahaca ajo cebolla mini= | tomate; tomates de ensalada; tomates rama; tomate en rama; tomates pera | pz=0.14 peso
@@ -280,14 +280,14 @@ GRUPOS: dict[str, str] = {
 🧅 Puerros | 0.45 kg | ^puerro | crema #frio conserva bote lata vinagreta | puerro | pz=0.15 peso
 🥬 Apio | 0.5 kg | ^apio= | sal cortad caldo | rama de apio | pz=0.6 peso
 🎃 Calabaza | 0.6 kg | ^calabaza/^media_calabaza | crema pipas semilla pan #frio pure cabello decorat halloween | | pz=1.2 peso
-🌱 Espárragos verdes | 0.25 kg | ^esparrago verde/triguero | bote lata #frio conserva frasco crema tortilla | espárragos trigueros; trigueros | peso
+🌱 Espárragos verdes | 0.25 kg | ^esparrago verde/triguero | bote lata #frio conserva frasco crema tortilla findus | espárragos trigueros; trigueros | peso
 🌸 Alcachofas | 0.5 kg | ^alcachofa | bote lata #frio conserva frasco corazon frit crema tarro ajillo | alcachofa | pz=0.19 peso
 🌿 Perejil | 0.04 kg;1 manojo/manojos | ^perejil | seco bote molido #frio ajo hoja_ |
-🥬 Remolacha cocida | 0.4 kg | ^remolacha | gazpacho chips rallad encurtid zumo azucar hummus | remolacha
+🥬 Remolacha cocida | 0.4 kg | ^remolacha | gazpacho chips rallad encurtid zumo azucar hummus fresca granel | remolacha
 🥕 Verduras para caldo | 0.7 kg | ^verdura caldo || ^hierba caldo || ^preparado verdura escudella || ^preparado verdura caldo || ^verdura escudella | brik liquid sobre pastilla | verdura para caldo
 """,
 "🍗 Carne": """
-🍗 Pechuga de pollo | 0.5 kg | pechuga/filete ^pechuga/^filete/^pollo pollo | empanad marinad adobad rellen loncha fiambre asad cocid brasead taco tiras tiernos nugget ahumad cesar pavo muslo contramuslo congelad rebozad pan= finas= plancha solomillo corral lata natural_ york | pechugas de pollo; filetes de pollo; pollo pechuga | peso
+🍗 Pechuga de pollo | 0.5 kg | pechuga/filete ^pechuga/^filete/^pollo pollo | empanad marinad adobad rellen loncha fiambre asad cocid brasead taco tiras tiernos nugget ahumad cesar pavo muslo contramuslo congelad rebozad pan= finas= plancha solomillo corral lata natural_ york empanat la_tabla | pechugas de pollo; filetes de pollo; pollo pechuga | peso
 🍗 Muslos de pollo | 1 kg | ^muslo/^jamoncito/^cuarto/^traser/^pollo/^contramuslo pollo muslo/jamoncito/cuarto/traser/contramuslo | confitad asad empanad deshuesad adobad marinad pato pavo filete congelad pechuga salsa barbacoa sin_piel rellen york | muslo de pollo; jamoncitos de pollo; cuartos traseros; traseros de pollo; contramuslos | peso
 🍗 Contramuslos deshuesados | 0.5 kg | ^muslo/^contramuslo/^filete/^solomillo pollo deshuesad || ^contramuslo pollo sin_piel || ^filete contramuslo/muslo pollo | asad empanad adobad marinad pavo barbacoa | contramuslos de pollo; muslos deshuesados | peso
 🍗 Alitas de pollo | 0.6 kg | ^ala/^alita/^alas pollo | adobad barbacoa picante horno #frio asad brasa cocinad | alas de pollo; alitas | peso
@@ -299,30 +299,30 @@ GRUPOS: dict[str, str] = {
 🍖 Costillas de cerdo | 0.6 kg | ^costilla/^costillar/^costillas | iberic adobad barbacoa asad cocinad ternera cordero vacuno miel ahumad horno | costilla de cerdo; costillas | peso
 🥩 Solomillo de cerdo | 0.5 kg | ^solomillo cerdo | iberic marinad adobad rellen pimienta medallon roquefort | solomillo | peso
 🥓 Panceta | 0.4 kg | ^panceta/^tocino | curad ahumad loncha adobad bacon iberic taco cocid | panceta de cerdo; tocino | peso
-🥩 Filetes de ternera | 0.5 kg | ^filete/^bistec/^ternera/^babilla/^tapa ternera/vacuno/vaca/buey/anojo | higado marinad empanad picada hamburguesa guisar tierno entrecot solomillo cerdo albondiga rellen | bistec de ternera; filetes de vacuno; ternera; bistecs | peso
-🥩 Entrecot | 0.4 kg | ^entrecot/^chuleton/^entrecotte/^lomo_alto || ^entrecot ternera/vacuno | cerdo iberic salsa | chuletón | peso
+🥩 Filetes de ternera | 0.5 kg | ^filete/^bistec/^ternera/^babilla/^tapa ternera/vacuno/vaca/buey/anojo | higado marinad empanad picada hamburguesa guisar tierno entrecot solomillo cerdo albondiga rellen caldo | bistec de ternera; filetes de vacuno; ternera; bistecs | peso
+🥩 Entrecot | 0.4 kg | ^entrecot/^chuleton/^entrecotte/^lomo_alto || ^entrecot ternera/vacuno | cerdo iberic salsa pavo pollo | chuletón | peso
 🍲 Carne para guisar | 0.5 kg | ^taco/^carne/^ternera/^trozo/^ragout/^guiso/^morcillo/^vacuno guisar/estofar/estofado/cocido/morcillo vacuno/ternera/anojo || ^carne guisar | cerdo cordero pollo plato lata perro gato salsa sobre | ternera para guisar; carne de guiso; morcillo; carne para estofar | peso
-🍔 Hamburguesas | 0.35 kg;1 bandeja/bandejas | ^hamburguesa/^burger/^burguer ternera/vacuno/mixta/cerdo/vaca/buey/anojo/angus || ^hamburguesa= | pollo pavo vegetal vegan pan bollo salmon atun queso mini= cordero iberic conejo cebolla bacon ajo espinaca lentej garbanzo salsa kit #frio | hamburguesa; burgers | peso
+🍔 Hamburguesas | 0.35 kg;1 bandeja/bandejas | ^hamburguesa/^burger/^burguer ternera/vacuno/mixta/cerdo/vaca/buey/anojo/angus || ^hamburguesa= | pollo pavo vegetal vegan pan bollo salmon atun queso mini= cordero iberic conejo cebolla bacon ajo espinaca lentej garbanzo salsa kit #frio cereales espelta merluza pescado | hamburguesa; burgers | peso
 🍔 Hamburguesas de ternera | 0.35 kg;1 bandeja/bandejas | ^hamburguesa/^burger/^burguer ternera/vacuno/vaca/buey/anojo/angus | cerdo mixta pollo pavo vegetal vegan pan= bollo queso mini= cordero cebolla bacon ajo espinaca salsa kit #frio | burger de ternera; hamburguesa de ternera | peso
 🍔 Hamburguesas de pollo | 0.35 kg;1 bandeja/bandejas | ^hamburguesa/^burger/^burguer pollo/pavo | mini= vegetal crunchy empanad queso espinaca #frio pan | hamburguesas de pavo; burger de pollo | peso
-🧆 Albóndigas | 0.45 kg | ^albondiga | salsa vegetal merluza bacalao soja jardinera lata plato pollo #frio tomate sepia vegan caldo guisad | albóndigas de ternera; albondigas | peso
-🌭 Butifarra o salchicha fresca | 0.4 kg | ^butifarra fresca/cruda/pages/payes/cerdo || ^salchicha/^longaniza fresca/magro/cerdo/criolla/blanca | negra catalana cocid pavo pollo loncha huevo frankfurt curad seca iberic roja viena queso | butifarra; longaniza; salchichas frescas | peso
+🧆 Albóndigas | 0.45 kg | ^albondiga | salsa vegetal merluza bacalao soja jardinera lata plato pollo #frio tomate sepia vegan caldo guisad guisante pesol | albóndigas de ternera; albondigas | peso
+🌭 Butifarra o salchicha fresca | 0.4 kg | ^butifarra fresca/cruda/pages/payes/cerdo || ^salchicha/^longaniza fresca/magro/cerdo/criolla/blanca | negra catalana cocid pavo pollo loncha huevo frankfurt curad seca iberic roja viena queso ahumad | butifarra; longaniza; salchichas frescas | peso
 🦃 Pechuga de pavo fresca | 0.5 kg | ^filete/^pechuga pavo filete/fresc | marinad adobad fiambre loncha cocid brasead asad contramuslo sal= rellen finas= | filetes de pavo; pavo fresco | peso min=0.3
 🐇 Conejo | 0.7 kg | ^conejo/^medio_conejo/^paletilla_conejo | burger hamburguesa pate paella rellen gato perro | conejo troceado | peso
-🐑 Cordero | 0.5 kg | ^cordero/^chuleta/^chuletita/^pierna/^paletilla/^trozo cordero/lechal | perro gato hamburguesa salsa cerdo kebab | chuletas de cordero; pierna de cordero | peso
+🐑 Cordero | 0.5 kg | ^cordero/^chuleta/^chuletita/^pierna/^paletilla/^trozo cordero/lechal | perro gato hamburguesa salsa cerdo kebab higado rinon | chuletas de cordero; pierna de cordero | peso
 """,
 "🥓 Embutidos y fiambres": """
 🍖 Jamón cocido | 0.2 kg | ^jamon cocido/york/dulce || ^fiambre jamon cocido || ^york | pavo pollo pizza taco croqueta cinta iberic serrano ensalada sandwich_ asado_ pata trufa hierbas maple miel duroc | jamón york; jamón dulce; jamon york | peso max=1.2
-🦃 Pechuga de pavo | 0.2 kg | ^pechuga_pavo || ^pavo cocid/fiambre/loncha/brasead || ^fiambre pavo || ^pechuga pavo | adobad fresca filete taco marinad empanad salchicha burger curad tierno rellen solomillo plancha_ entera jamon | pavo; fiambre de pavo; lonchas de pavo; pavo en lonchas | peso max=1.2
+🦃 Pechuga de pavo | 0.2 kg | ^pechuga_pavo || ^pavo cocid/fiambre/loncha/brasead || ^fiambre pavo || ^pechuga pavo | adobad fresca filete taco marinad empanad salchicha burger curad tierno rellen solomillo plancha_ entera jamon fresc | pavo; fiambre de pavo; lonchas de pavo; pavo en lonchas | peso max=1.2
 🍖 Jamón serrano | 0.1 kg | ^jamon serrano/curado/gran_reserva/reserva/bodega/duroc | iberic cocid york taco virutas pavo pato pizza croqueta hueso cebo pieza deshuesad sin_sal caldo centro | jamón; jamón curado; jamón salado | peso max=1
 🍖 Jamón ibérico | 0.1 kg | ^jamon iberic/cebo/bellota || ^paleta iberic/cebo/bellota | cocid pate hueso croqueta taco york deshuesad pieza entera | paleta ibérica; jamón de bellota | peso max=1
-🌶️ Chorizo | 0.2 kg | ^chorizo | iberic vegan pavo perro criollo fresco oread barbacoa aperitivo pollo pate cocer asturiano untar parrilla mini= asar bellota snack | chorizo de lonchas; chorizo sarta; chorizo extra | peso max=0.8
+🌶️ Chorizo | 0.2 kg | ^chorizo | iberic vegan pavo perro criollo fresco oread barbacoa aperitivo pollo pate cocer asturiano untar parrilla mini= asar bellota snack heura | chorizo de lonchas; chorizo sarta; chorizo extra | peso max=0.8
 🥩 Salchichón | 0.15 kg | ^salchichon | iberic pavo snack mini= perro bellota | salchichon | peso max=0.8
 🥩 Fuet | 0.15 kg | ^fuet/^espetec/^secallona/^longaniza_payes/^longaniza pages/payes | iberic pavo mini= snack fresca bites pimienta queso perro | espetec; longaniza curada; secallona | peso max=0.8
 🥩 Mortadela | 0.2 kg | ^mortadela | pavo_ perro vegan | mortadela con aceitunas | peso max=1
 🥩 Lomo embuchado | 0.1 kg | ^lomo embuchad/curad/cebo/iberic/loncha/bellota || ^cana_lomo | filete adobad fresco solomillo queso cabeza cerdo_extra empanad atun bacalao salmon merluza asado cocid pavo | caña de lomo; lomo curado | peso max=0.8
 🧀 Sobrasada | 0.2 kg | ^sobrasada | queso empanad vegan snack | sobrassada | max=0.6
-🥫 Paté | 0.15 kg | ^pate | vegeta salmon atun anchoa oliva aceituna queso cabracho merluza perro gato vegan pato oca | paté de cerdo; pate; foie gras | max=0.5
+🥫 Paté | 0.15 kg | ^pate | vegeta salmon atun anchoa oliva aceituna queso cabracho merluza perro gato vegan pato oca sardina alcachofa | paté de cerdo; pate; foie gras | max=0.5
 🥓 Bacon | 0.15 kg | ^bacon/^beicon/^tiras_bacon || ^panceta ahumad || ^cinta bacon || ^mybacon | queso snack pizza salsa patata pavo vegan datil | beicon; panceta ahumada; bacon en lonchas | peso max=0.8
 🥓 Taquitos de jamón | 0.15 kg | ^taquito/^taco/^jamon jamon taquito/taco/dados/virutas | cocid iberic york bacon croqueta | tacos de jamón; virutas de jamón | max=0.5
 🌭 Salchichas | 0.35 kg | ^salchicha/^frankfurt | fresca pollo pavo queso vegetal vegan cerveza mini= jumbo iberic parrillera criolla blanca cocktail coctel toscana vienesa_ alemana_ bratwurst trufa perro gato lata_ longaniza magro cerdo_ajo carne_ | salchichas frankfurt; frankfurt; salchichas de cerdo
@@ -334,8 +334,8 @@ GRUPOS: dict[str, str] = {
 🐟 Merluza | 0.45 kg | merluza ^filete/^lomo/^merluza/^porcion/^rodaja/^medallon/^centro/^cola/^tronco/^pescadilla/^suprema | varita rebozad empanad croqueta salsa rellen palito potito surimi romana huevas delicia figurita gato perro andaluza barrita gallineta crujiente | filetes de merluza; merluza congelada | peso
 🐟 Bacalao | 0.4 kg | bacalao ^filete/^lomo/^bacalao/^porcion/^centro/^suprema/^miga | rebozad empanad croqueta salsa rellen bunuelo brandada carpaccio ahumad crema tortilla pil huevas dorado gato frito | lomos de bacalao; bacalao desalado | peso
 🐟 Salmón | 0.3 kg | salmon ^filete/^lomo/^salmon/^porcion/^centro/^suprema/^rodaja/^medallon | ahumad pate hamburguesa marinad tartar croqueta atun sushi pasta gato perro ensalada sashimi huevas crema rosado poke empanad rellen carpaccio dados ahum listo verdura natural= | salmón fresco; lomos de salmón; filetes de salmón | peso
-🐟 Dorada | 0.4 kg;1 dorada/doradas | ^dorada/^filete_dorada | rellen gato | doradas | pz=0.4 peso
-🐟 Lubina | 0.4 kg;1 lubina/lubinas | ^lubina/^filete_lubina | rellen gato | lubinas | pz=0.4 peso
+🐟 Dorada | 0.4 kg;1 dorada/doradas | ^dorada/^filete_dorada | rellen gato filete_dorada filet_dorada aceite | doradas | pz=0.4 peso
+🐟 Lubina | 0.4 kg;1 lubina/lubinas | ^lubina/^filete_lubina | rellen gato filete_lubina filet_lubina aceite | lubinas | pz=0.4 peso
 🐟 Atún fresco | 0.3 kg | ^atun/^rodaja/^filete/^lomo atun rodaja/fresco/aleta/filete/lomo/tataki/#frio | aceite claro natural lata conserva escabeche ensalada tomate pate empanad ahumad gato salsa | atún en rodajas; atun congelado | peso
 🐟 Boquerones | 0.4 kg | ^boqueron | vinagre alinad aceite tempura rebozad harina anchoa lata #frio | boquerones frescos; boquerón | peso
 🐟 Boquerones en vinagre | 0.08 kg;1 tarrina/tarrinas | ^boqueron vinagre/alinad | | boquerones aliñados
@@ -343,15 +343,15 @@ GRUPOS: dict[str, str] = {
 🐟 Rape | 0.4 kg | ^rape= || ^cola rape || ^rodaja rape | caldo sopa | cola de rape | peso
 🐟 Emperador o pez espada | 0.4 kg | ^emperador/^rodaja/^filete/^medallon emperador || ^pez_espada || ^rodaja/^filete/^medallon pez_espada | ahumad perro gato | emperador; pez espada | peso
 🐙 Pulpo | 0.35 kg | ^pulpo | patata gallega lata ensalada aceite ajillo | pulpo cocido | peso
-🐚 Almejas | 0.45 kg | ^almeja | natural_ lata salsa marinera aceite | almeja | peso
+🐚 Almejas | 0.45 kg | ^almeja | natural_ lata salsa marinera aceite gourmet | almeja | peso
 🐟 Trucha | 0.35 kg | ^trucha | ahumad perro gato | truchas | peso
 🐟 Lenguado | 0.25 kg | ^lenguado || ^filete lenguado | rellen | lenguados | peso
 🍤 Gambas o langostinos | 0.4 kg | ^langostino/^gamba/^gambon/^cola gamba/langostino/gambon/^langostino/^gamba | gabardina rebozad croqueta ajillo salsa empanad sabor pan snack arroz surimi pelad tortilla brocheta cristal chips gyoza tempura | gambas; langostinos; gambones; gamba; langostino cocido | peso
 🍤 Gambas peladas | 0.2 kg | ^langostino/^gamba/^cola/^camaron pelad | gabardina rebozad croqueta ajillo salsa empanad tempura | langostinos pelados; colas de gamba | peso
-🦑 Calamares | 0.4 kg | ^calamar/^anilla/^poton/^tubo/^chipiron | romana rebozad tinta salsa rellen enharinad aceite lata plancha_ andaluza empanad americana cebolla | calamar; anillas de calamar; chipirones | peso
+🦑 Calamares | 0.4 kg | ^calamar/^anilla/^poton/^tubo/^chipiron | romana rebozad tinta salsa rellen enharinad aceite lata plancha_ andaluza empanad americana cebolla goma fresa | calamar; anillas de calamar; chipirones | peso
 🦪 Mejillones frescos | 1 kg | ^mejillon vivo/fresco/malla/bolsa/gallego/roca/rueda || ^mejillon especial | escabeche lata natural ajillo salsa cocid carne conserva picant jugo tomate rellen chile pate | mejillones; mejillón | peso
 🐟 Salmón ahumado | 0.08 kg | ^salmon ahumad | pate crema queso trucha ensalada | salmon ahumado
-🦀 Palitos de cangrejo | 0.25 kg | surimi/palitos_mar/palitos_cangrejo/muslitos/anna_mar ^palito/^surimi/^barrita/^muslito/^delicia/^palitos/^bocas | ensalada salsa rallad gula pasta | surimi; palitos de surimi; muslitos de mar; barritas de surimi
+🦀 Palitos de cangrejo | 0.25 kg | surimi/palitos_mar/palitos_cangrejo/muslitos/anna_mar ^palito/^surimi/^barrita/^muslito/^delicia/^palitos/^bocas | ensalada salsa rallad gula pasta angula aceite ajillo | surimi; palitos de surimi; muslitos de mar; barritas de surimi
 🐟 Gulas | 0.2 kg | ^gula || angula ^sucedaneo || ^angurina | ajillo gamba salsa croqueta huevo | gulas del norte; angulas
 🦑 Sepia | 0.4 kg | ^sepia/^sepion | tinta albondiga salsa lata croqueta | sepia limpia | peso
 """,
@@ -360,15 +360,15 @@ GRUPOS: dict[str, str] = {
 🫛 Judías verdes congeladas | 0.5 kg | ^judia verde | bote lata frasco patata ajo | judías congeladas | frio
 🥬 Espinacas congeladas | 0.4 kg | ^espinaca | pasas ajillo crema bechamel garbanzo queso canelon | | frio
 🥦 Brócoli congelado | 0.45 kg | ^brocoli/^brecol | crema queso salteado mezcla | | frio
-🥕 Menestra de verduras | 0.5 kg | ^menestra || ^verdura/^mezcla/^salteado verdura/^verdura | lata bote crema caldo hamburguesa croqueta arroz rebozad palito | menestra; verduras congeladas; salteado de verduras | frio
+🥕 Menestra de verduras | 0.5 kg | ^menestra || ^verdura/^mezcla/^salteado verdura/^verdura | lata bote crema caldo hamburguesa croqueta arroz rebozad palito sofrito asad sofregit | menestra; verduras congeladas; salteado de verduras | frio
 🥗 Ensaladilla rusa congelada | 0.5 kg | ^ensaladilla | mayonesa | ensaladilla para hacer; verduras para ensaladilla | frio
 🍟 Patatas congeladas | 1 kg | ^patata | tortilla rellen bravas croqueta pure gratin salsa cebolla preparado jamon queso | patatas para freír congeladas; patatas prefritas; patatas fritas congeladas | frio
 🍕 Pizza | 0.33 kg;1 pizza/pizzas | ^pizza | masa base salsa mini= gluten bocado perro queso_rallado kit harina tomate_ snack bites pan porcion cono | pizzas; pizza congelada; pizza de jamón y queso; pizza margarita | max=1.3
 🍕 Masa de pizza | 0.25 kg | ^masa pizza || ^base pizza || ^masa_fina pizza | gluten kit integral | base de pizza; masa para pizza
 🥐 Masa de hojaldre | 0.23 kg | ^masa hojaldre || ^hojaldre masa/rectangular/redond/lamina || ^lamina hojaldre | gluten crema chocolate salchicha palmera | hojaldre; lámina de hojaldre
-🥟 Masa de empanada | 0.25 kg | ^masa empanada || ^masa_quebrada || ^masa brisa || ^masa empanadilla || ^oblea | gluten atun | masa brisa; masa quebrada; obleas de empanadilla
+🥟 Masa de empanada | 0.25 kg | ^masa empanada || ^masa_quebrada || ^masa brisa || ^masa empanadilla || ^oblea | gluten atun chocolate brisa quebrada | masa brisa; masa quebrada; obleas de empanadilla
 🥟 Croquetas | 0.45 kg | ^croqueta | perro gato gluten vegan mini= | croquetas de jamón; croquetas de pollo; croqueta
-🍗 Nuggets de pollo | 0.3 kg | ^nugget | vegetal vegan queso salsa pescado | nuggets
+🍗 Nuggets de pollo | 0.3 kg | ^nugget | vegetal vegan queso salsa pescado merluza heura | nuggets
 🥟 Empanadillas | 0.45 kg | ^empanadilla | masa oblea gluten | empanadillas de atún
 🐟 Varitas de merluza | 0.35 kg | ^varita/^palito/^barrita/^dedito merluza/pescado | surimi cangrejo mar= | palitos de merluza; varitas de pescado
 🦑 Calamares a la romana | 0.35 kg | ^calamar/^anilla/^rabas romana/rebozad/enharinad/andaluza || ^anilla romana || ^rabas | tinta | calamares rebozados; rabas
@@ -377,8 +377,8 @@ GRUPOS: dict[str, str] = {
 🍝 Lasaña | 0.5 kg | ^lasana bolonesa/carne/atun/verdura/boloñesa/ternera/salmon | placa lata | lasaña de carne; lasaña boloñesa
 🍝 Canelones | 0.4 kg | ^canelon carne/atun/espinaca/rustido/pollo/gratin/bechamel/asad | placa | canelones de carne
 🥚 Tortilla de patatas | 0.5 kg;1 tortilla/tortillas | ^tortilla patata | chips mini= pincho #frio preparado | tortilla; tortilla de patata; tortilla española
-🍦 Helado | 0.9 l | ^helado/^tarrina_helado/^barra_helado | cono bombon sandwich mini= palo gato perro proteina 0% tarta sin_azucar cucurucho bites polo sorbete magnum | helado de vainilla; helado de chocolate; tarrina de helado
-🍨 Conos y bombones helados | 0.6 l;1 caja/cajas | ^helado/^mini_helado/^super_helado bombon/cucurucho/cono/sandwich/almendrad/palo || ^cono/^cucurucho/^bombon helad || ^helado magnum/cornetto/maxibon | tarrina lindor ferrero obleas sirope barquillo | conos de helado; bombón helado; helados de palo; cucuruchos; helados | min=0.2
+🍦 Helado | 0.9 l | ^helado/^tarrina_helado/^barra_helado | cono bombon sandwich mini= palo gato perro proteina 0% tarta sin_azucar cucurucho bites polo sorbete magnum congelar flash flasch | helado de vainilla; helado de chocolate; tarrina de helado
+🍨 Conos y bombones helados | 0.6 l;1 caja/cajas | ^helado/^mini_helado/^super_helado bombon/cucurucho/cono/sandwich/almendrad/palo || ^cono/^cucurucho/^bombon helad || ^helado magnum/cornetto/maxibon | tarrina lindor ferrero obleas sirope barquillo congelar flash | conos de helado; bombón helado; helados de palo; cucuruchos; helados | min=0.2
 🧊 Hielo | 2 kg;1 bolsa/bolsas | ^hielo || ^cubo/^cubito/^bolsa hielo | sabor bandeja molde nevera | hielos; cubitos de hielo; bolsa de hielo
 🥙 Hummus | 0.2 kg | ^hummus | remolacha aguacate chips pesto mini= | humus
 🥑 Guacamole | 0.2 kg | ^guacamole | chips salsa_ mini= kit |
@@ -406,10 +406,10 @@ GRUPOS: dict[str, str] = {
 🥃 Ginebra | 0.7 l;1 botella/botellas | ^ginebra | strawberry fresa sweet watermelon tonica lata blackberry pink sin_alcohol | gin
 🥃 Whisky | 0.7 l;1 botella/botellas | ^whisky/^whiskey | cola crema lata miel | güisqui
 🥃 Ron | 0.7 l;1 botella/botellas | ^ron= | cola crema miel lata pasas | ron blanco; ron añejo
-🥃 Vodka | 0.7 l;1 botella/botellas | ^vodka | caramelo lata limon fresa | vodca
+🥃 Vodka | 0.7 l;1 botella/botellas | ^vodka | caramelo lata limon fresa ice | vodca
 🍎 Sidra | 0.7 l;1 botella/botellas | ^sidra | vinagre sinalcohol sin_alcohol |
 🍹 Sangría o tinto de verano | 1.5 l | ^sangria || ^tinto_verano || ^tinto verano | sinalcohol sin_alcohol | tinto de verano; sangría
-🍊 Zumo de naranja | 1 l | ^zumo naranja || ^nectar naranja || ^naranja exprimid | zanahoria mango pina melocoton leche mandarina uva manzana platano mini= soja | zumo; zumo naranja
+🍊 Zumo de naranja | 1 l | ^zumo naranja || ^nectar naranja || ^naranja exprimid | zanahoria mango pina melocoton leche mandarina uva manzana platano mini= soja nectar light | zumo; zumo naranja
 🍍 Zumo de piña | 1 l | ^zumo pina || ^nectar pina | coco naranja mango leche mini= melocoton | zumo piña
 🍑 Zumo de melocotón | 1 l | ^zumo melocoton || ^nectar melocoton | naranja leche mini= mango pina manzana_ | zumo melocotón; néctar de melocotón
 🧃 Zumos pequeños | 1.2 l;6 briks/briks | ^zumo/^nectar mini=/pack-6/200_ml/6x200/multipack || ^zumo/^nectar melocoton/pina/naranja/multifruta | leche licuado detox proteina | zumitos; briks de zumo; zumos | min=0.55 max=2.1 packs
@@ -428,7 +428,7 @@ GRUPOS: dict[str, str] = {
 ✨ Abrillantador | 0.5 l | ^abrillantador lavavajilla || ^abrillantador | suelo mueble madera parquet inox metal | abrillantador lavavajillas
 🧂 Sal para lavavajillas | 2 kg | ^sal= lavavajilla | | sal lavavajillas
 🧴 Lejía | 2 l | ^lejia | ropa_ detergente color neutrex gel pistola spray bano densa | lejia
-🪣 Friegasuelos | 1 l | ^friegasuelo/^fregasuelo/^limpiasuelo || ^limpiador suelo/hogar || ^limpiahogar | madera parquet toallita tarima recambio | fregasuelos; limpiasuelos; limpiador de suelos
+🪣 Friegasuelos | 1 l | ^friegasuelo/^fregasuelo/^limpiasuelo || ^limpiador suelo/hogar || ^limpiahogar | madera parquet toallita tarima recambio tiras | fregasuelos; limpiasuelos; limpiador de suelos
 🧴 Limpiador multiusos | 0.7 l | ^limpiador multiuso/multisuperficie/universal/general || ^multiuso | toallita bano recambio | multiusos; limpiador
 🪟 Limpiacristales | 0.7 l | ^limpiacristal || ^limpiador cristal | gafas toallita recambio parabrisas coche | limpiacristales spray; cristasol
 🧴 Quitagrasas | 0.7 l | ^quitagrasa/^desengrasante || ^limpiador quitagrasa/desengrasante/cocina/grasa | toallita horno recambio vitro | desengrasante; kh7; kh-7
@@ -477,7 +477,7 @@ GRUPOS: dict[str, str] = {
 👶 Pañales talla 5 | 40 ud;40 pañales/pañales | ^panal talla5 | nadar bano adulto talla4 | pañales talla 5 | min=10
 👶 Pañales talla 6 | 30 ud;30 pañales/pañales | ^panal talla6 | nadar bano adulto talla5 | pañales talla 6 | min=10
 👶 Toallitas de bebé | 70 ud;70 toallitas/toallitas | ^toallita bebe/infantil/sensitive/recien || ^toallitas_bebe | limpiador wc higienic hogar desmaquill gafas suelo mopa cristal ropa | toallitas; toallitas para bebé | min=20
-🐶 Pienso para perro | 4 kg | ^pienso/^alimento/^comida/^croqueta perro | gato lata humed snack tarrina premio cachorro_ mini= | pienso perro; comida para perro; comida de perro | min=0.8
+🐶 Pienso para perro | 4 kg | ^pienso/^alimento/^comida/^croqueta perro | gato lata humed snack tarrina premio cachorro_ mini= salchicha | pienso perro; comida para perro; comida de perro | min=0.8
 🐶 Comida húmeda para perro | 0.8 kg | ^alimento/^comida/^lata/^tarrina/^bocadito/^pate/^perro perro humed/lata/tarrina/bocadito/pate/salsa/gelatina/trozos/ragout/cocinad | gato pienso seco snack premio | latas para perro
 🐱 Pienso para gato | 1.5 kg | ^pienso/^alimento/^comida/^croqueta gato | perro lata humed snack tarrina sobre premio salsa gelatina pate mousse arena bocadito | pienso gato; comida para gato; comida de gato | min=0.3
 🐱 Comida húmeda para gato | 0.4 kg | ^alimento/^comida/^lata/^tarrina/^bocadito/^pate/^gato/^mousse gato humed/lata/tarrina/bocadito/pate/salsa/gelatina/sobre/mousse/filete/trocitos | perro pienso seco snack | latas para gato; sobres para gato
@@ -492,12 +492,12 @@ QUITAR = {"de", "del", "la", "el", "los", "las", "y", "d", "al", "i"}
 CADENAS = re.compile(r"\b(hacendado|deliplus|bosque verde|condis|consum|eroski|bonpreu|esclat|carrefour|alcampo|auchan|plusfresc|ametller|bonarea|alteza|compy|dia lactea|seleqtia)\b")
 NO_COMIDA = re.compile(r"mascota|animal|perro|gato|bebe|infantil|potito|papilla|panal|parafarmacia|fitoterapia|cuidado|cosmet|perfum|higiene|maquillaje|"
                        r"limpieza|hogar|lejia|lavado|lavavajilla|limpia|insecticida|jardin|depila|afeitado|corporal|ambientador|celulosa|drogueria|bazar|menaje|juguet")
-FRIO = re.compile(r"congelad|helado")
+FRIO = re.compile(r"congela[dt]|helado")
 # categorías donde no hay fruta, verdura o carne fresca, aunque el nombre lo parezca ("Tomate frito", "Judías verdes" de bote)
-NO_FRESCO = re.compile(r"conserva|encurtid|zumo|refresco|postre|mermelada|congelad|salsas|platos preparad|snack|aperitiv|aceituna|especia|bebida|aguas|infusion|cereal|dulce|azucar|"
+NO_FRESCO = re.compile(r"conserv|encurtid|zumo|refresco|postre|mermelada|melmelada|congela[dt]|salsas|fruita seca|almivar|plats|llegums|brous|platos preparad|snack|aperitiv|aceituna|especia|bebida|aguas|infusion|cereal|dulce|azucar|"
                        r"bodega|licor|yogur|helado|caldo|cremas|dietetic|panes|bolleria|arroz|legumbres|aceite|gaseosa|secos|cervez")
-NO_CARNE = re.compile(r"conserva|platos|charcut|pizza|caldo|pasta|snack|salsas|sushi|precocinad")
-NO_CONSERVA = re.compile(r"^(?!.*(conserv|encurtid)).*\b(verdura|hortaliza|fruta)")  # champiñón fresco: no es el de lata
+NO_CARNE = re.compile(r"conserv|platos|plats|precuinat|^(?!carne).*charcut|pizza|caldo|pasta|snack|salsas|sushi|precocinad")
+NO_CONSERVA = re.compile(r"^(?!.*(conserv|encurtid)).*\b(verdura|hortaliza|fruta|frescos)")  # champiñón fresco: no es el de lata
 NO_CATEGORIA = {"🫒": NO_CONSERVA, "🍎": NO_FRESCO, "🥬": NO_FRESCO, "🍗": NO_CARNE, "🐟": NO_CARNE}
 NO_GRANEL = re.compile(r"\b(\d+([.,]\d+)?\s?(kg|kilos?|g|gr|grs)\b|malla|bolsa|caja|bandeja|paquete|pack|bote|lata|saco|unidad|uds?\b)")
 MEDIDA_PIEZA = re.compile(r"\bal corte\b|\bmas \d+ ?g\b|\bpieza \d a \d ?kg\b")  # "calamar de más de 400 g": es a precio por kilo
@@ -600,6 +600,8 @@ def medida(g: dict, r: dict, full: str) -> tuple[float, bool] | None:
     """Cantidad del envase en la unidad del genérico y si se vende al peso. None si no se puede saber."""
     u, size, su, ppu, price = g["u"], r.get("size"), r.get("size_unit"), r.get("price_per_unit"), r["price"]
     ref = r.get("reference_unit")
+    if r.get("packaging") == "granel" and not g["peso"]:  # "nuggets" o "croissants" de mostrador, a precio por kilo: no sabemos cuánto te llevas
+        return None
     packs = int(m[1]) if (m := re.fullmatch(r"Pack-(\d+)", r.get("packaging") or "")) else 1
     if not size and ppu and ref in ("kg", "l"):
         size, su = round(price / ppu, 3), ref

@@ -172,6 +172,24 @@ class OtherStores(unittest.TestCase):
         got = [(p.price, p.size, p.size_unit, p.price_per_unit) for p in ametller.parse_page(html)[0]]
         self.assertEqual(got, [(2.19, 1.5, "l", 1.46), (2.29, 0.1, "kg", 22.9), (3.29, 6, "ud", 0.55), (65.75, 1.0, "kg", 65.75), (1.99, 0.5, "kg", 3.98)])
 
+    def test_ametller_club_y_al_peso(self):
+        """Lo que se vio en su web el 23-dic: precio de socio primero, y fruta suelta con peso aproximado."""
+        tile = lambda i, name, *t: f"<a href='/es/x/{i}.html'><img alt='{name}' src='/a.jpg'>" + "".join(f"<p>{x}</p>" for x in (name, *t)) + "</a>"  # noqa: E731
+        html = (tile(1, "Refresco Green Cola 330ml", "0,65 €/u.", "0,89 €/u.", "PRECIO CLUB", "Unidad: 330 ml", "1,97€/L", "2,70€/L")
+                + tile(2, "Vino Ejemplo 75cl", "5,00 €/u.", "6,00 €/u.", "Unidad: 750 ml", "6,67€/L", "8,00€/L")
+                + tile(3, "Naranja postre categoria Extra", "0,81 €/u.", "*Peso unidad aprox.: 290 g", "2,79€/Kg")
+                + tile(4, "Naranja - bolsa 6 kg", "5,94 €/u.", "*Peso unidad aprox.: 6000 g", "0,99€/Kg") + tile(5, "Azafrán Montsant", "3,39 €/u.", "8475€/Kg"))
+        got = [(p.price, p.previous_price, p.size, p.price_per_unit, p.packaging, p.promo) for p in ametller.parse_page(html)[0]]
+        self.assertEqual(got[0], (0.89, None, 0.33, 2.7, None, "0,65 € con tarjeta Club"))
+        self.assertEqual(got[1], (5.0, 6.0, 0.75, 6.67, None, None))
+        self.assertEqual(got[2], (2.79, None, 1.0, 2.79, "granel", None))
+        self.assertEqual(got[3], (5.94, None, 6.0, 0.99, None, None))
+
+    def test_tamanos_que_enganan(self):
+        for txt, z in {"Queso el caserío lonchas 150 gr 8 unidades": (0.15, "kg"), "Detergente plus max líquido cápsulas 640g 24 unidades": (0.64, "kg"), "Refresco pepsi 1750 l": (1.75, "l"),
+                       "Bolsa basura condis cubo alto 30l 20 unidades": (20, "ud"), "Pañal t-4 dodot bebe seco 9-14 kg 58 unidades": (58, "ud"), "Yogur natural 125 g 4 unidades": (0.5, "kg")}.items():
+            self.assertEqual(parse_size(txt), z, txt)
+
     def test_precios_de_antes_falsos(self):
         mk = lambda price, prev, size: Product(store="x", store_product_id="1", name="x", price=price, size=size, size_unit="kg", previous_price=prev)  # noqa: E731
         ps = [mk(1.0, 4.0, 0.25) for _ in range(20)] + [mk(2.0, 2.5, 0.5)]

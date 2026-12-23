@@ -94,6 +94,7 @@ def parse(html: str) -> tuple[list[Product], str | None]:
         src = (img.get("src") or img.get("data-src")) if img else ""
         out[pid] = fix_size(Product(
             store="plusfresc", store_product_id=pid, name=nice(raw), brand=nice(brand.upper()) or None, price=price, previous_price=prev, promo=promo,
+            packaging="granel" if cats and cats[0] == "Frescos" and size == 1 and unit == "kg" and not parse_size(raw)[0] else None,
             category=cats[0] if cats else None, subcategory=cats[-1] if len(cats) > 1 else None, size=size, size_unit=unit,
             price_per_unit=round(price / size, 2) if size else None, reference_unit=unit,
             image=urljoin(BASE, src) if src and not src.startswith("data:") else None, url=urljoin(BASE, href)))

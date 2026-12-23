@@ -82,6 +82,25 @@ CA_ES = {
     "pollastres": "pollos", "cogombres": "pepinos", "carbassons": "calabacines", "alberginies": "berenjenas", "carbassa": "calabaza", "mantegues": "mantequillas", "formatges": "quesos",
     "escombreries": "basura", "alumini": "aluminio", "piles": "pilas", "sipia": "sepia", "pop": "pulpo", "orada": "dorada", "llobarro": "lubina", "farigola": "tomillo",
     "canyella": "canela", "orenga": "oregano", "llorer": "laurel", "ampolla": "botella", "ampolles": "botellas", "llauna": "lata", "llaunes": "latas", "paquets": "paquetes", "pot": "bote", "pots": "botes",
+    # nombres de Plusfresc y de los folletos de Bonpreu
+    "capsules": "capsulas", "llenques": "lonchas", "llenca": "loncha", "llesca": "loncha", "llescat": "lonchas", "tomata": "tomate", "tomates": "tomates", "iberic": "iberico", "amanida": "ensalada", "amanides": "ensaladas",
+    "beguda": "bebida", "begudes": "bebidas", "descafeinat": "descafeinado", "infusio": "infusion", "curat": "curado", "semicurat": "semicurado", "ecologic": "ecologico", "anxova": "anchoa", "liquid": "liquido", "caramels": "caramelos",
+    "salsitxa": "salchicha", "salsitxo": "salchichon", "frit": "frito", "batut": "batido", "batuts": "batidos", "llimo": "limon", "xorico": "chorizo", "xoric": "chorizo", "espatlla": "paleta", "torrada": "tostada", "croquetes": "croquetas",
+    "soia": "soja", "farcides": "rellenas", "farcida": "rellena", "farcits": "rellenos", "farcit": "relleno", "crua": "cruda", "cru": "crudo", "integrals": "integrales", "massa": "masa", "picant": "picante", "picants": "picantes",
+    "mescla": "mezcla", "barreja": "mezcla", "llagosti": "langostino", "tofona": "trufa", "panet": "panecillo", "panets": "panecillos", "escabetx": "escabeche", "rom": "ron", "esparrec": "esparrago", "musclo": "mejillon", "cremos": "cremoso",
+    "fos": "fundido", "escopinyes": "berberechos", "natilles": "natillas", "xips": "chips", "baco": "bacon", "bonitol": "bonito", "ovella": "oveja", "quetxup": "ketchup", "pesols": "guisantes", "ploma": "pluma", "almivar": "almibar",
+    "pinyol": "hueso", "cacauet": "cacahuete", "ensucrat": "azucarado", "ensucrats": "azucarados", "trossos": "trozos", "porcions": "porciones", "fogassa": "hogaza", "brioix": "brioche", "beixamel": "bechamel", "pastilles": "pastillas",
+    "bossetes": "bolsitas", "bastonets": "bastoncillos", "pell": "piel", "mostassa": "mostaza", "panis": "maiz", "carxofa": "alcachofa", "barretes": "barritas", "festuc": "pistacho", "crispetes": "palomitas", "carabassa": "calabaza",
+    "marisc": "marisco", "canya": "caña", "flocs": "copos", "crosta": "corteza", "tallada": "cortada", "ratllada": "rallada", "ratllats": "rallados", "tires": "tiras", "forn": "horno", "rodanxes": "rodajas", "mortadel": "mortadela", "fetge": "higado", "bolonyesa": "bolonesa",
+    "fideu": "fideo", "lasanya": "lasaña", "lasanyes": "lasañas", "fins": "finos", "trossejat": "troceado", "trossejada": "troceada", "rostit": "asado", "beure": "beber", "estofat": "estofado", "crestes": "empanadillas", "cresta": "empanadilla",
+    "llonzes": "chuletas", "mitjanes": "chuletas", "ales": "alas", "aletes": "alitas", "contracuixa": "contramuslo", "contracuixes": "contramuslos", "cloissa": "almeja", "pelades": "peladas", "pelats": "pelados", "anelles": "anillas", "cranc": "cangrejo",
+    "palets": "palitos", "gules": "gulas", "llarg": "largo", "llarga": "larga", "rodo": "redondo", "rodona": "redonda", "seques": "secas", "seca": "seca", "fesols": "alubias", "cogombrets": "pepinillos", "camamilla": "manzanilla", "poliol": "poleo",
+    "gra": "grano", "coquetes": "tortitas", "tou": "blando", "dur": "duro", "xixona": "jijona", "alacant": "alicante", "comi": "comino", "curri": "curry", "pols": "polvo", "granulat": "granulado", "romani": "romero", "safra": "azafran", "colorant": "colorante",
+    "natxos": "nachos", "anacards": "anacardos", "datils": "datiles", "maduixots": "fresones", "ruca": "rucula", "moniato": "boniato", "moniatos": "boniatos", "xampinyo": "champiñon", "herbes": "hierbas", "varetes": "varitas", "delicies": "delicias",
+    "xurros": "churros", "russa": "rusa", "sencer": "entero", "sencers": "enteros", "mosto": "mosto", "most": "mosto", "orxata": "horchata", "rotllos": "rollos", "netejavidres": "limpiacristales", "treugreix": "quitagrasas", "llevagreix": "quitagrasas", "baieta": "bayeta",
+    "baietes": "bayetas", "guants": "guantes", "escombra": "escoba", "dutxa": "ducha", "condicionador": "acondicionador", "mascareta": "mascarilla", "dentifrici": "dentifrico", "tampons": "tampones", "maquinetes": "maquinillas", "maquineta": "maquinilla",
+    "afaitar": "afeitar", "coto": "algodon", "humides": "humedas", "humit": "humedo", "pinso": "pienso", "amoniac": "amoniaco", "llevat": "levadura", "congelades": "congeladas", "congelats": "congelados", "empanat": "empanado", "empanats": "empanados", "arrebossat": "rebozado",
+    "arrebossats": "rebozados", "sabors": "sabores", "greix": "grasa", "clara": "claro", "negres": "negras", "farcit": "relleno", "xiclet": "chicle", "xiclets": "chicles", "galetetes": "galletitas", "torrats": "tostados", "torrades": "tostadas", "salats": "salados", "salades": "saladas",
 }
 NUM = re.compile(r"^\d+([.,]\d+)?(x\d+([.,]\d+)?)?(g|gr|kg|ml|cl|l|u|ud|uds)?$")   # los % se conservan: 70 % no es 85 % de cacao
 SAME_WORDS = [(re.compile(a), b) for a, b in (       # maneras distintas de decir lo mismo
@@ -112,8 +131,16 @@ def castellano(name: str) -> str:
     return " ".join(CA_ES[w] for w in re.findall(r"[a-z]+", strip_accents(name.lower())) if w in CA_ES and CA_ES[w] != w)
 
 
+# en catalán, dos palabras que juntas quieren decir otra cosa
+FRASES = [(re.compile(rf"\b{a}\b"), b) for a, b in (("blat de moro", "maiz"), ("gira[- ]sol", "girasol"), ("pebre vermell", "pimenton"), ("pebre negre", "pimienta negra"), ("te negre", "te negro"), ("(?:tomata|tomaquet) fregi(?:da|t)", "tomate frito"),
+          ("(?:tomata|tomaquet) triturada", "tomate triturado"), ("xocolata negra", "chocolate negro"), ("ceb(?:a|es) tendr(?:a|es)", "cebolla tierna"), ("(?:pasta|massa) (?:de full|fullada)", "masa hojaldre"), ("gall d.?indi", "pavo"),
+          ("iogurt desnatat", "yogur desnatado"), ("mitjana de porc", "chuleta de cerdo"))]
+
+
 def plain(s: str) -> str:
     s = strip_accents(s.lower())
+    for rx, new in FRASES:
+        s = rx.sub(new, s)
     for rx, new in SAME_WORDS:
         s = rx.sub(new, s)
     return s

@@ -1,6 +1,7 @@
 /* Motor de la lista de la compra. Aquí no hay nada de pantalla:
    - parse():   entiende lo que escribe la gente ("6 huevos, leche entera y 2 kg de patatas"), en castellano o catalán.
    - options(): lo más barato de cada súper para un producto y una cantidad.
+   - saving():  cuánto ahorra comprar un producto en el súper más barato.
    - plan():    reparte la lista entre 1, 2, 3… súpers.
    Se prueba con Node: node --test tests/ */
 const Motor = (() => {
@@ -191,6 +192,18 @@ function options(g, n, stores, no) {
   }
   return [...best.values()].sort((a, b) => a.cost - b.cost || b.got - a.got);
 }
+/* trae bastante más cantidad: su precio no se puede comparar tal cual */
+const bigger = (o, b) => !!(o.got && b.got) && o.got > b.got * 1.35;
+const PER = {kg: 'kilo', l: 'litro', ud: 'unidad', lv: 'lavado'};
+/** Lo que ahorras comprando un producto en el súper más barato (opts[0]) y no en el más caro. Solo cuentan los que traen una cantidad parecida;
+    si todos traen más, se compara el precio por kilo o litro ({per}). many: hay varios súpers más caros ("hasta") */
+function saving(opts) {
+  const [b, ...r] = opts; if (!r.length) return null;
+  const like = r.filter(o => !bigger(o, b));
+  if (like.length) return {v: Math.max(0, ...like.map(o => o.cost - b.cost)), many: like.length > 1, per: ''};
+  const v = Math.max(...r.map(o => o.cost / o.got)) - b.cost / b.got;
+  return v > .005 && PER[b.u] ? {v, many: r.length > 1, per: PER[b.u]} : null;
+}
 /** items: [{k, by: {súper: opción}}]. Mejor reparto para cada número de súpers, y cuál compensa: ir a uno más tiene que ahorrar más de `pen` euros */
 function plan(items, stores, pen = 1, stops = 4) {
   const A = stores.slice(0, 20), none = items.filter(x => !A.some(s => x.by[s])), its = items.filter(x => A.some(s => x.by[s])), best = [];
@@ -252,6 +265,6 @@ function init(catalog, today) {
 const byId = id => GEN.find(g => g.i === id) || null;
 /** 'g:leche-entera' o 't:coca cola' -> genérico con sus productos */
 const generic = k => k.startsWith('g:') ? byId(k.slice(2)) : k.startsWith('t:') ? free(k.slice(2)) : null;
-return {init, norm, parse, suggest, options, plan, parsePromo, calc, line, dead, size, amount, step, generic, multiples, find: t => find(useful(split(t))), all: () => GEN};
+return {init, norm, parse, suggest, options, bigger, saving, plan, parsePromo, calc, line, dead, size, amount, step, generic, multiples, find: t => find(useful(split(t))), all: () => GEN, text: i => TEXT[i]};
 })();
 if (typeof module !== 'undefined') module.exports = Motor;

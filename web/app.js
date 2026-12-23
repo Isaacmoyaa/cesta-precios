@@ -6,9 +6,9 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const eur = v => (v ?? 0).toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
 const UNIT = {kg: 'kg', l: 'L', ud: 'ud'};
 
-let C = null, KEY = new Map(), STORE = {}, SEARCH = [];
+let C = null, KEY = new Map(), STORE = {};
 /* list: {clave: cantidad}. La clave es "g:leche-entera" (genérico, sin marca), "t:coca cola" (texto libre) o "mercadona:4240" (un producto concreto) */
-let st = {stores: [], fav: [], list: {}, lock: {}, names: {}, no: {}, done: {}, opt: null, pen: 1, maxSave: false};
+let st = {stores: [], fav: [], list: {}, lock: {}, names: {}, no: {}, done: {}, opt: null, maxSave: false};
 try { const s = JSON.parse(localStorage.getItem('cesta-web-v1')); if (s) st = {...st, ...s}; } catch (e) {}
 const save = () => { try { localStorage.setItem('cesta-web-v1', JSON.stringify(st)); } catch (e) {} };
 let editing = false, openCmp = null, openIt = null, pickG = null;
@@ -62,7 +62,7 @@ const STYLE = {mercadona: ['#0b7a3e', '#fff'], dia: ['#d7001f', '#fff'], bonpreu
   carrefour: ['#1e4fa1', '#fff'], lidl: ['#0050aa', '#ffe500'], plusfresc: ['#c2500a', '#fff'], condis: ['#d0102b', '#fff'], consum: ['#b85900', '#fff'],
   caprabo: ['#0b74b0', '#fff'], aldi: ['#0a2a66', '#fff'], bonarea: ['#7a4a12', '#fff'], ametller: ['#0f766e', '#fff'], lasirena: ['#4338a0', '#fff']};
 function storeChip(id) {
-  const [c, t] = STYLE[id] || ['#555', '#fff'], logo = (CFG.logos || {})[id], name = STORE[id]?.name || id;
+  const [c, t] = STYLE[id] || ['#555', '#fff'], logo = (CFG.logos || {})[id], name = {bonpreu: 'Bonpreu', ametller: 'Ametller'}[id] || STORE[id]?.name || id;
   return `<span class="sb" style="--c:${c};--t:${t}">${logo ? `<img src="${esc(logo)}" alt="${esc(name)}">` : esc(name)}</span>`;
 }
 function offerOf(p) {
@@ -91,17 +91,17 @@ const ppu = p => p.ppu ? `${eur(p.ppu)}/${UNIT[p.ref] || p.ref}` : '';
 
 /* ---------- vistas ---------- */
 function renderStatus() {
-  const s = $('status');
-  if (!C) return;
   const ups = Object.values(C.meta.stores).map(x => x.updated).sort().pop();
-  s.className = 'status' + (C.meta.demo ? ' demo' : '');
-  s.textContent = C.meta.demo ? 'Datos de ejemplo: precios inventados para probar la web' :
-    C.p.length ? `${C.p.length.toLocaleString('es-ES')} productos · actualizado ${ups ? new Date(ups).toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}) : ''}` : 'Aún no hay precios: se cargan tras la primera actualización diaria';
+  $('load').hidden = true;
+  $('status').textContent = C.meta.demo ? 'Datos de ejemplo: precios inventados para probar la web.' :
+    C.p.length ? `${C.p.length.toLocaleString('es-ES')} productos. Precios actualizados el ${ups ? new Date(ups).toLocaleDateString('es-ES', {day: 'numeric', month: 'long'}) : ''}.` : 'Aún no hay precios: se cargan tras la primera actualización diaria.';
 }
-const count = id => { const m = C.meta.stores[id], f = v => v.toLocaleString('es-ES'); return [m.n ? f(m.n) + ' productos' : '', m.offers ? f(m.offers) + ' ofertas del folleto' : ''].filter(Boolean).join(' + '); };
+const count = id => { const m = C.meta.stores[id], f = v => v.toLocaleString('es-ES'); return m.n ? f(m.n) + ' productos' : `Solo ofertas (${f(m.offers || 0)})`; };
 function renderStores() {
-  $('stores').innerHTML = [...C.stores].sort((a, b) => b.available - a.available).map(s => `<label class="st${s.available ? '' : ' off'}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''} ${s.available ? '' : 'disabled'}><span class="dot" style="--c:${(STYLE[s.id] || ['#555'])[0]}"></span><span><strong>${esc(s.name)}</strong><small>${s.available ? count(s.id) : 'Próximamente'}</small></span></label>`).join('');
-  $('go-lista').toggleAttribute('hidden', !sel().length);
+  const on = C.stores.filter(s => s.available), off = C.stores.filter(s => !s.available), n = sel().length;
+  $('stores').innerHTML = on.map(s => `<label class="st" style="--c:${color(s.id)}"><input type="checkbox" data-store="${esc(s.id)}" ${st.stores.includes(s.id) ? 'checked' : ''}><span><strong>${esc(s.name)}</strong><small>${count(s.id)}</small></span></label>`).join('');
+  $('soon').textContent = off.length ? `Más adelante: ${join(off.map(s => s.name))}.` : '';
+  $('go-lista').toggleAttribute('hidden', !n); $('go-lista').textContent = `Siguiente: ${entries().length ? 'ver' : 'hacer'} mi lista`;
 }
 function cheapestNow(i) { // el más barato de ese producto exacto entre mis súpers
   let b = null; for (const j of cands(i, false)) { const p = P(j); if (!b || p.price < b.price) b = p; } return b;
@@ -125,7 +125,7 @@ function renderResults() {
   const words = norm($('q').value.trim()).split(/\s+/).filter(Boolean), out = $('results');
   if (!words.length) { out.innerHTML = '<li class="empty">Escribe un producto para ver sus precios en tus supermercados.</li>'; return; }
   const S = new Set($('allstores').checked ? C.stores.map(s => s.id) : sel()), res = [];
-  for (let i = 0; i < SEARCH.length && res.length < 60; i++) if (S.has(C.p[i][0]) && !dead(i) && words.every(w => SEARCH[i].includes(w))) res.push(i);
+  for (let i = 0; i < C.p.length && res.length < 60; i++) if (S.has(C.p[i][0]) && !dead(i) && words.every(w => M.text(i).includes(w))) res.push(i);
   res.sort((a, b) => (C.p[a][5] ?? C.p[a][4]) - (C.p[b][5] ?? C.p[b][4]));
   const gen = M.suggest($('q').value, 2).map(({g}) => { const o = M.options(g, g.d || 1, sel())[0], k = 'g:' + g.i;
     return `<li class="gc"><span class="em" aria-hidden="true">${esc(g.e)}</span><div><b>${esc(g.n)}</b><small>Cualquier marca${o ? ` · ${esc(M.amount(g, g.d || 1))} por ${eur(o.cost)} en ${esc(STORE[o.s].name)}` : ''}</small></div><button class="btn" data-addg="${esc(k)}">+ Lista${st.list[k] ? ' ✓' : ''}</button></li>`; }).join('');
@@ -145,7 +145,7 @@ function renderOffers() {
   $('ofs').innerHTML = [`<button data-ofs="" aria-pressed="${f.length === S.length}">Todos</button>`, ...S.map(id => `<button data-ofs="${esc(id)}" aria-pressed="${f.length === 1 && f[0] === id}" style="--c:${(STYLE[id] || ['#555'])[0]}">${esc(STORE[id].name)}</button>`)].join('');
   const F = new Set(f), list = [];
   for (let i = 0; i < C.p.length; i++) {
-    if (!F.has(C.p[i][0]) || dead(i) || (words.length && !words.every(w => SEARCH[i].includes(w)))) continue;
+    if (!F.has(C.p[i][0]) || dead(i) || (words.length && !words.every(w => M.text(i).includes(w)))) continue;
     const p = P(i), o = offerOf(p); if (o) list.push([o.pct, p]);
   }
   list.sort((a, b) => b[0] - a[0] || a[1].price - b[1].price);
@@ -161,7 +161,12 @@ function renderOffers() {
 const isGen = k => /^[gt]:/.test(k);
 const entries = () => Object.entries(st.list).filter(([, q]) => q > 0);
 const nameOf = k => (isGen(k) ? M.generic(k)?.n : byKey(k)?.name) || st.names[k] || 'Producto retirado';
-const G_QUICK = ['leche-entera', 'huevos', 'barra-de-pan', 'arroz', 'macarrones', 'aceite-de-oliva-virgen-extra', 'tomate-frito', 'atun-en-aceite', 'yogur-natural', 'platanos', 'tomates', 'patatas', 'pechuga-de-pollo', 'jamon-cocido', 'queso-en-lonchas', 'cafe-molido', 'agua-mineral', 'papel-higienico', 'detergente-para-lavadora', 'cebollas', 'carne-picada', 'manzanas', 'galletas-maria', 'lechuga', 'cerveza', 'gel-de-ducha', 'lentejas-secas', 'azucar', 'merluza', 'zanahorias'];
+const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0] || '';
+const nst = n => n + (n > 1 ? ' súpers' : ' súper');
+const npr = n => n + (n > 1 ? ' productos' : ' producto');
+const sname = s => esc(STORE[s].name);
+const color = s => (STYLE[s] || ['#555'])[0];
+const G_QUICK = ['leche-entera', 'huevos', 'barra-de-pan', 'arroz', 'macarrones', 'aceite-de-oliva-virgen-extra', 'tomate-frito', 'atun-en-aceite', 'yogur-natural', 'platanos', 'tomates', 'patatas', 'pechuga-de-pollo', 'jamon-cocido', 'cafe-molido', 'papel-higienico'];
 const EXAMPLE = '2 leche entera, huevos, barra de pan, arroz, macarrones, aceite de oliva virgen extra, tomate frito, atún en aceite, yogur natural, queso rallado, jamón cocido, pechuga de pollo, plátanos, tomates, patatas, cebollas, café molido, agua mineral, papel higiénico, detergente';
 /* el genérico de un producto; si está en varios (huevos, huevos camperos), el más concreto */
 const genOf = i => M.all().filter(g => g.at.has(i)).sort((a, b) => a.p.length - b.p.length)[0];
@@ -178,15 +183,18 @@ function entry([k, n], stores = sel()) {
   return {k, n, g, opts, by: Object.fromEntries(opts.map(o => [o.s, o]))};
 }
 const amountOf = x => x.g ? M.amount(x.g, x.n) : x.n + (x.n > 1 ? ' uds' : ' ud');
-const emojiOf = x => x.g ? x.g.e || icon({name: x.g.n}) || '🛒' : '';
-/* "2 × 1 L · 0,96 €/L" */
-function packs(o) {
-  const p = P(o.i); if (!o.u) return [`${o.k} × ${fsize(p) || '1 ud'}`, ppu(p)].filter(Boolean).join(' · ');
-  if (o.w) return `${M.size(o.got, o.u)} al peso · ${eur(p.price)}/kg`;
-  const one = o.u === 'env' ? '' : M.size(o.z, o.u), per = o.u === 'env' || (o.u === 'ud' && o.got <= 1) ? '' : `${eur(o.cost / o.got)}/${{kg: 'kg', l: 'L', ud: 'ud', lv: 'lavado'}[o.u]}`;
-  return [o.k > 1 ? `${o.k} × ${one || 'ud'}` : one, per].filter(Boolean).join(' · ');
+/* que "250 g" no se parta en dos líneas */
+const nb = t => t.replace(/(\d|×) (?=[\d×a-zA-Z])/g, '$1\u00a0');
+const emojiOf = x => x.g.e || icon({name: x.g.n}) || '🛒';
+/* lo que te llevas: "2 × 1 L" */
+function pack(o) {
+  if (o.w) return M.size(o.got, o.u);
+  const one = !o.u ? fsize(P(o.i)) : o.u === 'env' ? '' : M.size(o.z, o.u);
+  return o.k > 1 ? (one && one !== '1 ud' ? `${o.k} × ${one}` : o.k + ' uds') : one;
 }
-/* para el reparto: el formato que hay que coger, si el nombre no lo dice ya */
+/* "0,96 €/L" */
+const each = o => o.w ? `${eur(o.price)}/kg` : !o.u ? ppu(P(o.i)) : o.u === 'env' || (o.u === 'ud' && o.got <= 1) ? '' : `${eur(o.cost / o.got)}/${{kg: 'kg', l: 'L', ud: 'ud', lv: 'lavado'}[o.u]}`;
+/* para comprar: el formato que hay que coger, si el nombre no lo dice ya */
 function format(o) {
   if (o.w) return M.size(o.got, o.u) + ' al peso';
   const p = P(o.i), z = !o.u ? fsize(p) : o.u === 'env' ? '' : M.size(o.z, o.u), said = /\d\s?(g|gr|kg|l|ml|cl|uds?|unidades|rollos|dosis|lavados)\b/i.test(p.name);
@@ -206,40 +214,56 @@ function relatives(g) {
   const far = x => (x.g !== g.g ? 2 : 0) + (fam(word1(x.n)) !== w ? 1 : 0);
   return all.sort((a, b) => far(a) - far(b)).slice(0, 8);
 }
+/* el ahorro de cada producto, bien a la vista */
+function pill(x) {
+  const s = M.saving(x.opts); if (!s) return '';
+  if (s.v < .1) return `<span class="sv eq">${s.v < .005 ? 'Cuesta igual' : 'Casi igual'}</span>`;
+  return `<span class="sv">Ahorras${s.many ? ' hasta' : ''}<b>${eur(s.v)}</b>${s.per ? 'por ' + s.per : ''}</span>`;
+}
+/* lo que cuesta de más en cada súper */
+function diff(o, j, best) {
+  if (!j) return '<span class="cd ok">Más barato</span>';
+  if (M.bigger(o, best)) return '<span class="cd">Trae más</span>';
+  return o.cost - best.cost < .005 ? '<span class="cd ok">Igual</span>' : `<span class="cd up">+${eur(o.cost - best.cost)}</span>`;
+}
+/* una línea por súper, del más barato al más caro */
+function prices(x) {
+  const {k, opts} = x, best = opts[0], big = opts.some(o => M.bigger(o, best)), max = opts.length > 5 ? 4 : 5, rest = opts.slice(max);
+  return `<ul class="cmpt" data-exp="${esc(k)}">${opts.slice(0, max).map((o, j) => `<li class="${o.cost - best.cost < .005 ? 'best' : ''}">${storeChip(o.s)}<small>${esc(nb(pack(o)))}${big && (!j || M.bigger(o, best)) ? `<br>${esc(each(o))}` : ''}</small><b>${eur(o.cost)}</b>${opts.length > 1 ? diff(o, j, best) : ''}</li>`).join('')}${rest.length ? `<li class="rest">y ${nst(rest.length)} más, desde ${eur(rest[0].cost)}</li>` : ''}</ul>`;
+}
+/* abierto: el producto de cada súper, con su foto, y cómo cambiarlo */
 function detail(x) {
-  const {k, g, opts} = x, A = sel(), no = A.filter(s => !x.by[s]), min = opts[0]?.cost;
+  const {k, g, opts} = x;
   let h = opts.map((o, j) => { const p = P(o.i), hi = promoHint(o);
-    return `<div class="opt${j ? '' : ' best'}">${img(p)}<div class="ot"><div>${storeChip(o.s)}${j ? '' : ' <em>Más barato</em>'}</div><strong>${esc(p.name)}</strong><small>${esc(packs(o))}</small>${flag(p)}${hi ? `<small class="hint">${esc(hi)}</small>` : ''}${g ? `<button class="linkbtn" data-no="${esc(p.key)}" data-k="${esc(k)}">No es este</button>` : ''}</div><div class="op"><b>${eur(o.cost)}</b>${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${j && o.cost - min > .004 ? `<small>+${eur(o.cost - min)}</small>` : ''}</div></div>`; }).join('');
-  const nm = f => join(no.filter(s => f === !!C.meta.stores[s]?.n).map(s => esc(STORE[s].name))), a1 = nm(true), a2 = nm(false);
-  if (no.length) h += `<p class="mute small">${a1 ? `No lo encontramos en ${a1}. ` : ''}${a2 ? `No está entre las ofertas de ${a2}, que es lo único que vemos de momento.` : ''}</p>`;
+    return `<div class="opt${o.cost - opts[0].cost < .005 ? ' best' : ''}">${img(p)}<div class="ot">${storeChip(o.s)}<strong>${esc(p.name)}</strong><small>${esc([nb(pack(o)), each(o)].filter(Boolean).join(' · '))}</small>${flag(p)}${p.promo && !parsePromo(p.promo) ? `<small>${esc(p.promo)}</small>` : ''}${hi ? `<small class="hint">${esc(hi)}</small>` : ''}${g ? `<button class="linkbtn" data-no="${esc(p.key)}" data-k="${esc(k)}">No es este</button>` : ''}</div><div class="op"><b>${eur(o.cost)}</b>${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${opts.length > 1 ? diff(o, j, opts[0]) : ''}</div></div>`; }).join('');
   if (st.no[k]?.length) h += `<p class="small"><button class="linkbtn" data-yes="${esc(k)}">Recuperar ${st.no[k].length > 1 ? `los ${st.no[k].length} productos descartados` : 'el producto descartado'}</button></p>`;
   const alt = g ? [...(g.base && g.base.i ? [[g.base, 'Cualquier marca: ' + g.base.n]] : []), ...(g.i ? relatives(g) : []).map(r => [r, r.n])] : [];
   if (!g && KEY.has(k)) { const r = genOf(KEY.get(k)); if (r) alt.push([r, 'Cualquier marca: ' + r.n]); }
-  if (alt.length) h += `<div class="chips sib"><small class="mute">${g && !g.base ? '¿Querías otra cosa?' : 'Comparar'}</small>${alt.map(([r, t]) => `<button class="chip" data-swap="${esc(k)}" data-to="g:${esc(r.i)}">${esc(r.e)} ${esc(t)}</button>`).join('')}</div>`;
+  if (alt.length) h += `<p class="small mute">${g && !g.base ? '¿Querías otra cosa? Cámbialo por:' : 'Comparar con:'}</p><div class="chips sib">${alt.map(([r, t]) => `<button class="chip" data-swap="${esc(k)}" data-to="g:${esc(r.i)}">${esc(r.e)} ${esc(t)}</button>`).join('')}</div>`;
   if (!g && st.maxSave) h += `<label class="lock"><input type="checkbox" data-lock="${esc(k)}" ${st.lock[k] ? 'checked' : ''}> Solo esta marca, no me la cambies</label>`;
   return `<div class="det">${h}</div>`;
 }
-function itemRow(x) {
-  const {k, n, g, opts} = x, p = g ? null : byKey(k), name = nameOf(k), open = openIt === k, best = opts[0], rest = opts.slice(1);
-  let line2;
-  if (best) line2 = `<span class="bp"><b>${eur(best.cost)}</b>${storeChip(best.s)}</span>${rest.length ? `<span class="rest">${rest.slice(0, 2).map(o => `${esc(STORE[o.s].name)} ${eur(o.cost)}`).join(' · ')}${rest.length > 2 ? ` · y ${rest.length - 2} más` : ''}</span>` : ''}`;
-  else if (!g && !p) line2 = `<span class="rest solo">${gone(k)}</span>`;
-  else {
-    const there = !sel().length ? [] : [...new Set((g ? g.p : [KEY.get(k), ...same(KEY.get(k))]).filter(i => !dead(i)).map(i => C.p[i][0]))].filter(s => !sel().includes(s));
-    line2 = `<span class="rest solo">${!sel().length ? 'Elige arriba tus súpers' : there.length ? `No está en tus súpers. Sí en ${there.map(s => esc(STORE[s].name)).join(', ')}` : 'Sin precio. Prueba con otra palabra'}</span>`;
+const TRASH = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function itemCard(x) {
+  const {k, n, g, opts} = x, A = sel(), p = g ? null : byKey(k), name = nameOf(k), open = openIt === k, low = g ? M.step(g, n, -1) <= 0 : n <= 1;
+  let body;
+  if (opts.length) {
+    const no = A.filter(s => !x.by[s]).map(sname);
+    body = (open ? detail(x) : prices(x)) + (opts.length === 1 && A.length > 1 ? `<p class="no">Solo tenemos su precio en ${sname(opts[0].s)}.</p>` : open && no.length ? `<p class="no">Sin precio en ${join(no)}.</p>` : '');
+  } else {
+    const there = g || p ? [...new Set((g ? g.p : [KEY.get(k), ...same(KEY.get(k))]).filter(i => !dead(i)).map(i => C.p[i][0]))].filter(s => !A.includes(s)) : [];
+    body = `<p class="no">${!g && !p ? gone(k) : !A.length ? 'Elige tus súpers para ver sus precios' : there.length ? `No lo encontramos en tus súpers. Sí está en ${join(there.map(sname))}` : 'No lo encontramos. Prueba con otra palabra'}.</p>${open ? detail(x) : ''}`;
   }
-  const low = x.g ? M.step(g, n, -1) <= 0 : n <= 1;
-  return `<li class="${open ? 'open' : ''}"><span class="em" aria-hidden="true">${g ? emojiOf(x) : p ? img(p) : '🛒'}</span><button class="nm" data-exp="${esc(k)}" aria-expanded="${open}">${esc(name)}<i class="chev" aria-hidden="true"></i></button>${line2}
-<span class="qty"><button data-dec="${esc(k)}" aria-label="${low ? 'Quitar' : 'Menos'} ${esc(name)}">${low ? '×' : '−'}</button><span>${esc(amountOf(x))}</span><button data-inc="${esc(k)}" aria-label="Más ${esc(name)}">+</button></span>${open ? detail(x) : ''}</li>`;
+  const more = g || opts.length ? `<button class="more" data-exp="${esc(k)}" aria-expanded="${open}">${open ? 'Cerrar' : opts.length ? 'Ver productos' : 'Cambiar'}<i class="chev" aria-hidden="true"></i></button>` : '';
+  return `<li class="${open ? 'open' : ''}"><div class="ph"><span class="em" aria-hidden="true">${g ? emojiOf(x) : p ? img(p) : '🛒'}</span><strong>${esc(name)}</strong>${pill(x)}</div>${body}<div class="pf"><span class="qty"><button data-dec="${esc(k)}" aria-label="${low ? 'Quitar' : 'Menos'} ${esc(name)}">${low ? TRASH : '−'}</button><span>${esc(amountOf(x))}</span><button data-inc="${esc(k)}" aria-label="Más ${esc(name)}">+</button></span>${more}</div></li>`;
 }
 /* dónde empieza lo último que se está escribiendo (la coma de "1,5 l" no separa) */
 const sugCut = t => Math.max(t.lastIndexOf('\n'), t.search(/,(?!\d)(?:[^,]|,(?=\d))*$/));
 function renderSug() {
-  const text = $('add').value, last = text.slice(sugCut(text) + 1);
+  const text = $('add').value, last = text.slice(sugCut(text) + 1), empty = !entries().length;
   const chip = (g, n) => `<button type="button" class="chip" data-sug="g:${esc(g.i)}" data-n="${n}">${esc(g.e)} ${esc(g.n)}${n !== (g.d || 1) ? ' · ' + esc(M.amount(g, n)) : ''}</button>`;
-  $('sug').classList.toggle('scroll', !last.trim());
-  if (last.trim()) { $('sug').innerHTML = M.suggest(last, 6).map(x => chip(x.g, x.n)).join(''); return; }
-  $('sug').innerHTML = G_QUICK.filter(id => !st.list['g:' + id]).slice(0, 14).map(id => M.generic('g:' + id)).filter(Boolean).map(g => chip(g, g.d || 1)).join('');
+  if (last.trim()) $('sug').innerHTML = M.suggest(last, 6).map(x => chip(x.g, x.n)).join('');
+  else $('sug').innerHTML = empty ? '<small>O toca lo que te haga falta:</small>' + G_QUICK.map(id => M.generic('g:' + id)).filter(g => g?.p.length).map(g => chip(g, g.d || 1)).join('') : '';
 }
 function renderPick() {
   const gs = C.grupos || []; pickG ??= 0;
@@ -247,55 +271,60 @@ function renderPick() {
   $('pitems').innerHTML = M.all().filter(g => g.g === pickG && g.p.length).map(g => `<button type="button" class="chip" data-tog="g:${esc(g.i)}" aria-pressed="${!!st.list['g:' + g.i]}">${esc(g.e)} ${esc(g.n)}</button>`).join('');
 }
 function renderList() {
-  const xs = entries().map(e => entry(e)), A = sel();
-  $('lsub').hidden = !!xs.length; $('lsel').innerHTML = A.length ? A.map(storeChip).join('') : '<em>elige tus súpers</em>'; if (!A.length) $('where').open = true;
-  $('lstores').innerHTML = C.stores.filter(s => s.available).map(s => `<button type="button" class="chip st1" data-ls="${esc(s.id)}" aria-pressed="${A.includes(s.id)}" style="--c:${(STYLE[s.id] || ['#555'])[0]}">${esc(s.name)}${C.meta.stores[s.id]?.n ? '' : ' <small>solo ofertas</small>'}</button>`).join('');
-  $('items').innerHTML = xs.length ? xs.map(itemRow).join('') : `<li class="empty">Tu lista está vacía. Escribe arriba lo que necesitas, díctalo o pega una lista que ya tengas.<button class="btn" id="demo">Probar con una lista de ejemplo</button></li>`;
+  const xs = entries().map(e => entry(e)), A = sel(), many = xs.length > 0, part = A.filter(s => !C.meta.stores[s]?.n);
+  $('lh').innerHTML = many ? `Mi lista <small>${npr(xs.length)}</small>` : '¿Qué necesitas comprar?';
+  $('cmpin').innerHTML = !A.length ? 'Todavía no has elegido súpers. <a href="#supers">Elegir mis súpers</a>' : A.length < 2 ? `Solo miramos ${sname(A[0])}. <a href="#supers">Añade otro súper</a> para ver cuánto ahorras.` : many ? `Comparamos ${nst(A.length)}. <a href="#supers">Cambiar</a>${part.length ? `<br>De ${join(part.map(sname))} solo tenemos sus ofertas.` : ''}` : '';
+  $('items').innerHTML = many ? xs.map(itemCard).join('') : '<li class="empty"><button class="btn" id="demo">Probar con una lista de ejemplo</button></li>';
   const spec = xs.some(x => !x.g);
   $('sw').hidden = !spec; $('maxsave').checked = st.maxSave; $('sw').classList.toggle('on', st.maxSave);
-  $('swtxt').textContent = st.maxSave ? 'Activo: tus productos con marca se comparan con los de cualquier marca.' : 'Tienes productos con marca. Actívalo para compararlos con los de cualquier otra marca.';
-  $('lact').hidden = !xs.length;
-  $('cnt').textContent = xs.length; $('cnt').hidden = !xs.length;
+  $('swtxt').textContent = st.maxSave ? 'Activo: comparamos tus productos de marca con los de cualquier marca.' : 'Compara tus productos de marca con los de cualquier otra marca.';
+  $('lact').hidden = !many;
   renderSug(); if ($('pick').open) renderPick();
   return xs;
 }
-const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0] || '';
-const nst = n => n + (n > 1 ? ' súpers' : ' súper');
-function renderTicket(xs) {
-  const t = $('ticket'), bar = $('lbar'), A = sel(); bar.hidden = true; $('adj').hidden = true; $('reparto').classList.toggle('vacio', !xs.length);
-  if (!xs.length) { t.innerHTML = '<div class="meta">Dónde comprar cada cosa</div><div class="big">0,00 €</div><p class="meta">Añade productos y te diremos qué comprar en cada súper para pagar lo mínimo.</p>'; return; }
-  if (!A.length) { t.innerHTML = '<div class="warn">Elige al menos un súper en «Comparar en».</div>'; return; }
-  const plan = M.plan(xs, A, st.pen, 3), L = plan.list, by = new Map(xs.map(x => [x.k, x])), names = ks => join(ks.map(k => esc(nameOf(k))));
-  if (!L.length) { t.innerHTML = `<div class="warn">No tenemos precio de estos productos en ${join(A.map(s => esc(STORE[s].name)))}. Prueba a añadir otro súper.</div>`; return; }
-  const rec = L[plan.rec], cur = L.find(c => c.n === st.opt) || rec, ref = L[0];
-  let h = `<div class="meta">${cur === rec ? 'Lo que más te conviene' : 'Comprando en ' + nst(cur.n)}</div><div class="big">${eur(cur.tot)}</div><div class="meta">en ${join(cur.stores.map(s => esc(STORE[s].name)))}</div>`;
-  if (cur.save > .004) h += `<div class="save">Ahorras ${eur(cur.save)} frente a comprarlo todo en ${esc(STORE[ref.stores[0]].name)}</div>`;
-  if (L.length > 1) h += `<div class="plans" role="group" aria-label="A cuántos súpers quieres ir">${L.map(c => `<button class="plan" aria-pressed="${c === cur}" data-plan="${c.n}"><small>${nst(c.n)}</small><b>${eur(c.tot)}</b><small>${c.miss.length ? `faltan ${c.miss.length}` : c.save > .004 ? '−' + eur(c.save) : esc(STORE[c.stores[0]].name)}</small>${c === rec ? '<em>Recomendado</em>' : ''}</button>`).join('')}</div>`;
-  else if (A.length > 1 && !cur.miss.length) h += `<p class="meta">Con estos precios no ganas nada yendo a otro súper.</p>`;
-  if (cur === rec && cur.n === 1 && L[1] && !cur.miss.length) h += `<p class="meta">Ir a ${nst(L[1].n)} solo te ahorraría ${eur(L[1].save)}.</p>`;
-  if (cur.miss.length) h += `<div class="warn">No está en ${cur.n > 1 ? 'estos súpers' : esc(STORE[cur.stores[0]].name)}: ${names(cur.miss)}.</div>`;
+
+/* ---------- dónde comprar ---------- */
+/* las maneras de hacer la compra: repartida en 2 o 3 súpers o toda en uno. La primera es la que recomendamos */
+function waysOf(xs, A) {
+  const plan = M.plan(xs, A, 1, 3); if (!plan.list.length) return {plan, ways: []};
+  const ways = plan.list.map((c, i) => ({...c, id: c.stores.join('+'), rec: i === plan.rec}));
+  for (const s of plan.single) if (s.has && !ways.some(w => w.id === s.s)) ways.push({n: 1, id: s.s, stores: [s.s], tot: s.tot, miss: s.miss, save: 0, asg: xs.filter(x => x.by[s.s]).map(x => ({k: x.k, s: s.s, o: x.by[s.s]}))});
+  ways.sort((a, b) => !!b.rec - !!a.rec || a.miss.length - b.miss.length || a.tot - b.tot);
+  return {plan, ways, one: plan.list[0].n === 1 ? plan.list[0] : null};
+}
+function renderBuy(xs) {
+  const t = $('buy'), bar = $('lbar'), A = sel(); bar.hidden = true;
+  if (!xs.length) { t.innerHTML = '<p class="empty">Primero escribe tu lista y aquí te diremos qué comprar en cada súper para pagar menos.</p><a class="btn dark" href="#lista">Hacer mi lista</a>'; return; }
+  if (!A.length) { t.innerHTML = '<p class="empty">Elige los súpers que te pillan bien y te diremos dónde comprar cada cosa.</p><a class="btn dark" href="#supers">Elegir mis súpers</a>'; return; }
+  const {plan, ways, one} = waysOf(xs, A), by = new Map(xs.map(x => [x.k, x])), names = ks => join(ks.map(k => esc(nameOf(k))));
+  if (!ways.length) { t.innerHTML = `<div class="warn">No tenemos precio de estos productos en ${join(A.map(sname))}. <a href="#supers">Añade otro súper</a></div>`; return; }
+  const rec = ways[0], cur = ways.find(w => w.id === st.opt) || rec, all = one && !one.miss.length, ref = one?.stores[0];
+  /* el resumen: cuánto ahorras y frente a qué */
+  const next = cur.n === 1 && !cur.miss.length ? ways.filter(w => w.n === 1 && !w.miss.length && w.tot > cur.tot + .004)[0] : null, gain = cur.n > 1 ? cur.save : next ? next.tot - cur.tot : 0;
+  let h = `<div class="hero">${gain > .004 ? `<p>Ahorras</p><strong>${eur(gain)}</strong><p>${cur.n > 1 && all ? `Pagas <b>${eur(cur.tot)}</b> en vez de ${eur(one.tot)}, que es lo que cuesta todo en ${sname(ref)}` : cur.n > 1 ? `frente a comprarlo en ${sname(ref)}. En total pagas <b>${eur(cur.tot)}</b>` : `Todo en ${sname(cur.stores[0])} te cuesta <b>${eur(cur.tot)}</b>. En ${sname(next.stores[0])}, ${eur(next.tot)}`}</p>`
+    : `<p>${cur.n > 1 ? 'En ' + nst(cur.n) + ' pagas' : `Todo en ${sname(cur.stores[0])}`}</p><strong>${eur(cur.tot)}</strong>${A.length < 2 ? '<p>Añade otro súper y te diremos cuánto puedes ahorrar. <a href="#supers">Añadir súper</a></p>' : ''}`}</div>`;
+  /* elegir cómo comprar */
+  if (ways.length > 1) {
+    const row = w => { const d = w.tot - rec.tot;
+      return `<button class="way" data-way="${esc(w.id)}" aria-pressed="${w === cur}"><i aria-hidden="true"></i><span class="wn${w.n > 1 ? ' var' : ''}"><b>${w.n > 1 ? 'En ' + nst(w.n) : 'Todo en'}</b> <span>${w.stores.map(storeChip).join(' ')}</span></span><span class="wp"><b>${eur(w.tot)}</b><small class="${w.rec ? 'ok' : !w.miss.length && d > .004 ? 'up' : ''}">${w.miss.length ? `le ${w.miss.length > 1 ? 'faltan' : 'falta'} ${w.miss.length}` : w.rec ? 'Recomendado' : d > .004 ? '+' + eur(d) : d < -.004 ? eur(-d) + ' menos' : 'Igual'}</small></span></button>`; };
+    const top = ways.slice(0, 4), more = ways.slice(4); if (more.includes(cur)) top.push(...more.splice(more.indexOf(cur), 1));
+    h += `<h2>Elige cómo comprar</h2><div class="ways">${top.map(row).join('')}${more.length ? `<details><summary>Ver ${more.length > 1 ? `las otras ${more.length} opciones` : 'otra opción'}</summary>${more.map(row).join('')}</details>` : ''}</div>`;
+  }
+  if (cur.miss.length) h += `<div class="warn">No está en ${cur.n > 1 ? 'estos súpers' : sname(cur.stores[0])}: ${names(cur.miss)}.</div>`;
   if (plan.none.length) h += `<div class="warn">Sin precio en tus súpers: ${names(plan.none)}.</div>`;
-  const prom = cur.asg.reduce((a, x) => a + x.o.full - x.o.cost, 0);
-  if (prom > .004) h += `<div class="meta">Las promociones aportan ${eur(prom)} de ahorro.</div>`;
+  /* qué coger en cada súper; en el segundo, cuánto costaría cada cosa en el súper de referencia */
   const order = k => { const g = by.get(k).g; return g ? g.g ?? 90 : 91; };
-  const groups = cur.stores.map(s => ({s, it: cur.asg.filter(a => a.s === s).sort((a, b) => order(a.k) - order(b.k))})).filter(g => g.it.length).map(g => ({...g, sub: g.it.reduce((a, x) => a + x.o.cost, 0)})).sort((a, b) => b.sub - a.sub);
-  for (const g of groups) {
-    h += `<div class="store" style="--c:${(STYLE[g.s] || ['#555'])[0]}"><div class="sh"><span>${storeChip(g.s)} <small>${g.it.length} ${g.it.length > 1 ? 'productos' : 'producto'}</small></span><span>${eur(g.sub)}</span></div>`;
-    for (const {k, o} of g.it) {
-      const p = P(o.i), hi = promoHint(o), done = !!st.done[k];
-      h += `<label class="ln${done ? ' done' : ''}"><input type="checkbox" data-done="${esc(k)}" ${done ? 'checked' : ''}><span><b>${esc(nameOf(k))}</b><small>${esc([p.name, format(o)].filter(Boolean).join(' · '))}${o.promo && !hi ? `<span class="tag">${plabel(o.promo)}</span>` : ''}</small>${hi ? `<small class="hint">${esc(hi)}</small>` : ''}</span><span class="p">${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${eur(o.cost)}</span></label>`;
-    }
-    h += '</div>';
-  }
-  if (A.length > 1) {
-    const full = plan.single.filter(x => !x.miss.length), mx = Math.max(...full.map(x => x.tot), .01), N = xs.length - plan.none.length;
-    h += '<div class="bars"><h3>Si lo compras todo en un solo súper</h3>' + plan.single.map(x => `<div class="bar${x.miss.length ? ' part' : ''}" style="--c:${(STYLE[x.s] || ['#555'])[0]}"><span>${storeChip(x.s)}</span><b>${x.has ? eur(x.tot) : '—'}</b><em>${!x.miss.length ? (plan.none.length ? `Tiene los ${N} que hemos encontrado` : 'Lo tiene todo') : x.has ? `Tiene ${x.has} de ${N}` + (C.meta.stores[x.s]?.n ? '' : ' (solo vemos sus ofertas)') : 'No tenemos ningún precio'}</em>${full.length > 1 && !x.miss.length ? `<i style="width:${(x.tot / mx * 100).toFixed(1)}%"></i>` : ''}</div>`).join('') + '</div>';
-  }
-  t.innerHTML = h; $('adj').hidden = L.length < 2; $('pen').value = st.pen; $('penv').textContent = eur(st.pen);
-  bar.innerHTML = `<span><b>${eur(cur.tot)}</b><small>en ${nst(cur.n)}${cur.save > .004 ? ` · ahorras ${eur(cur.save)}` : ''}</small></span><strong>Ver reparto</strong>`; bar.hidden = false;
+  const groups = cur.stores.map(s => { const it = cur.asg.filter(a => a.s === s).map(a => ({...a, was: cur.n > 1 && ref && s !== ref ? by.get(a.k).by[ref] : null})).sort((a, b) => order(a.k) - order(b.k));
+    return {s, it, sub: it.reduce((t, x) => t + x.o.cost, 0), less: it.reduce((t, x) => t + (x.was ? x.was.cost - x.o.cost : 0), 0)}; }).filter(g => g.it.length).sort((a, b) => b.sub - a.sub);
+  h += `<h2>${cur.n > 1 ? 'Qué comprar en cada súper' : 'Tu compra'}</h2><div class="shops">` + groups.map(g => `<section class="shop" style="--c:${color(g.s)}"><header>${storeChip(g.s)}<small>${npr(g.it.length)}</small><b>${eur(g.sub)}</b></header>${g.less > .004 ? `<p class="less">Aquí ahorras <b>${eur(g.less)}</b> frente a ${sname(ref)}</p>` : ''}${g.it.map(({k, o, was}) => {
+    const p = P(o.i), hi = promoHint(o), done = !!st.done[k], d = was ? was.cost - o.cost : 0;
+    return `<label class="ln${done ? ' done' : ''}"><input type="checkbox" data-done="${esc(k)}" ${done ? 'checked' : ''}><span><b>${esc(nameOf(k))}</b><small>${esc(nb([p.name, format(o)].filter(Boolean).join(' · ')))}${o.promo && !hi ? `<span class="tag">${plabel(o.promo)}</span>` : ''}</small>${hi ? `<small class="hint">${esc(hi)}</small>` : ''}${was ? `<small class="was2">En ${sname(ref)}: ${eur(was.cost)}</small>` : ''}</span><span class="p">${o.full - o.cost > .004 ? `<s>${eur(o.full)}</s>` : ''}${eur(o.cost)}${d > .004 ? `<em>−${eur(d)}</em>` : d < -.004 ? `<em class="neg">+${eur(-d)}</em>` : ''}</span></label>`; }).join('')}</section>`).join('') + '</div>';
+  t.innerHTML = h;
+  const g2 = rec.n > 1 ? rec.save : 0;
+  bar.innerHTML = `<span><b>${g2 > .004 ? `Ahorras ${eur(g2)}` : `Tu compra: ${eur(rec.tot)}`}</b><small>${rec.n > 1 ? `Pagas ${eur(rec.tot)} en ${nst(rec.n)}` : A.length > 1 ? `Lo mejor: todo en ${sname(rec.stores[0])}` : `en ${sname(rec.stores[0])}`}</small></span><strong>Dónde comprar</strong>`; bar.hidden = false;
   const worst = plan.single.filter(x => !x.miss.length).pop(); trackCalc(xs.length, worst ? Math.max(0, worst.tot - cur.tot) : 0);
 }
-function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderTicket(renderList()); if ($('v-buscar')?.hidden === false) renderResults(); if ($('v-ofertas')?.hidden === false) renderOffers(); save(); }
+function render() { if (!C) return; renderStatus(); renderStores(); renderShelf(); renderBuy(renderList()); if ($('v-buscar')?.hidden === false) renderResults(); if ($('v-ofertas')?.hidden === false) renderOffers(); save(); }
 
 /* ---------- eventos ---------- */
 let tt, undoFn = null;
@@ -336,7 +365,8 @@ $('add')?.addEventListener('beforeinput', e => { if (/^insert(LineBreak|Paragrap
 $('add')?.addEventListener('input', () => { grow(); if (C) renderSug(); });
 $('pick')?.addEventListener('toggle', () => { if (C && $('pick').open) renderPick(); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !C && !b.dataset.openFb) return; const d = b.dataset;
+  if (!e.target.closest('#menu')) $('menu').open = false; else if (e.target.closest('a,.mbox button')) $('menu').open = false;
+  const b = e.target.closest('button,[data-exp]'); if (!b || !C && !b.dataset.openFb) return; const d = b.dataset;
   if (d.openFb) { openFeedback(); return; }
   if (d.tap) { addList(d.tap); toast(`${byKey(d.tap)?.name} · ${st.list[d.tap]} en la lista`); }
   else if (d.fav) { const i = st.fav.indexOf(d.fav); if (i < 0) { st.fav.push(d.fav); keepName(d.fav); toast('Guardado en tu armario'); track('armario/guardar', 'Guardar en armario'); } else st.fav.splice(i, 1); }
@@ -347,18 +377,17 @@ document.addEventListener('click', e => {
   else if (d.addg) { addList(d.addg, M.generic(d.addg)?.d || 1); toast(`${nameOf(d.addg)} en la lista`); track('lista/anadir', 'Añadir a la lista'); }
   else if (d.pg) { pickG = +d.pg; renderPick(); return; }
   else if (d.tog) { if (st.list[d.tog]) dropItem(d.tog); else { addList(d.tog, M.generic(d.tog).d || 1); toast(`${nameOf(d.tog)} en la lista`); track('lista/anadir', 'Añadir a la lista'); } }
-  else if (d.ls) { trackStores(); $('news').hidden = true; st.stores = st.stores.includes(d.ls) ? st.stores.filter(s => s !== d.ls) : [...st.stores, d.ls]; st.opt = null; }
   else if (d.exp) openIt = openIt === d.exp ? null : d.exp;
   else if (d.inc) { const g = isGen(d.inc) && M.generic(d.inc); st.list[d.inc] = g ? M.step(g, st.list[d.inc], 1) : (st.list[d.inc] || 0) + 1; }
   else if (d.dec) { const g = isGen(d.dec) && M.generic(d.dec), n = g ? M.step(g, st.list[d.dec], -1) : st.list[d.dec] - 1; if (n > 0) st.list[d.dec] = n; else dropItem(d.dec); }
   else if (d.no) { (st.no[d.k] ||= []).push(d.no); toast('Vale, buscamos el siguiente más barato'); track('lista/no-es-este', 'No es este'); }
   else if (d.yes) delete st.no[d.yes];
   else if (d.swap) swapItem(d.swap, d.to);
-  else if (d.plan) { st.opt = +d.plan; track('lista/' + d.plan + '-supers', 'Elegir número de súpers'); }
+  else if (d.way) { st.opt = d.way; track(`comprar/${d.way.split('+').length}-supers`, 'Elegir cómo comprar'); }
   else if (d.ofs != null) { st.offStore = d.ofs; track('ofertas/filtro', 'Filtro de ofertas'); }
   else if (b.id === 'undo') { undoFn?.(); undoFn = null; $('toast').classList.remove('on'); }
   else if (b.id === 'demo') { track('lista/ejemplo', 'Lista de ejemplo'); addText(EXAMPLE); return; }
-  else if (b.id === 'lbar') { $('reparto').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+  else if (b.id === 'lbar') { location.hash = 'comprar'; return; }
   else if (b.id === 'editbtn') editing = !editing;
   else if (b.id === 'clear') { const old = st.list, no = st.no; st.list = {}; st.no = {}; st.done = {}; openIt = null; toast('Lista vacía', () => { st.list = old; st.no = no; }); }
   else return;
@@ -374,15 +403,13 @@ document.addEventListener('change', e => {
   else return;
   render();
 });
-$('pen')?.addEventListener('input', e => { st.pen = +e.target.value; render(); });
 $('oq')?.addEventListener('input', debounce(() => renderOffers(), 150));
 let qt; $('q')?.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { openCmp = null; renderResults(); }, 150); trackSearch(norm($('q').value.trim())); });
 
-const VIEWS = ['lista', 'supers', 'ofertas', 'buscar', 'armario'];
+const VIEWS = ['supers', 'lista', 'comprar', 'ofertas', 'buscar', 'armario'];
 function route() {
   let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = C && !sel().length ? 'supers' : 'lista';
   document.body.dataset.v = v;
-  if (v === 'lista' && C) $('where').open = !sel().length;
   for (const k of VIEWS) { const sec = $('v-' + k), a = $('t-' + k); if (sec) sec.hidden = k !== v; if (a) k === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
   if (v === 'ofertas') renderOffers();
   if (v === 'buscar') { renderResults(); setTimeout(() => $('q').focus(), 50); }
@@ -390,8 +417,6 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-/* la barra con el total se esconde cuando el reparto ya está a la vista */
-if ('IntersectionObserver' in window && $('ticket')) new IntersectionObserver(es => $('lbar').classList.toggle('off', es[es.length - 1].isIntersecting), {rootMargin: '0px 0px -140px 0px'}).observe($('ticket'));
 
 /* ---------- opinión ---------- */
 function openFeedback() { const d = $('fb'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); track('opinion/abrir', 'Abrir opinión'); }
@@ -414,7 +439,7 @@ try { if (matchMedia('(display-mode: standalone)').matches && !sessionStorage.ge
 
 /* Los productos de Condis se guardaban por su nombre; ahora, por su número */
 function migrate() {
-  st.names ||= {}; st.no ||= {}; st.done ||= {};
+  st.names ||= {}; st.no ||= {}; st.done ||= {}; if (typeof st.opt !== 'string') st.opt = null; delete st.pen;
   const old = [...new Set([...st.fav, ...Object.keys(st.list)])].filter(k => k.startsWith('condis:') && !KEY.has(k));
   if (old.length) {
     const by = new Map(); C.p.forEach((r, i) => { if (r[0] === 'condis') by.set(norm(r[2]), 'condis:' + r[1]); });
@@ -431,10 +456,9 @@ fetch('data/catalog.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Prom
   C = data; M.init(C, TODAY); STORE = Object.fromEntries(C.stores.map(s => [s.id, s]));
   C.p.forEach((r, i) => { if (!dead(i)) KEY.set(r[0] + ':' + r[1], i); });
   migrate();
-  SEARCH = C.p.map(r => norm(r[2] + ' ' + r[3] + ' ' + r[12]));
   st.stores = st.stores.filter(s => STORE[s]);
   render(); route();
-}).catch(err => { $('status').textContent = 'No se han podido cargar los precios. Inténtalo de nuevo más tarde.'; console.error(err); });
+}).catch(err => { $('load').textContent = 'No se han podido cargar los precios. Inténtalo de nuevo más tarde.'; $('load').hidden = false; console.error(err); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
 }

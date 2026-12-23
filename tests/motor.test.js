@@ -84,3 +84,12 @@ test('más y menos', () => {
 test('sugerencias', () => {
   assert.equal(M.suggest('hue')[0].g.i, 'huevos'); assert.equal(M.suggest('3 lech')[0].n, 3); assert.equal(M.suggest('llet')[0].g.i, 'leche-entera'); assert.deepEqual(M.suggest('xyz'), []);
 });
+test('cuánto se ahorra en un producto de un súper a otro', () => {
+  const o = (cost, got, u = 'kg') => ({cost, got, u});
+  assert.equal(M.saving([o(2, 1)]), null);
+  let r = M.saving([o(2.85, 12, 'ud'), o(3.69, 12, 'ud')]); assert.equal(r.v.toFixed(2), '0.84'); assert.equal(r.many, false);
+  r = M.saving([o(2.49, .25), o(2.5, .25), o(8.49, .5)]); assert.equal(r.v.toFixed(2), '0.01');   // el de medio kilo no cuenta: trae el doble
+  r = M.saving([o(2.2, 1), o(3.9, 1.4)]); assert.equal(r.per, 'kilo'); assert.equal(r.v.toFixed(2), '0.59');
+  assert.equal(M.saving([o(.69, .39), o(.9, .9)]), null);                                       // cuesta más, pero por kilo sale mejor
+  assert.equal(M.saving([{cost: 1}, {cost: 1.5}]).v, .5);                                        // un producto concreto, con marca
+});

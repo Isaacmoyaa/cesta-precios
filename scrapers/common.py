@@ -105,8 +105,16 @@ MULTI_RES = (
 MULTI_AFTER = re.compile(_VOL + r"\b\.?\s*(?:lata|botella|brick)?\s*(?:pack|x|-|·|paq\.?|p-)?\s*(?:de\s*)?(?<![\d.,])(\d{1,2})\s*" + _UDS + r"\b", re.I)
 
 
+# "queso en lonchas 150 g 8 unidades", "detergente en cápsulas 640 g 24 unidades": el peso ya es el total
+TOTAL = re.compile(r"\b(?:lonch|llesqu|c[aá]psul|pastill|rebanad)", re.I)
+# "bolsa de basura 30 l 20 unidades", "pañal 9-14 kg 58 unidades": lo que se compra son unidades
+COUNTED = re.compile(r"\b(?:bolsas?|sacos?|bosses|bossa) (?:de |d')?(?:basur|escombr|ba[ñn]o|recicla)|\bpa[ñn]al|\bpants\b|\bbraguita", re.I)
+
+
 def _to_base(n: float, u: str) -> tuple[float, str]:
     u = norm_unit(u)
+    if u == "l" and n >= 100:                                            # "1750 l" de refresco son mililitros
+        return round(n / 1000, 4), "l"
     if u == "g":
         return round(n / 1000, 4), "kg"
     if u == "ml":
@@ -120,13 +128,15 @@ def parse_size(text: str) -> tuple[float | None, str | None]:
     """Saca '500 g' -> (0.5, 'kg'), '1,5 l' -> (1.5, 'l'), '6 uds' -> (6, 'ud'), '6 x 1 L' -> (6, 'l'),
     '25 cl pack 6 unidades' -> (1.5, 'l'), '4 u. de 125 g' -> (0.5, 'kg')."""
     text = text or ""
+    if COUNTED.search(text) and (m := re.search(r"(?<![\d.,/-])(\d{1,3})\s*(?:uds?|unidades|unidad|unitats|u)\b", text, re.I)):
+        return int(m[1]), "ud"
     for rx in MULTI_RES:
         m = rx.search(text)
         if m:
             s, u = _to_base(to_float(m.group(2)), m.group(3))
             return round(int(m.group(1)) * s, 3), u
     m = MULTI_AFTER.search(text)
-    if m and int(m.group(3)) > 1:
+    if m and int(m.group(3)) > 1 and not TOTAL.search(text):
         s, u = _to_base(to_float(m.group(1)), m.group(2))
         return round(int(m.group(3)) * s, 3), u
     best = None
@@ -149,7 +159,7 @@ def fix_size(p: "Product") -> "Product":
             r = p.size / calc
             if 0.9 <= r <= 1.1:
                 return p
-            if r >= 1.8 and any(rx.search(p.name) for rx in (*MULTI_RES, MULTI_AFTER)):  # "4 x 75 g": la cadena ha contado una sola unidad
+            if r >= 1.8 and not TOTAL.search(p.name) and any(rx.search(p.name) for rx in (*MULTI_RES, MULTI_AFTER)):  # "4 x 75 g": la cadena ha contado una sola unidad
                 p.price_per_unit = round(p.price / p.size, 2)
                 return p
             if any(0.9 <= r / f <= 1.1 for f in (10, 100, 1000, 0.1, 0.01, 0.001)):

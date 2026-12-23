@@ -30,6 +30,20 @@ plusfresc | Pit de pollastre filetejat | 1 | kg | Carn | pechuga-de-pollo
 plusfresc | Oli d'oliva verge extra BORGES 1 l | 1 | l | Oli | aceite-de-oliva-virgen-extra
 plusfresc | Paper higiènic PLUSFRESC 12 rotlles | 12 | ud | Drogueria | papel-higienico
 lasirena | Guisantes finos 1 kg | 1 | kg | Verdura | guisantes-congelados
+aldi | Tubos de goma fresa Sweet Land | 0.175 | kg | Golosinas y caramelos | —
+condis | Entrecot pavo ajillo 550g aprox. | 0.55 | kg | Carnes | —
+aldi | Girasoli con parmigiano reggiano y trufa negra | 0.25 | kg | Pasta fresca | —
+bonarea | Finish sal | 4 | kg | Limpieza | —
+bonarea | Gelatina fresa Royal | 0.17 | kg | Postres | —
+condis | Té rojo hornimans con ciruela y anís 20 unidades | 20 | ud | Infusiones | —
+plusfresc | Tomata fregida Alteza, 350 g | 0.35 | kg | Alimentació Tomata Fregida i Sofregits | tomate-frito
+plusfresc | Blat de moro dolç Alteza, pot 285 grams | 0.285 | kg | Alimentació Conserves Vegetals | maiz-dulce
+plusfresc | Pebre negre mòlt Alteza, 45 g | 0.045 | kg | Alimentació Espècies | pimienta-negra
+plusfresc | Oli de gira-sol 0,2 graus Alteza, 1 l | 1 | l | Alimentació Olis | aceite-de-girasol
+plusfresc | Mongeta verda fina tallada Alteza, 360 g | 0.36 | kg | Alimentació Conserves Vegetals | —
+plusfresc | Espinacs tallats Alteza, 400 g | 0.4 | kg | Congelats Paqueteria | espinacas-congeladas
+plusfresc | Xoriç pamplona extra fi Alteza, 2 unitats 180 g | 0.18 | kg | Frescos Envasats | chorizo
+ametller | Pechuga de pollo fileteado Ametller Origen | 1 | kg | Carne y charcutería | pechuga-de-pollo
 """.strip().splitlines()
 
 
@@ -68,6 +82,9 @@ class Genericos(unittest.TestCase):
         self.assertEqual(de[4]["zanahorias"], (1.0, False))            # una bolsa es una bolsa
         self.assertEqual(de[5]["papel-higienico"], (12.0, False))
         self.assertEqual(de[6]["pechuga-de-pollo"], (1.0, False))      # por kilo, pero no venden 500 g de un formato XXL
+        de = clasifica([fila("lasirena", "Rodaja de salmón", 1, "kg", "Pescado", 21.99, packaging="granel"), fila("ametller", "Nuggets de pollo para Airfryer", 1, "kg", "Carne", 14.5, packaging="granel")])
+        self.assertEqual(de[0]["salmon"], (1.0, True))
+        self.assertEqual(de[1], {})                                    # al peso y sin saber cuánto te llevas: no se puede comparar con un paquete
 
     def test_tabla(self):
         gens = genericos.cargar(B.plain)
