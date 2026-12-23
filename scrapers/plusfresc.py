@@ -29,6 +29,7 @@ FALLBACK = ["/products/" + c for c in ("llet-fresca", "llet-sencera", "llet-semi
                                        "040201", "040202", "040203", "naturals", "gustos-i-fruites", "desnatats-i-0-", "bifidus", "flams", "natilles", "040601")]
 TILE = r"/product-detail/(\w+)"
 MONEY = re.compile(r"(\d+(?:\.\d{3})*,\d{2})\s*€")
+LABEL = re.compile(r"([^€·|]{4,70}?)\s*[·|]?\s*Amb oferta surt a", re.I)   # cómo se llama la oferta: "Emporta't 4 i paga'n 3"
 FIRST = re.compile(r"1[ªa]\s*=\s*(\d+,\d{2})\s*€")
 PPU = re.compile(r"Preu\s+(\w+)\s*:\s*(\d+(?:[.,]\d+)?)\s*€", re.I)
 UNIT = {"quilo": "kg", "kilo": "kg", "litre": "l", "unitat": "ud", "dosi": "ud", "dosis": "ud"}
@@ -79,7 +80,8 @@ def parse(html: str) -> tuple[list[Product], str | None]:
                 promo = f"2ª unidad -{d if abs(d - avg_off) <= 6 else 5 * round(avg_off / 5)}%"
             else:
                 n = re.search(r"\b(\d)\s*x\s*(\d)\b", text)
-                promo = f"{n[1]}x{n[2]}" if n else f"Oferta comprando varias: {str(shown).replace('.', ',')} € cada una"
+                label = LABEL.search(text)
+                promo = f"{n[1]}x{n[2]}" if n else f"Oferta comprando varias: {str(shown).replace('.', ',')} € cada una" + (f" ({label[1].strip()})" if label else "")
         else:
             price = shown
             prev = next((x for x in prices[1:] if x > price), None)

@@ -2,10 +2,15 @@
 
 - Catálogo compacto de todas las cadenas (solo los campos que necesita la web).
 - Ofertas de los folletos vigentes (data/folletos/*.json), con su fecha de fin y el enlace al folleto original.
-- Equivalencias entre productos para "Máximo ahorro":
-    same: el mismo producto en otra cadena (mismo EAN).
+- Condiciones de cada oferta, listas para echar la cuenta (ofertas.py).
+- Equivalencias entre productos, de más a menos segura:
+    same: exactamente el mismo producto en otra cadena (mismo EAN, o misma marca, palabras y formato).
+    fmt:  el mismo producto en otro tamaño.
     alt:  productos parecidos (mismo tipo y formato) de otras marcas, en cualquier cadena.
+  Las marcas propias de cada cadena van en "propias": con ellas y los genéricos, la web busca la marca blanca equivalente.
 - Productos genéricos de la lista ("leche entera", "huevos"): qué productos valen en cada cadena (genericos.py).
+
+Además, web/data/enlaces.json: la página de cada producto en su tienda. Va aparte porque solo se pide al mirar un producto.
 
 Uso: python build_web_data.py [--src data/latest] [--out web/data/catalog.json]
 """
@@ -13,15 +18,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import unicodedata
-from collections import defaultdict
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import genericos
-from brands import detector, norm_brand
+import ofertas
+from brands import KNOWN, detector, norm_brand
 
 STORES = [  # orden en la web; las que no tienen datos aparecen como "próximamente"
     ("mercadona", "Mercadona"), ("condis", "Condis"), ("consum", "Consum"), ("caprabo", "Caprabo"), ("carrefour", "Carrefour"),
@@ -30,7 +37,14 @@ STORES = [  # orden en la web; las que no tienen datos aparecen como "próximame
 ]
 OWN_BRANDS = {"hacendado", "deliplus", "bosque", "verde", "compy", "dia", "seleccion", "bonpreu", "esclat",
               "auchan", "alcampo", "producto", "economico", "collection", "carrefour", "condis", "consum", "milbona", "plusfresc", "lactea", "al", "punto",
-              "eroski", "seleqtia", "bonarea", "ametller", "milsani", "lyttos", "gutbio"}
+              "eroski", "seleqtia", "bonarea", "ametller", "milsani", "lyttos", "gutbio", "alteza"}
+# marcas propias de cada cadena, tal como salen en el nombre. Las de Aldi y Lidl son muchas: se reconocen porque no las vende nadie más
+PROPIAS = {"mercadona": ["hacendado", "deliplus", "bosque verde", "compy", "como tu", "steinburg"], "condis": ["condis"], "plusfresc": ["alteza", "plusfresc"], "ametller": ["ametller origen"],
+           "bonarea": ["bonarea"], "lasirena": ["la sirena"], "consum": ["consum"], "caprabo": ["eroski", "caprabo", "seleqtia"], "bonpreu": ["bonpreu", "esclat"], "carrefour": ["carrefour"], "dia": ["dia"], "alcampo": ["auchan", "alcampo"]}
+SOLO_OFERTAS = {"lidl"}      # no enseña su surtido, solo las ofertas de la semana
+CADUCA = 14                  # días: con precios más antiguos, una cadena deja de salir hasta que se puedan leer otra vez
+# página de inicio de las tiendas que no dan la dirección de cada producto
+TIENDA = {"condis": "https://compraonline.condis.es/", "bonarea": "https://www.bonarea-online.com/"}
 STOP = {"de", "del", "la", "el", "los", "las", "en", "con", "y", "a", "al", "para", "por", "pack", "paquete",
         "botella", "brik", "lata", "bote", "bolsa", "tarrina", "garrafa", "caja", "frasco", "bandeja", "ud", "uds",
         "unidad", "unidades", "g", "kg", "ml", "l", "cl", "x", "en", "cartro", "brick", "brik", "ampolla", "llauna", "paquet", "safata", "unitats", "u", "i", "de", "d", "amb",
@@ -284,8 +298,11 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         if not f.exists() or sid in skip:
             continue
         data = [r for r in json.loads(f.read_text(encoding="utf-8")) if r.get("price")]
-        today = max((r.get("scraped_at") or "")[:10] for r in data) if data else ""
-        prev = previous_prices(src, sid, today)
+        read = max((r.get("scraped_at") or "")[:10] for r in data) if data else ""
+        if read and (date.fromisoformat(day) - date.fromisoformat(read)).days > CADUCA:
+            print(f"::warning::{sid}: sus precios son del {read}. No se publica hasta que se pueda leer otra vez")
+            continue
+        prev = previous_prices(src, sid, read)
         drops = 0
         for r in data:  # bajada de precio respecto al último día guardado: se muestra como oferta
             old = prev.get(str(r["store_product_id"]))
@@ -295,9 +312,22 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         if drops:
             print(f"{sid}: {drops} bajadas de precio respecto al día anterior")
         meta_stores[sid] = {"n": len(data), "updated": max((r.get("scraped_at") or "" for r in data), default="")}
+        if sid in SOLO_OFERTAS:
+            meta_stores[sid].update(n=0, offers=len(data))
         rows += data
     flyers, offers = load_flyers(folletos, day) if folletos else ([], [])
     rows += offers
+    clubs = {}
+    for r in rows:  # el precio es siempre el que paga cualquiera por una unidad; lo demás va en la oferta
+        baja = r.get("promo") == "Ha bajado de precio"
+        old = r["price"]
+        r["price"], r["previous_price"], r["oferta"] = ofertas.preparar(r)
+        if baja:
+            r["oferta"] = {"t": "info", "x": "Ha bajado de precio"}
+        if r["price"] != old and r.get("price_per_unit"):
+            r["price_per_unit"] = round(r["price_per_unit"] * r["price"] / old, 2)
+        if (o := r["oferta"]) and o.get("club") and o["t"] != "info":
+            clubs[r["store"]] = o["club"]
     for f in flyers:
         m = meta_stores.setdefault(f["store"], {"n": 0, "updated": ""})
         m["offers"] = m.get("offers", 0) + f["n"]
@@ -320,6 +350,22 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
 
     packs = [pack(r) for r in rows]
 
+    words_ = [re.findall(r"[a-z0-9]+", plain(r["name"])) for r in rows]
+    label = {}                                             # marca tal como se escribe: "hacendado" -> "Hacendado"
+    for (b, name), _ in Counter((b, r["brand"]) for r, b in zip(rows, brand) if b and r.get("brand")).most_common():
+        label.setdefault(b, name)
+    for i, r in enumerate(rows):                           # la marca propia dentro del nombre: "Leche condis entera"
+        if not brand[i]:
+            brand[i] = next((b for b in PROPIAS.get(r["store"], ()) if f" {b} " in f" {' '.join(words_[i])} "), "")
+    where, known = defaultdict(Counter), {norm_brand(b) for b in KNOWN.split(",")}
+    for r, b in zip(rows, brand):
+        where[b][r["store"]] += 1
+    propias = {sid: set(PROPIAS.get(sid, ())) for sid in meta_stores}
+    for b, c in where.items():                             # en Aldi y Lidl, una marca que no vende nadie más es suya
+        if b and b not in known and len(c) == 1 and (s := next(iter(c))) in ("aldi", "lidl") and c[s] >= 3:
+            propias[s].add(b)
+    own = [b in propias.get(r["store"], ()) for r, b in zip(rows, brand)]
+
     def close(i, j, tol):
         a, b = rows[i].get("size"), rows[j].get("size")
         if a and b and a >= 1.5 and rows[i].get("reference_unit") == "l":
@@ -340,6 +386,18 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
     for i, ks in enumerate(keys):
         for k in ks:
             by_brand[k].append(i)
+
+    # el mismo producto en otro tamaño: misma marca y mismas palabras. Con marca propia, solo dentro de su cadena
+    by_fmt = defaultdict(list)
+    for i, r in enumerate(rows):
+        if brand[i] and r.get("size") and toks[i]:
+            by_fmt[(r["store"] if own[i] else "", brand[i], wine(toks[i] - NEUTRAL)[0], r.get("reference_unit") or "")].append(i)
+    fmt = {}
+    grade = [set(re.findall(r"\d+(?:[.,]\d+)?(?=\s*[º°%])", r["name"])) for r in rows]   # aceite de 0,4º y de 1º, chocolate del 70 % y del 85 %
+    for group in by_fmt.values():
+        for i in group:
+            if other := [j for j in group if j != i and grade[i] == grade[j] and not 0.97 <= rows[i]["size"] / rows[j]["size"] <= 1.03]:
+                fmt[i] = sorted(other, key=lambda j: rows[j]["price"] / rows[j]["size"])[:MAX_ALT]
 
     same, alt = {}, {}
     for i, r in enumerate(rows):
@@ -386,27 +444,34 @@ def build(src: Path, out: Path, folletos: Path | None = None, today: str | None 
         return build(src, out, folletos, today, (*skip, *raras))
     gen, grupos = genericos.para_web(gens, rows)
 
-    def row(r):
+    def row(r, b):
         n = re.fullmatch(r"Pack-(\d+)", r.get("packaging") or "")
         name = r["name"] + (f", pack de {n[1]}" if n and n[1] != "1" and "pack" not in r["name"].lower() else "")
-        return [r["store"], str(r["store_product_id"]), name, r.get("brand") or "", r["price"],
+        return [r["store"], str(r["store_product_id"]), name, re.sub(r"(?<=['’])S\b", "s", r.get("brand") or label.get(b) or b.title()), r["price"],
                 r.get("price_per_unit"), r.get("reference_unit") or "", r.get("size"), r.get("size_unit") or "",
-                r.get("promo") or "", r.get("previous_price"), r.get("image") or "",
+                r["oferta"] or 0, r["previous_price"], r.get("image") or "",
                 castellano(r["name"]) if r["store"] in CATALAN and not r.get("flyer") else ""] + ([r["flyer"], r["until"]] if r.get("flyer") else [])
 
     catalog = {
-        "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores, "flyers": flyers,
+        "meta": {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stores": meta_stores, "flyers": flyers, "clubs": clubs,
                  "demo": bool(json.loads((src / "_demo").read_text()) if (src / "_demo").exists() else False)},
         "stores": [{"id": sid, "name": n, "available": sid in meta_stores} for sid, n in STORES],
-        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "alias", "flyer", "until"],  # alias: nombre en castellano para el buscador; flyer: número en meta.flyers
-        "p": [row(r) for r in rows],
+        "fields": ["store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev", "img", "alias", "flyer", "until"],  # promo: ver ofertas.py; alias: nombre en castellano para el buscador; flyer: número en meta.flyers
+        "p": [row(r, b) for r, b in zip(rows, brand)], "propias": [i for i, x in enumerate(own) if x],
         "gen": gen, "grupos": grupos, "ca": {k: v for k, v in CA_ES.items() if k != v},
-        "same": {str(k): v for k, v in same.items()},
+        "same": {str(k): v for k, v in same.items()}, "fmt": {str(k): v for k, v in fmt.items()},
         "alt": {str(k): v for k, v in alt.items()},
     }
+    links = {}
+    for sid in meta_stores:
+        urls = {str(r["store_product_id"]): r["url"] for r in rows if r["store"] == sid and r.get("url") and not r.get("flyer")}
+        base = os.path.commonprefix(list(urls.values())) if len(urls) > 1 else ""
+        if urls or sid in TIENDA:
+            links[sid] = [base or TIENDA.get(sid, ""), {k: u[len(base):] for k, u in urls.items()}]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(rows)} productos, {len(same)} con el mismo producto en otra cadena, {len(alt)} con alternativas, "
+    (out.parent / "enlaces.json").write_text(json.dumps(links, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(rows)} productos, {len(same)} con el mismo producto en otra cadena, {len(fmt)} en otro tamaño, {sum(own)} de marca propia, {len(alt)} con alternativas, "
           f"{sum(1 for g in gen if g['p'])} de {len(gen)} genéricos con productos -> {out}")
 
 

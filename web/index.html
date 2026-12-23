@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cesta al mínimo</title>
 <meta name="description" content="Compara precios de supermercados y reparte tu lista de la compra para pagar lo mínimo.">
-<meta name="theme-color" content="#16181a">
+<meta name="theme-color" content="#14532d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Cesta al mínimo">
+<meta property="og:title" content="Cesta al mínimo: tu compra, al menor precio">
+<meta property="og:description" content="Escribe tu lista y te decimos en qué súper sale cada cosa más barata.">
+<meta property="og:url" content="https://isaacmoyaa.github.io/cesta-precios/">
+<meta property="og:image" content="https://isaacmoyaa.github.io/cesta-precios/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="band head">
   <a class="brand" href="#lista"><img src="icon.svg" alt="" width="32" height="32"><strong>Cesta al mínimo</strong></a>
   <a class="hb" href="#ofertas" id="t-ofertas">Ofertas</a>
   <details class="menu" id="menu"><summary aria-label="Menú"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
-    <div class="mbox"><a href="#buscar" id="t-buscar">Buscar un producto</a><a href="#armario" id="t-armario">Mi armario</a><button data-open-fb="1" aria-haspopup="dialog">Danos tu opinión</button><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></div>
+    <div class="mbox"><a href="#buscar" id="t-buscar">Buscar y comparar</a><a href="#armario" id="t-armario">Mi armario</a><button id="m-lists" aria-haspopup="dialog">Mis listas</button><a href="#ajustes" id="t-ajustes">Mis preferencias</a><button data-open-fb="1" aria-haspopup="dialog">Danos tu opinión</button><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a></div>
   </details>
 </header>
 <nav class="tabs band" aria-label="Pasos">
@@ -34,11 +39,13 @@
     <p class="sub">Marca los que te pillan bien. Compararemos el precio de tu lista en ellos.</p>
     <div class="stores" id="stores"></div>
     <p class="mute small" id="soon"></p>
+    <div class="prefs" id="sprefs"></div>
     <div class="go"><a class="btn dark" href="#lista" id="go-lista">Siguiente: hacer mi lista</a></div>
   </section>
 
   <section id="v-lista" hidden>
-    <h1 id="lh">¿Qué necesitas comprar?</h1>
+    <p class="news" id="due" hidden></p>
+    <div class="lhead"><h1 id="lh">¿Qué necesitas comprar?</h1><button class="btn" id="lsbtn" aria-haspopup="dialog" hidden>Mis listas</button></div>
     <form class="add" id="addform">
       <textarea id="add" rows="1" maxlength="4000" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Añadir productos a la lista" placeholder="Ej.: leche, huevos"></textarea>
       <button class="btn dark" type="submit">Añadir</button>
@@ -69,23 +76,31 @@
   <section id="v-ofertas" hidden>
     <div class="top"><div><h1>Ofertas del día</h1><p class="sub">Promociones y bajadas de precio en tus súpers. <span id="offn"></span></p></div></div>
     <div class="seg pills" id="ofs" role="group" aria-label="Filtrar por supermercado"></div>
-    <input type="search" id="oq" placeholder="Filtrar ofertas: café, detergente, yogur…" autocomplete="off" style="margin-top:12px">
+    <div class="ofbar"><input type="search" id="oq" placeholder="Buscar: café, detergente, yogur…" autocomplete="off" aria-label="Buscar en las ofertas"><select id="ofk" aria-label="Tipo de oferta"></select><select id="ofc" aria-label="Sección"></select></div>
+    <label class="chk"><input type="checkbox" id="ofm"> <span>Solo lo que hay en mi lista y en mi armario</span></label>
     <div class="flyers" id="flyers"></div>
     <div class="shelf" id="offers" style="margin-top:16px"></div>
   </section>
 
   <section id="v-buscar" hidden>
-    <h1>Buscar productos</h1>
+    <h1>Buscar y comparar</h1>
     <label class="l" for="q">Producto o marca</label>
     <input type="search" id="q" placeholder="Ej.: leche semidesnatada hacendado" autocomplete="off" enterkeyhint="search">
     <label class="chk"><input type="checkbox" id="allstores"> <span>Buscar también en súpers que no he elegido</span></label>
     <ul class="results" id="results"></ul>
   </section>
+
+  <section id="v-ajustes" hidden>
+    <h1>Mis preferencias</h1>
+    <p class="sub">Con esto decidimos qué recomendarte. Se guarda solo en este dispositivo.</p>
+    <div class="prefs" id="prefs"></div>
+    <div class="row"><a class="btn dark" href="#comprar">Ver dónde comprar</a><a class="btn" href="#supers">Cambiar mis súpers</a></div>
+  </section>
 </main>
 <footer class="band note foot">
   <p id="status"></p>
   <p>Precios de las tiendas online de cada cadena; en tienda física pueden variar. Las ofertas de folleto se leen del folleto público de cada cadena, con sus fechas, y pueden no valer en todas las tiendas. Sin relación con los supermercados: las marcas y fotos pertenecen a sus dueños.</p>
-  <p><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <button class="linkbtn" data-open-fb="1">Danos tu opinión</button></p>
+  <p><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a><span class="fbl"> · <button class="linkbtn" data-open-fb="1">Danos tu opinión</button></span></p>
 </footer>
 <dialog id="fb" aria-labelledby="fb-t">
   <form method="dialog" id="fbform">
@@ -102,9 +117,29 @@
     <div class="row"><button class="btn dark" id="fbsend" value="send">Enviar</button><button class="btn" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
+<dialog id="lists" aria-labelledby="ls-t">
+  <form id="lsform">
+    <h2 id="ls-t">Mis listas</h2>
+    <div id="lsrows" role="radiogroup" aria-labelledby="ls-t"></div>
+    <button type="button" class="btn" id="lsnew">+ Lista nueva</button>
+    <div class="lsedit">
+      <label class="l" for="lsname">Nombre de la lista abierta</label>
+      <input type="text" id="lsname" maxlength="40" autocomplete="off" enterkeyhint="done">
+      <label class="l" for="lsevery">¿La repites?</label>
+      <select id="lsevery"></select>
+      <p class="mute small">Si se repite, te lo recordamos al abrir la web, con todo sin marcar.</p>
+      <div class="row"><button type="button" class="btn" id="lsdup">Duplicar</button><button type="button" class="btn" id="lsdel">Borrar</button></div>
+    </div>
+    <div class="row end"><button type="button" class="btn dark" id="lsok">Listo</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="config.js?v=10"></script>
-<script src="motor.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="motor.js?v=11"></script>
+<script src="base.js?v=11"></script>
+<script src="catalogo.js?v=11"></script>
+<script src="lista.js?v=11"></script>
+<script src="comprar.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

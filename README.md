@@ -29,7 +29,24 @@ El 23 de diciembre de 2026 la primera lectura real de tres cadenas confundió el
 
 - `run.py` descarta los precios «de antes» que en realidad son el precio por kilo o litro (`clean_previous`).
 - `build_web_data.py` compara cada cadena con las demás: si el precio por kilo, litro o unidad de sus productos genéricos sale a menos de la mitad o a más del doble, esa cadena **no se publica** hasta revisarla y queda un aviso en la ejecución de GitHub (`cadenas_raras` en `genericos.py`).
-- El «Precio Club» de Ametller Origen, solo para socios, se enseña, pero en las cuentas entra el precio normal.
+- Una cadena con precios de hace más de 14 días deja de publicarse hasta que se pueda leer otra vez (`CADUCA`). Con precios de hace 2 días o más, la web avisa y no cuenta sus ofertas: pueden haber terminado.
+
+## Ofertas
+
+`ofertas.py` convierte lo que escribe cada cadena («2ªu 50%», «Llévate 3 y paga 2», «2x6,50€») en condiciones: tipo, unidades que hay que llevarse, descuento o precio, y si hace falta una tarjeta o app. La web nunca interpreta textos: recibe las condiciones y `calc` (`web/motor.js`) echa la cuenta.
+
+| Tipo | Ejemplo | Cómo se cuenta |
+|---|---|---|
+| `nxm` | 3x2, 2x1, «Llévate 3 y paga 2» | Pagas `m` de cada `n`; las que sobran, a precio normal |
+| `seg` | 2ª unidad −70 % | Una de cada dos, con descuento |
+| `lote` | 2x6,50 €, «Dto 1,39 € comprando 2» | `n` unidades por `p` euros |
+| `cada` | «A partir de 3, 0,89 € cada una» | A ese precio si llegas a `n` |
+| `pct` | −20 % (solo folletos) | Sobre el precio de antes |
+| `info` | «acumulas 1 € en la tarjeta» | Se enseña, no se cuenta |
+
+- El precio de un producto es siempre el que paga cualquiera por una unidad. Lo que es solo para socios (Lidl Plus, Club Ametller Origen) va como oferta con `club`, y solo se cuenta si el usuario dice que tiene esa tarjeta.
+- Una oferta solo se aplica si la lista ya llega a las unidades que pide. Si falta poco, se avisa, pero nunca se añade nada.
+- Si una cadena estrena una forma de escribir sus ofertas, se añade en `ofertas.py` con un caso en `tests/test_ofertas.py`. Esa prueba también avisa si aparecen muchos textos que no se entienden.
 
 ## Folletos de ofertas
 
@@ -59,13 +76,26 @@ Cada folleto es un archivo en `data/folletos/<cadena>-<fecha de inicio>.json`:
 
 Está en `web/` (HTML, CSS y JavaScript sin dependencias, instalable en el móvil como app). Cada ejecución diaria genera `web/data/catalog.json` y la publica en GitHub Pages: `https://<tu-usuario>.github.io/<repositorio>/`.
 
+| Archivo | Qué hay |
+|---|---|
+| `motor.js` | Las cuentas, sin nada de pantalla: entender lo escrito, ofertas, lo más barato de cada súper y el reparto |
+| `base.js` | Lo que se guarda en el móvil, fechas, productos y cómo se enseña cada cosa |
+| `catalogo.js` | Súpers, Buscar y comparar, Ofertas y Mi armario |
+| `lista.js` | Mi lista, las secciones y las listas guardadas |
+| `comprar.js` | Dónde comprar y las preferencias |
+| `app.js` | Arranque, cambio de pantalla y lo que pasa al tocar |
+
 Son tres pasos, siempre a la vista:
 
 1. **Súpers**: el usuario elige en qué cadenas compra; todo lo demás se limita a ellas.
 2. **Mi lista**: se escribe lo que hace falta sin marcas («leche entera, 6 huevos, 2 kg de patatas», también en catalán, pegado de otra app o dictado). Cada producto es una tarjeta con su precio en cada súper, del más barato al más caro, cuánto más cuesta en los demás (en rojo) y cuánto se ahorra (en amarillo). «Ver productos» enseña cuál es en cada súper, con su foto, y permite cambiarlo.
-3. **Dónde comprar**: cuánto se ahorra en total, las maneras de hacer la compra (todo en un súper o repartida en 2 o 3) y qué coger en cada uno, con lo que costaría en el otro.
+3. **Dónde comprar**: cuánto se ahorra en total y por qué, las maneras de hacer la compra (todo en un súper o repartida) y qué coger en cada uno, con lo que costaría en el otro. En «Cómo hemos hecho la cuenta» están las fechas, las ofertas contadas y sin contar y las cantidades que no son exactas.
 
-En **Ofertas** están las promociones y bajadas de precio; en el menú, **Buscar** (precios por marca, con *Comparar*), **Mi armario** (los productos de siempre; con *Máximo ahorro* se comparan con los de cualquier marca) y la opinión.
+En **Ofertas** están las promociones y bajadas de precio, con filtros por súper, tipo, sección y «solo lo de mi lista». En el menú: **Buscar y comparar**, **Mi armario** (los productos de siempre; con *Máximo ahorro* se comparan con los de cualquier marca), **Mis listas** (varias, con nombre, que se pueden duplicar y repetir cada semana) y **Mis preferencias**.
+
+**Preferencias** (`PRI` y `prefs` en `comprar.js`): cuántos súpers como mucho, cuánto tiene que ahorrar cada súper de más (0,01 €, 3 € u 8 €), el súper de siempre (el ahorro se cuenta frente a él) y las tarjetas de socio.
+
+**Comparar** enseña cuatro grados y nunca los mezcla: el mismo producto, el mismo en otro tamaño, la marca blanca equivalente (mismo genérico, de la marca del súper) y los parecidos.
 
 El ahorro de un producto solo cuenta los súpers donde te llevas una cantidad parecida (hasta un 35 % más). Si todos los demás traen más, se compara el precio por kilo o litro (`saving` en `motor.js`).
 
@@ -76,9 +106,10 @@ El ahorro de un producto solo cuenta los súpers donde te llevas una cantidad pa
 - **Si la web elige un producto equivocado**, se añade una palabra a la columna «excluye» de su fila y un caso en `tests/test_genericos.py`.
 - Lo que no está en la tabla se busca por texto en todos los nombres («queso azul», «champú anticaspa»).
 - Dentro de un súper, llevarse más cantidad por casi el mismo precio cuenta a favor; entre súpers se compara lo que se paga de verdad.
-- Primero se intenta comprar todo; después, el menor precio. Ir a un súper más solo se recomienda si ahorra más de 1 €.
+- Primero se intenta comprar todo; después, el menor precio. `plan` prueba todas las combinaciones de súpers, así que no hay ninguna más barata; una prueba lo compara con hacerlo a mano.
+- `leche-entera@pascual` es el genérico de una sola marca: solo se comparan los súpers que la tienen.
 
-Las equivalencias las calcula `build_web_data.py`: mismo EAN, o misma marca + mismas palabras + mismo formato = mismo producto; nombre parecido + formato parecido = alternativa. Las marcas se reconocen con `brands.py`.
+Las equivalencias las calcula `build_web_data.py`: mismo EAN, o misma marca + mismas palabras + mismo formato = mismo producto; sin el formato = otro tamaño; nombre parecido + formato parecido = alternativa. Las marcas se reconocen con `brands.py` y las propias de cada cadena están en `PROPIAS`.
 
 Probar en local sin datos reales:
 
@@ -92,7 +123,7 @@ python -m http.server --directory web   # abre http://localhost:8000
 Todo se configura en `web/config.js`:
 
 - `goatcounter`: código de tu cuenta gratuita de [GoatCounter](https://www.goatcounter.com/) (estadísticas sin cookies). Registra páginas vistas y eventos: súpers elegidos, búsquedas, productos guardados, listas calculadas, tramo de ahorro mostrado, uso de Máximo ahorro, valoraciones y si se abre como app instalada.
-- `feedbackEndpoint`: dirección de un formulario que acepte JSON (por ejemplo [Formspree](https://formspree.io/)). Si está vacío, el botón *Opinar* abre el correo con el mensaje preparado.
+- `feedbackEndpoint`: dirección de un formulario que acepte JSON (por ejemplo [Formspree](https://formspree.io/)). Si está vacío, el botón de opinión abre el correo de `owner.email`. Si tampoco hay correo, el botón no se enseña: nadie recibiría el mensaje.
 - `owner`: tus datos (nombre, NIF, dirección y correo), que aparecen en `privacidad.html` y `aviso-legal.html`. Mientras falten, esas páginas lo marcan en rojo.
 
 ## En tu ordenador
@@ -103,6 +134,8 @@ python run.py mercadona --details   # o: python run.py  (todas)
 python build_db.py                  # crea data/cesta.db (SQLite)
 python -m unittest discover -s tests
 node --test tests/motor.test.js     # el motor de la lista
+python -m unittest tests.test_web   # la web en un navegador (después de build_web_data.py)
+npx prettier --write web/*.js       # formato del código
 ```
 
 ## Datos que genera
@@ -143,10 +176,10 @@ WHERE a.day = date('now','-7 day') AND b.day = date('now') AND b.price > a.price
 
 ## Próximos pasos
 
-1. Revisar el registro de la primera ejecución de las cadenas nuevas.
-2. Lectura automática de los folletos cada semana. El de Bonpreu-Esclat lleva el texto en la página (se puede leer sin IA); los de Consum y Caprabo hay que leerlos mirando la página.
-3. Preferencias de marca en la lista genérica («leche entera, pero de Hacendado»).
-4. Revisar con los datos de las cadenas nuevas que cada genérico elige el producto correcto (`genericos.py`).
+1. Lectura automática de los folletos cada semana. El de Bonpreu-Esclat lleva el texto en la página (se puede leer sin IA); los de Consum y Caprabo hay que leerlos mirando la página.
+2. Pantalla de inicio, ficha de producto con la evolución del precio y marcas preferidas para toda la lista.
+3. Base de datos y cuentas (Supabase), cuando haga falta sincronizar listas, mandar avisos o corregir datos sin tocar el código. El repositorio crece unos 2 MB al día con los precios: conviene moverlos antes de llegar a 1 GB.
+4. Asistente con IA sobre el mismo motor: la IA entiende y explica; los precios y totales los calcula siempre `motor.js`.
 
 ## Uso responsable
 

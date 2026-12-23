@@ -10,6 +10,8 @@ on:
       - "build_web_data.py"
       - "brands.py"
       - "genericos.py"
+      - "ofertas.py"
+      - "tests/**"
       - "data/folletos/**"
       - ".github/workflows/web.yml"
   workflow_dispatch:
@@ -33,6 +35,10 @@ jobs:
           python-version: "3.12"
       - run: node --test tests/motor.test.js
       - run: python build_web_data.py
+      - name: Prueba de la web en un navegador (si falla, no se publica)
+        run: |
+          pip install -q "playwright>=1.48"
+          python -m unittest tests.test_ofertas tests.test_genericos tests.test_web -v
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web

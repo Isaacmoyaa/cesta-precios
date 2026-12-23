@@ -301,6 +301,33 @@ class WebData(unittest.TestCase):
         self.assertEqual({i[:7] for i in same["6"]}, {"f-leche"})    # semi = semidesnatada
         self.assertNotIn("7", same)
 
+    def test_ofertas_listas_para_la_cuenta(self):
+        f = [i for i in ("store", "id", "name", "brand", "price", "ppu", "ref", "size", "unit", "promo", "prev")]
+        rows = [self.p("lidl", "1", "Fresón", 3.99, 0.5, "kg", previous_price=5.75, promo="Con la app Lidl Plus (gratis)", price_per_unit=7.98),
+                self.p("condis", "2", "Atún calvo 3 latas", 3.0, 0.2, "kg", promo="2ªu 50%"), self.p("condis", "3", "Aceite condis 1 l", 3.5, 1.0, promo="No incluido en Prime")]
+        c = self.build("2026-12-22", rows)
+        p = {r[1]: dict(zip(f, r)) for r in c["p"]}
+        self.assertEqual((p["1"]["price"], p["1"]["prev"], p["1"]["ppu"]), (5.75, None, 11.5))      # lo que paga quien no tiene la app
+        self.assertEqual(p["1"]["promo"], {"t": "cada", "n": 1, "p": 3.99, "club": "Lidl Plus"})
+        self.assertEqual((p["2"]["promo"], p["3"]["promo"]), ({"t": "seg", "d": 0.5}, 0))
+        self.assertEqual(c["meta"]["clubs"], {"lidl": "Lidl Plus"})
+        self.assertEqual((c["meta"]["stores"]["lidl"]["n"], c["meta"]["stores"]["lidl"]["offers"]), (0, 1))   # no es su surtido
+
+    def test_precios_antiguos_no_se_publican(self):
+        rows = [self.p("condis", "1", "Leche condis entera 1 l", 1.0, 1.0, scraped_at="2026-12-01T04:00:00+00:00"), self.p("aldi", "2", "Leche entera", 1.0, 1.0, brand="Milsani", scraped_at="2026-12-20T04:00:00+00:00")]
+        c = self.build("2026-12-22", rows)
+        self.assertEqual({r[0] for r in c["p"]}, {"aldi"})
+        self.assertFalse(next(s for s in c["stores"] if s["id"] == "condis")["available"])
+
+    def test_otro_tamano_y_marca_propia(self):
+        rows = [self.p("mercadona", "1", "Aceite de oliva 0,4º Hacendado", 3.5, 1.0, brand="Hacendado"), self.p("mercadona", "2", "Aceite de oliva 0,4º Hacendado", 16.25, 5.0, brand="Hacendado"),
+                self.p("mercadona", "3", "Aceite de oliva 1º Hacendado", 3.7, 5.0, brand="Hacendado"), self.p("condis", "4", "Leche condis entera 1 l", 1.0, 1.0), self.p("condis", "5", "Leche pascual entera 1 l", 1.4, 1.0)]
+        c = self.build("2026-12-22", rows)
+        i = {r[1]: k for k, r in enumerate(c["p"])}
+        self.assertEqual({k: v for k, v in c["fmt"].items()}, {str(i["1"]): [i["2"]], str(i["2"]): [i["1"]]})   # el de 1º no es el mismo aceite
+        self.assertEqual(set(c["propias"]), {i["1"], i["2"], i["3"], i["4"]})
+        self.assertEqual({c["p"][i[k]][3] for k in ("4", "5")}, {"Condis", "Pascual"})                          # la marca, aunque la cadena no la dé aparte
+
     def test_wines_and_boxes(self):
         rows = [self.p("condis", "1", "Vino rioja viña pomal crianza 75 cl", 9.45, 0.75),
                 self.p("caprabo", "2", "Vino tinto crianza DO Rioja Viña Pomal", 9.45, 0.75, brand="Viña Pomal"),
