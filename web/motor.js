@@ -104,7 +104,14 @@ const Motor = (() => {
       i = 1;
     }
     if (n != null && ws[i] === 'x') i++;
-    if (!u && UNI[ws[i]] && (n != null || /^(de|d|y|i)$/.test(ws[i + 1] || '') || /^(docena|dotzena)$/.test(ws[i]))) {
+    if (
+      !u &&
+      UNI[ws[i]] &&
+      (n != null ||
+        /^(de|d)$/.test(ws[i + 1] || '') ||
+        (/^[yi]$/.test(ws[i + 1] || '') && /^(medio|media|mig|mitja)$/.test(ws[i + 2] || '')) ||
+        /^(docena|dotzena)$/.test(ws[i]))
+    ) {
       [u, f] = UNI[ws[i]];
       n ??= 1;
       i++;
@@ -225,6 +232,8 @@ const Motor = (() => {
   function one(ws, raw) {
     let h = loose(ws);
     if (h) return {sure: true, it: item(h, null, ws, raw)};
+    if (/s$/.test(ws[0]) && (UNI[ws[0]] || PACK.has(ws[0])) && /^(de|d)$/.test(ws[1]) && (h = loose(ws.slice(2))))
+      return {sure: true, it: item(h, null, ws.slice(2), raw)}; // "rollos de papel": sin decir cuántos
     const q = quantity(ws);
     if (q.n != null) {
       const a = ws.slice(q.from),
@@ -289,14 +298,40 @@ const Motor = (() => {
     ['🧀', 'quesos formatges'],
   ])
     for (const n of names.split(' ')) WIDE[n] = e;
+  /* lo que se dice al dictar o al escribir una nota, y no es un producto: "Hola, necesito…", "Quiero comprar…", "Se ha acabado…" */
+  const phrases = t =>
+    t
+      .split('|')
+      .map(x => x.split(' '))
+      .sort((a, b) => b.length - a.length);
+  const TALK = phrases(
+    'hola|buenas|buenas tardes|buenos dias|bon dia|oye|vale|por favor|porfa|gracias|tambien|ademas|tambe|pues|y|i|' +
+      'necesito|necesitamos|necesitaria|necessito|necessitem|quiero|queremos|quisiera|vull|volem|hay que|cal|tengo que|tenemos que|he de|hemos de|haig de|' +
+      'hace falta|hacen falta|me hace falta|me hacen falta|nos hace falta|nos hacen falta|fa falta|em fa falta|ens fa falta|falta|faltan|me falta|me faltan|nos falta|nos faltan|' +
+      'se ha acabado|se han acabado|no queda|no quedan|comprar|compra|compramos|comprame|apunta|apuntame|anade|anademe|anadir|pon|ponme|trae|traer|traeme|coge|coger|un poco de|algo de|una mica de'
+  );
+  const THANKS = phrases('por favor|porfa|gracias|muchas gracias|si us plau|gracies|merci');
+  const has = (ws, p, at) => p.every((w, i) => ws[at + i] === w);
+  function quiet(ws) {
+    for (let p; (p = TALK.find(p => has(ws, p, 0)));) ws = ws.slice(p.length);
+    for (let p; (p = THANKS.find(p => ws.length >= p.length && has(ws, p, ws.length - p.length)));) ws = ws.slice(0, -p.length);
+    return ws;
+  }
+  /* "Frutería: manzanas" es un título; "leche: 2", una cantidad; "pan: integral", un producto */
+  function title(raw) {
+    const m = raw.match(/^([^:]{2,40}):\s*(.*)$/);
+    if (!m) return raw;
+    if (!m[2]) return '';
+    return /^\d+(?:[.,]\d+)?\s*[a-z]*\.?$/i.test(m[2]) || one(quiet(split(m[1])), m[1]).sure ? m[1] + ' ' + m[2] : m[2];
+  }
   /** Texto de una o varias cosas -> [{k: 'g:leche-entera' | 't:coca cola', n: veces la cantidad normal, unknown} | {wide: '🍎', name}] */
   function parse(text) {
     const out = [];
     for (let raw of String(text ?? '')
       .replace(/(\d),(\d)/g, '$1.$2')
-      .split(/[\n\r;,•·\t]+|\s[-–—]\s/)) {
-      raw = raw.replace(/^\s*(?:\d{1,2}[.)]\s+|[-–—*✓☐□]\s*)/, ''); // "1. Leche", "- Leche"
-      const ws = split(raw),
+      .split(/[\n\r;,•·\t]+|\s[-–—]\s|(?<=[a-zà-ü]{3})\.\s+/i)) {
+      raw = title(raw.replace(/^\s*(?:\d{1,2}[.)]\s+|[-–—*✓☐□]\s*)/, '').trim()); // "1. Leche", "- Leche"
+      const ws = quiet(split(raw)),
         uw = useful(ws);
       if (!uw.length) continue;
       if (uw.length === 1 && WIDE[uw[0]]) {
@@ -313,9 +348,12 @@ const Motor = (() => {
         out.push(...many);
         continue;
       }
-      const parts = raw.split(/\s+(?:y|i|e)\s+/).filter(x => useful(split(x)).length);
-      if (parts.length > 1) {
-        const bs = parts.map(x => one(split(x), x));
+      const parts = [[]];
+      for (const w of ws) /^[yie]$/.test(w) ? parts.push([]) : parts[parts.length - 1].push(w);
+      const bits = parts.filter(x => useful(x).length);
+      if (bits.length > 1) {
+        const wide = x => (useful(x).length === 1 ? WIDE[useful(x)[0]] : ''),
+          bs = bits.map(x => (wide(x) ? {sure: true, it: {wide: wide(x), name: useful(x)[0]}} : one(x, raw)));
         if (bs.some(b => b.sure)) {
           out.push(...bs.map(b => b.it));
           continue;

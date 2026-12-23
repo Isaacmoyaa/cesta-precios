@@ -86,6 +86,25 @@ test('separa listas escritas, pegadas, dictadas y en catalán', () => {
   assert.deepEqual(read(''), []);
   assert.deepEqual(read(' , ; \n'), []);
 });
+test('entiende una frase, no solo una lista', () => {
+  const r = ['g:leche-entera 1 L', 'g:huevos 12 huevos'];
+  for (const t of [
+    'Hola, necesito leche y huevos, por favor',
+    'Quiero comprar leche y huevos.',
+    'Me hace falta leche. También huevos',
+    'Se ha acabado la leche y faltan huevos',
+    'Lista: leche, huevos',
+    'Para casa:\nleche\nhuevos\ngracias',
+    'Necessito llet i ous, si us plau',
+  ])
+    assert.deepEqual(read(t), r, t);
+  assert.deepEqual(read('Quiero comprar 2 kg de patatas y media docena de huevos'), ['g:patatas 2 kg', 'g:huevos 6 huevos']);
+  assert.deepEqual(read('huevos: 6'), ['g:huevos 6 huevos']);
+  assert.deepEqual(read('litros de leche'), ['g:leche-entera 1 L']);
+  assert.deepEqual(read('pan: de molde'), ['g:pan-de-molde 1 paquete']);
+  assert.deepEqual(read('fruta y refrescos'), ['🍎', '🥤']);
+  assert.deepEqual(read('gracias'), []);
+});
 test('una marca o algo raro se busca tal cual', () => {
   assert.deepEqual(read('coca cola'), ['t:coca cola 2 L']);
   assert.deepEqual(

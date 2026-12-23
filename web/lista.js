@@ -345,7 +345,7 @@ function addText(text, extra) {
     bad.length
       ? `No encontramos «${nameOf(bad[0].k)}», pero queda apuntado`
       : wide
-        ? `Elige en «${C.grupos[pickG]?.replace(/^\S+ /, '')}» lo que necesitas`
+        ? `Elige en ${join([...new Set(r.filter(x => x.wide).map(x => x.wide))].map(e => `«${C.grupos.find(n => n.startsWith(e))?.replace(/^\S+ /, '')}»`))} lo que necesitas`
         : its.length === 1
           ? `${nameOf(its[0].k)}: ${amountOf(entry([its[0].k, st.list[its[0].k]], []))}`
           : `${its.length} productos añadidos`
