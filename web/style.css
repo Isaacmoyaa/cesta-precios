@@ -288,7 +288,7 @@ body[data-v=lista] .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))
 .toast button{border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;padding:4px 6px}
 body[data-v=lista] .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 dialog{border:1px solid var(--line);border-radius:16px;max-height:calc(100dvh - 28px);overflow:auto;background:var(--card);color:var(--ink);padding:20px;width:min(460px,calc(100vw - 28px))}
-dialog::backdrop{background:#0007}dialog h2{margin-top:0}
+dialog::backdrop{background:#0007}dialog h2{margin-top:0}dialog a{color:var(--ink);overflow-wrap:anywhere}
 dialog textarea,dialog input[type=email]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .stars{display:flex;gap:8px;margin-top:6px}
 .stars label{flex:1}.stars input{position:absolute;opacity:0}

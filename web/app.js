@@ -364,6 +364,15 @@ if (!canWrite)
   document.querySelectorAll('[data-open-fb],.fbl').forEach(e => {
     e.hidden = true;
   });
+/* sin servidor, la opinión sale del correo de cada persona: no hace falta pedirle su dirección */
+const byMail = canWrite && !CFG.feedbackEndpoint;
+if (byMail) {
+  const m = esc(CFG.owner.email);
+  $('fbm').hidden = true;
+  $('fbsend').textContent = 'Abrir mi correo';
+  $('fbhow').innerHTML =
+    `Se abre tu correo con el mensaje ya escrito y solo tienes que enviarlo. ¿No se abre? Escríbenos a <a href="mailto:${m}">${m}</a>.`;
+}
 function openFeedback() {
   const d = $('fb');
   if (d.showModal) d.showModal();
@@ -381,6 +390,11 @@ $('fbform').addEventListener('submit', e => {
     return;
   }
   if (r) track('opinion/' + r + '-estrellas', 'Valoración');
+  if (byMail) {
+    location.href = `mailto:${CFG.owner.email}?subject=${encodeURIComponent('Opinión sobre Cesta al mínimo' + (r ? ` (${r} de 5)` : ''))}&body=${encodeURIComponent(text)}`;
+    toast('Falta un paso: envía el mensaje desde tu correo');
+    return; // lo escrito se queda en el cuadro, por si el correo no se abre
+  }
   const body = {
     valoracion: r,
     mensaje: text,
@@ -389,16 +403,13 @@ $('fbform').addEventListener('submit', e => {
     productos_lista: Object.keys(st.list).length,
     fecha: new Date().toISOString(),
   };
-  if (CFG.feedbackEndpoint) {
-    fetch(CFG.feedbackEndpoint, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify(body),
-    })
-      .then(x => toast(x.ok ? '¡Gracias por tu opinión!' : 'No se ha podido enviar. Inténtalo más tarde.'))
-      .catch(() => toast('No se ha podido enviar. Inténtalo más tarde.'));
-  } else
-    location.href = `mailto:${encodeURIComponent(CFG.owner.email)}?subject=${encodeURIComponent('Opinión sobre Cesta al mínimo (' + (r || '-') + '/5)')}&body=${encodeURIComponent(text)}`;
+  fetch(CFG.feedbackEndpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify(body),
+  })
+    .then(x => toast(x.ok ? '¡Gracias por tu opinión!' : 'No se ha podido enviar. Inténtalo más tarde.'))
+    .catch(() => toast('No se ha podido enviar. Inténtalo más tarde.'));
   $('fbtext').value = '';
   e.target.reset();
 });

@@ -140,6 +140,21 @@ class Web(unittest.TestCase):
         self.assertTrue(pg.is_visible(".cmp"))
         self.assertEqual(self.fallos, [])
 
+    def test_opinion(self):
+        pg = self.con_lista()
+        correo = pg.evaluate("window.CESTA_CONFIG.feedbackEndpoint ? '' : window.CESTA_CONFIG.owner.email")
+        if not correo:
+            self.skipTest("las opiniones no van por correo")
+        pg.click("footer [data-open-fb]")
+        self.assertIn(correo, pg.inner_text("#fb"))                       # si el correo no se abre, se ve adónde escribir
+        self.assertFalse(pg.is_visible("#fbmail"))
+        pg.fill("#fbtext", "Me gusta")
+        pg.click("#fbsend")
+        self.assertIn("envía el mensaje", pg.inner_text("#toast"))
+        pg.click("footer [data-open-fb]")
+        self.assertEqual(pg.input_value("#fbtext"), "Me gusta")           # lo escrito no se pierde
+        self.assertEqual(self.fallos, [])
+
     def test_cabe_en_un_movil_estrecho(self):
         pg = self.con_lista(320)
         for v in ("supers", "lista", "comprar", "ofertas", "buscar", "armario", "ajustes"):

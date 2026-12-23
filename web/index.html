@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://isaacmoyaa.github.io/cesta-precios/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header class="band head">
@@ -110,10 +110,12 @@
       <label><input type="radio" name="r" value="1"><span>1</span></label><label><input type="radio" name="r" value="2"><span>2</span></label><label><input type="radio" name="r" value="3"><span>3</span></label><label><input type="radio" name="r" value="4"><span>4</span></label><label><input type="radio" name="r" value="5"><span>5</span></label>
     </div>
     <label class="l" for="fbtext">¿Qué mejorarías o qué echas de menos?</label>
-    <textarea id="fbtext" rows="4" maxlength="2000" placeholder="Por ejemplo: me gustaría que estuviera Lidl"></textarea>
-    <label class="l" for="fbmail">Tu correo, si quieres que te respondamos (opcional)</label>
-    <input type="email" id="fbmail" autocomplete="email" placeholder="tu@correo.com">
-    <p class="mute small">Lo usaremos solo para responderte. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    <textarea id="fbtext" rows="4" maxlength="2000" placeholder="Por ejemplo: me gustaría que estuviera Dia"></textarea>
+    <div id="fbm">
+      <label class="l" for="fbmail">Tu correo, si quieres que te respondamos (opcional)</label>
+      <input type="email" id="fbmail" autocomplete="email" placeholder="tu@correo.com">
+    </div>
+    <p class="mute small"><span id="fbhow">Lo usaremos solo para responderte.</span> Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
     <div class="row"><button class="btn dark" id="fbsend" value="send">Enviar</button><button class="btn" value="cancel" formnovalidate>Cancelar</button></div>
   </form>
 </dialog>
@@ -134,12 +136,12 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="config.js?v=14"></script>
-<script src="motor.js?v=14"></script>
-<script src="base.js?v=14"></script>
-<script src="catalogo.js?v=14"></script>
-<script src="lista.js?v=14"></script>
-<script src="comprar.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="config.js?v=15"></script>
+<script src="motor.js?v=15"></script>
+<script src="base.js?v=15"></script>
+<script src="catalogo.js?v=15"></script>
+<script src="lista.js?v=15"></script>
+<script src="comprar.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

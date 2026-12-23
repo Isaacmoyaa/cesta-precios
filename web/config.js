@@ -17,6 +17,6 @@ window.CESTA_CONFIG = {
     name: "",      // nombre y apellidos, o razón social
     nif: "",       // NIF / DNI
     address: "",   // dirección postal
-    email: "",     // correo de contacto
+    email: "estalviinteligent@gmail.com",   // correo de contacto; también recibe las opiniones
   },
 };
