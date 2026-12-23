@@ -123,6 +123,11 @@ class Web(unittest.TestCase):
         pg.reload()
         pg.wait_for_function("document.querySelector('#load').hidden")
         self.assertIn("Mis listas (2)", pg.inner_text("#lsbtn"))
+        pg.click("#t-ofertas")
+        pg.click("#menu summary")
+        pg.click("#m-lists")
+        pg.click("#lsok")
+        self.assertTrue(pg.is_visible("#v-lista"))                        # «Listo» lleva a la lista
         self.assertEqual(self.fallos, [])
 
     def test_buscar_mira_todos_los_supers(self):

@@ -258,7 +258,7 @@ const PRESS = {
     dropList(st.cur);
   },
   lsok: () => {
-    $('lists').close();
+    closeLists();
     return false;
   },
 };
@@ -268,6 +268,11 @@ function openLists() {
   const d = $('lists');
   if (d.showModal) d.showModal();
   else d.setAttribute('open', '');
+}
+/* "Listo": se ve la lista elegida, también si la ventana se abrió desde otra pantalla */
+function closeLists() {
+  $('lists').close();
+  if (!seen('lista') && !seen('comprar')) location.hash = 'lista';
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('#menu')) $('menu').open = false;
@@ -350,7 +355,7 @@ $('q').addEventListener(
 $('lsform').addEventListener('submit', e => {
   e.preventDefault();
   document.activeElement?.blur();
-  $('lists').close();
+  closeLists();
 });
 
 /* ---------- opinión: solo si hay dónde recibirla (config.js) ---------- */
