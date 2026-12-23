@@ -60,7 +60,7 @@ body:not([data-v=lista]) #news{display:none}.news .linkbtn{color:inherit;font-we
 /* ---------- 1. súpers ---------- */
 .sb{display:inline-flex;align-items:center;gap:4px;background:var(--c);color:var(--t);font-size:13px;font-weight:800;letter-spacing:.01em;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.5;vertical-align:middle}
 .sb img{height:16px;width:auto;display:block}
-.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,calc(50% - 5px)),1fr));gap:10px}
 @media(min-width:700px){.stores{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
 @media(max-width:359px){.st{padding:10px 7px;gap:8px}.st strong{font-size:14px}.st input{width:20px;height:20px}}
 .st{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:66px}
