@@ -17,7 +17,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp098438d6ff2143bbbc062bd01b219bd5.png",
 "url": "https://www.lidl.es/p/uva-blanca-sin-semillas/p11030020",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -37,27 +37,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpae46eb723ace4937a3cfd0b60a47837d.png",
 "url": "https://www.lidl.es/p/uvas-sin-semillas-en-reloj/p11150889",
-"scraped_at": "2026-12-24T04:03:20+00:00"
-},
-{
-"store": "lidl",
-"store_product_id": "11150941",
-"name": "Fresón bandeja 500 g",
-"price": 3.99,
-"brand": null,
-"ean": null,
-"category": "Frutas y verduras de temporada en Lidl",
-"subcategory": null,
-"size": 0.5,
-"size_unit": "kg",
-"price_per_unit": 7.98,
-"reference_unit": "kg",
-"packaging": null,
-"previous_price": 5.75,
-"promo": "Con la app Lidl Plus (gratis)",
-"image": "https://www.lidl.es/assets/gcp3739367d6be14e078b6608c29ef89cb1.png",
-"url": "https://www.lidl.es/p/freson-bandeja-500-g/p11150941",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -77,7 +57,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp9f05a54479ad4af09297c3de91251657.png",
 "url": "https://www.lidl.es/p/naranja-nacional-malla-3-kg/p11150788",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -97,7 +77,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp46eff43b940945ada492d50647f63aa8.png",
 "url": "https://www.lidl.es/p/litchi/p11029891",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -117,7 +97,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp97511a54c3e347159dcc35fd7869bf43.png",
 "url": "https://www.lidl.es/p/pomelo/p11150771",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -137,7 +117,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp0c3cb2a5285f4211a7c4a53e77ac0125.png",
 "url": "https://www.lidl.es/p/boniato/p11150934",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -157,7 +137,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp3f6bf9ea5af4404ca0cd09910c22cb75.png",
 "url": "https://www.lidl.es/p/castana/p11150960",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -177,7 +157,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpd37ddd876ae141658d0075282c4e3c75.png",
 "url": "https://www.lidl.es/p/mango/p11029894",
-"scraped_at": "2026-12-24T04:03:20+00:00"
+"scraped_at": "2026-12-25T04:05:39+00:00"
 },
 {
 "store": "lidl",
@@ -197,7 +177,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpf82614572ffc4949b4825ef0a53817b2.png",
 "url": "https://www.lidl.es/p/pulpo-troceado/p11138403",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -217,7 +197,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp2090200b60b14dfe938e11ff6a7aaca2.png",
 "url": "https://www.lidl.es/p/langostino-cocido/p11138895",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -237,7 +217,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp7fc85cf4114a4a22a009abc0de861ce5.png",
 "url": "https://www.lidl.es/p/ocean-sea-caprichos-a-la-romana/p11235217",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -257,7 +237,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpf41fd6bf519a4d43a36a77ec26143a8a.png",
 "url": "https://www.lidl.es/p/filete-de-salmon/p11000245",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -277,7 +257,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp28520912c3454a45a1c4cdeab85d103f.png",
 "url": "https://www.lidl.es/p/langostino-salvaje/p11809762",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -297,7 +277,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp1fd974c8b39946738b73baa1f9a79ada.png",
 "url": "https://www.lidl.es/p/gambas-cocidas/p11139313",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -317,7 +297,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpfde84877aa9c48648abd955055cf37c8.png",
 "url": "https://www.lidl.es/p/langostino/p11509963",
-"scraped_at": "2026-12-24T04:03:31+00:00"
+"scraped_at": "2026-12-25T04:05:51+00:00"
 },
 {
 "store": "lidl",
@@ -337,7 +317,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpd62bde80c4284367a3b9c6b1a73a5975.png",
 "url": "https://www.lidl.es/p/realvalle-chuleta-de-lomo-de-cerdo/p11138020",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -357,7 +337,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpad6e67348984435cad72bbba12f8f510.png",
 "url": "https://www.lidl.es/p/realvalle-secreto-de-cerdo/p11103828",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -377,7 +357,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpda80c1b7d998451e9f3494174759f8a3.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-de-vacuno-frisona/p11032319",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -397,7 +377,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpeb5fea12b9f14bbf9bcd92f948cbb253.png",
 "url": "https://www.lidl.es/p/hamburguesa-de-vacuno-ecologica/p11138241",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -417,7 +397,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp3a97fc76e92d4156a75949dd9cfb1c4b.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-eco-de-vacuno-origen-pirineos/p11137727",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -437,7 +417,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp8546c4a4816143639d50b0002e65095e.png",
 "url": "https://www.lidl.es/p/hamburguesas-black-angus/p11040383001",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -457,7 +437,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp86656594bc7a44d294617b29cca19bef.png",
 "url": "https://www.lidl.es/p/pradera-hamburguesa-de-vaca-rubia-gallega/p11101528",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -477,7 +457,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpe8a7acbacee74fbe93b35c7717191ed3.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-eco-de-vaca-madurada/p11137984",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -497,7 +477,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp90830fd6ce7d4b17a75b56c27f3382a2.png",
 "url": "https://www.lidl.es/p/hamburguesa-ecologica/p11040184002",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -517,7 +497,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpb65f560674f14e478be963517a57a66d.png",
 "url": "https://www.lidl.es/p/hamburguesa-ecologica/p11040184003",
-"scraped_at": "2026-12-24T04:03:42+00:00"
+"scraped_at": "2026-12-25T04:06:02+00:00"
 },
 {
 "store": "lidl",
@@ -537,7 +517,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9b07efd1268348c18c0ee864d06c4c35.png",
 "url": "https://www.lidl.es/p/realvalle-redondo-de-cerdo/p11139524",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -557,7 +537,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp60c37a11e0574f77bb97a728867fac56.png",
 "url": "https://www.lidl.es/p/realvalle-relleno-de-cerdo-de-cebolla-y-bacon/p11137271",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -577,7 +557,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp934f765f69ee4e89ba524a38d37b6d45.png",
 "url": "https://www.lidl.es/p/realvalle-redondo-de-pollo-con-pinones-y-trufa/p11510617",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -597,7 +577,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2d9d75f7013a4adc9fe77f13a0a2b42e.png",
 "url": "https://www.lidl.es/p/realvalle-redondo-de-vacuno-angus/p11137953",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -617,7 +597,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp5a6bc1a0df474c39bcad944bd419e096.png",
 "url": "https://www.lidl.es/p/deluxe-cuarto-de-cochinillo-lechal/p11138495",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -637,7 +617,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp3afbe82c53dd4d07b368ed136d8a8749.png",
 "url": "https://www.lidl.es/p/realvalle-lomo-bajo/p11036877",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -657,7 +637,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpd2f3033f095f4a868cc88e7e8d55b74c.png",
 "url": "https://www.lidl.es/p/realvalle-entrecot-angus/p11137830",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -677,7 +657,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp3917bebb3cb4464289308c1ec84ef066.png",
 "url": "https://www.lidl.es/p/realvalle-filete-de-centro-de-aguja-de-wagyu/p11811798",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -697,7 +677,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpe16d8460c2554c7db7c44df15f3f7a0c.png",
 "url": "https://www.lidl.es/p/realvalle-solomillo-iberico/p11138472",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -717,7 +697,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp3c7879c27545418888c171e0f4ee0b55.png",
 "url": "https://www.lidl.es/p/deluxe-pavita-limpia/p11137259",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -737,7 +717,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp385c993307df40f781d33ef0f23bd454.png",
 "url": "https://www.lidl.es/p/realvalle-medallon-de-cadera-de-vacuno/p11036797",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -757,7 +737,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpca9a3ebde02c477daed88797983a5001.png",
 "url": "https://www.lidl.es/p/solomillo-de-ternera/p11137712",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -777,7 +757,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp064875c673ee456db12e15da50da3e1e.png",
 "url": "https://www.lidl.es/p/deluxe-bogavante-crudo/p11139131",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -797,7 +777,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpe46f79ee2cda4913a97c3e8ff178e124.png",
 "url": "https://www.lidl.es/p/deluxe-buey-de-mar/p11007809",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -817,7 +797,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpc6d6fa8ed32e4a959f25f5f1fed47dd1.png",
 "url": "https://www.lidl.es/p/colas-de-gambon/p11809395",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -837,7 +817,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp7c58affd2df94b97b9c1354dde7038fb.png",
 "url": "https://www.lidl.es/p/navajas/p11139372",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -857,7 +837,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpf1dd4594c6594b9f87e3c1b54f88a9b5.png",
 "url": "https://www.lidl.es/p/percebes-cocidos/p11033345",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -877,7 +857,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp047633b3be084c91bc4c95aa99b2b6c7.png",
 "url": "https://www.lidl.es/p/deluxe-tellinas-coquinas/p11138761",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -896,8 +876,8 @@
 "previous_price": null,
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp0b9b13dea6194e1f8f6a5c3037b4a8c0.png",
-"url": "https://www.lidl.es/p/deluxe-vieiras-del-pacifico/p11139824",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"url": "https://www.lidl.es/p/sol-mar-vieiras-del-pacifico/p11139824",
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -917,7 +897,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpa48ab868bac7431f97c96966a4432667.png",
 "url": "https://www.lidl.es/p/ostras-de-roca-con-cuchillo/p11107804",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -937,7 +917,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp5da679977b8a44a1bd5874795c243d86.png",
 "url": "https://www.lidl.es/p/cigalas-grandes/p11139025",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -957,7 +937,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpacddb394a1154a75ab7b509a62398179.png",
 "url": "https://www.lidl.es/p/deluxe-mejillones-a-la-sidra/p11139462",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -977,7 +957,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp469acd8d19ef402fa175eda3e343fb0e.png",
 "url": "https://www.lidl.es/p/coquina-al-ajillo/p11809718",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -997,7 +977,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpfb26ed33e78a46bf882b02974016ed52.png",
 "url": "https://www.lidl.es/p/vieiras-del-pacifico/p11033414",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1017,7 +997,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpf9ed69ab67bf435589ffdb3e45a7e8a1.png",
 "url": "https://www.lidl.es/p/tronco-de-merluza/p11500963",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1037,7 +1017,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpdee4445f2d8d447cb627a5242536c6c8.png",
 "url": "https://www.lidl.es/p/filete-de-rodaballo/p12321994",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1057,7 +1037,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp77e500d575c34b2ea539d801aefe1c2e.png",
 "url": "https://www.lidl.es/p/deluxe-delicias-del-mar/p11811826",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1077,7 +1057,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp8a3f24bcf49e4bd8a44ec6bbdd72e3e5.png",
 "url": "https://www.lidl.es/p/necoras-cocidas/p11138533",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1097,7 +1077,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4df20abca94e4166a8689aec92f23e63.png",
 "url": "https://www.lidl.es/p/cigalas-crudas/p11138294",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1117,7 +1097,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp7a5750e5cae94843a8e11766b7488c65.png",
 "url": "https://www.lidl.es/p/pulpo-entero-cocido/p11138405",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1137,7 +1117,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpb56699289fe24687bde3f3c86e9482e0.png",
 "url": "https://www.lidl.es/p/deluxe-matrimonio-boqueron-y-anchoa/p11809334",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1157,7 +1137,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9ed38b13d46548f89dc085e66f902927.png",
 "url": "https://www.lidl.es/p/deluxe-boquerones-del-cantabrico/p11102694",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1177,7 +1157,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp288c050e78ed411ab993328ade82f887.jpg",
 "url": "https://www.lidl.es/p/deluxe-anchoas-del-cantabrico/p11137823",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1197,7 +1177,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp43cd0f25d1fc4b07afa041c633a934fd.png",
 "url": "https://www.lidl.es/p/deluxe-huevas-de-lumpo/p11818536",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1217,7 +1197,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp167e36855f404f8ca30b0cca2c078be3.png",
 "url": "https://www.lidl.es/p/deluxe-crema-de-queso-con-trufa/p11031915",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1237,7 +1217,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp932660a3234b4fa58a64140591f00788.png",
 "url": "https://www.lidl.es/p/milbona-medallones-de-queso-con-arandanos/p11500910",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1257,7 +1237,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpde47758182414bac96d635e384a82b19.png",
 "url": "https://www.lidl.es/p/deluxe-queso-de-cabra/p11526003",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1277,7 +1257,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp67364af53af34aa38f754e626b6f245c.png",
 "url": "https://www.lidl.es/p/deluxe-crema-de-queso/p11104110",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1297,7 +1277,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpef0189a3326942d7b338908da90b51ea.png",
 "url": "https://www.lidl.es/p/milbona-rulo-de-queso-fresco-con-papaya/p11653475",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1317,7 +1297,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpca8792c55152459f974cfa8f15f62f9f.png",
 "url": "https://www.lidl.es/p/deluxe-provolone-con-pesto/p11971984",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1337,7 +1317,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp12364f86328840ee9024282a3dbe3118.png",
 "url": "https://www.lidl.es/p/deluxe-queso-afrutado-madurado-en-cava/p11655009",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1357,7 +1337,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp039fb4db38794faf983e470c0e450750.png",
 "url": "https://www.lidl.es/p/roncero-queso-viejo-tostado-mezcla/p11139454",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1377,7 +1357,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp557315a5e5a24213b48de9d12300f09c.png",
 "url": "https://www.lidl.es/p/queso-cheddar/p11120813",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1397,7 +1377,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp41ab740f51f34664995092bc882cd3ea.png",
 "url": "https://www.lidl.es/p/deluxe-queso-de-cabra/p11262730",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1417,7 +1397,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp002bbb82c89846f7bad3c2f061193f8a.png",
 "url": "https://www.lidl.es/p/deluxe-queso-tete-de-moine/p11119219",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1437,7 +1417,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp686079f6eaf94b7aabaac19259289cec.png",
 "url": "https://www.lidl.es/p/deluxe-crema-de-chocolate/p11510615",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1457,7 +1437,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp1dde8125db24408bbaad658b5d8a2ad1.png",
 "url": "https://www.lidl.es/p/deluxe-crema-de-chocolate-flor-de-sal/p11513375",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1477,7 +1457,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp618d4d641a3c4206ac7368f82aeeae7f.jpg",
 "url": "https://www.lidl.es/p/deluxe-crema-de-chocolate/p11040175",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1497,7 +1477,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcped852040dd824c068de29b44e7770869.png",
 "url": "https://www.lidl.es/p/deluxe-postre-de-dulce-de-leche/p11028501012",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1517,7 +1497,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp174815ffe0da469a8799e8c3f4962d72.png",
 "url": "https://www.lidl.es/p/deluxe-yogur-de-manzana-caramelizada/p11510614",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1537,7 +1517,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb6f07399f1a54a89b6228a8626837cb3.jpg",
 "url": "https://www.lidl.es/p/deluxe-postres/p11028469",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1557,7 +1537,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpc6683060051e4818ad01384d697a190d.png",
 "url": "https://www.lidl.es/p/deluxe-postres/p11028469021",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1577,7 +1557,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpf64ba954f33945f4a57b1842580d682c.png",
 "url": "https://www.lidl.es/p/obleas-de-chocolate/p11678865",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1597,7 +1577,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp416863a1848648a1b31d647cb220927d.png",
 "url": "https://www.lidl.es/p/favorina-bizcocho-stollen/p11041148",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1617,7 +1597,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp550ec3c4e36b49e399529d48cb92b5ad.png",
 "url": "https://www.lidl.es/p/favorina-torta-de-almendra-imperial/p11036119",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1637,7 +1617,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpef3f4ab9eafc45ebb6dd7defb19b079a.png",
 "url": "https://www.lidl.es/p/favorina-mini-turrones-blando/p11138958",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1657,7 +1637,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp792eb72d0960451293a3a501d41865ce.png",
 "url": "https://www.lidl.es/p/favorina-bastones-de-caramelo/p11120756",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1677,7 +1657,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpdef34b16307348319a3ef3b1dcc3752e.png",
 "url": "https://www.lidl.es/p/favorina-turron-duro-de-almendra-y-pistacho/p11113491",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1697,7 +1677,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp87b5d85990e7473fbbc003a90e1b8f37.png",
 "url": "https://www.lidl.es/p/favorina-turron-praline-de-cacahuete/p11307886",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1717,7 +1697,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpcc75db14ea514fff87fa3bbd031d7e6d.png",
 "url": "https://www.lidl.es/p/favorina-turron-crujiente-con-aceite-y-sal/p11323981",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1737,7 +1717,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpb8d3b1b4a8474457866b2467ac79915e.jpg",
 "url": "https://www.lidl.es/p/favorina-turron-blando-artesanal/p11138923",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1757,7 +1737,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp7838e4771d974767bad5dfd543b7c430.png",
 "url": "https://www.lidl.es/p/hojaldre-de-salmon/p11006778",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1777,7 +1757,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp088d522262174a86af1d433bf46de1d5.png",
 "url": "https://www.lidl.es/p/deluxe-plancha-de-salmon-marinado/p11809384",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1797,7 +1777,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpba753c37a80e4cc88369b0ac19ffd98a.png",
 "url": "https://www.lidl.es/p/deluxe-salmon-ahumado-noruego-con-pistacho/p11146101",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1817,7 +1797,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp489ffa73a88343449ed196f12a76574d.png",
 "url": "https://www.lidl.es/p/deluxe-lomo-de-salmon-ahumado/p11002859",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1837,7 +1817,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp604cd8cb6ab346469e580bf2f612cc07.png",
 "url": "https://www.lidl.es/p/deluxe-lomitos-salmon-ahumado/p11811802",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1857,7 +1837,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp1bd4c01188b64200bb16367fc7aeb1eb.png",
 "url": "https://www.lidl.es/p/deluxe-perlitas-de-salmon-ahumado/p11040812002",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1877,7 +1857,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9e58787bf9e045b39eedf3ffb1c65103.jpg",
 "url": "https://www.lidl.es/p/tabagonia-vino-blanco-albarino-d-o-rias-baixas/p11137774",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1897,7 +1877,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpe1f4d4f4f7404d1f92ef2ce47efa3430.png",
 "url": "https://www.lidl.es/p/encanto-vino-blanco-godello-i-g-p/p11137985",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1917,7 +1897,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4ab72ba374c54008a390e4d37a5dfa11.jpg",
 "url": "https://www.lidl.es/p/coto-de-ibedo-vino-blanco-d-o-ribeiro/p11102661",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1937,7 +1917,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp6224cb0e9f23453a8093b8bc62f9a522.png",
 "url": "https://www.lidl.es/p/finca-de-la-cruz-vino-tinto-reserva-d-o-ribera-del-duero/p11034841",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1957,7 +1937,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp699ce53669594c80a24f64638f477ef2.png",
 "url": "https://www.lidl.es/p/manifiesto-vino-tinto-d-o-c-rioja/p11654108",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1977,7 +1957,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp94fe6455fbe542e09d32d3e0133ff076.png",
 "url": "https://www.lidl.es/p/manifiesto-vino-tinto-gran-reserva-d-o-ribera-duero/p11654109",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -1997,7 +1977,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9c5cffba05a446518ba1d0affc1c360d.png",
 "url": "https://www.lidl.es/p/manifiesto-vino-blanco/p11654110",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2017,7 +1997,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp090cd7a6f4e740a68f8f0182694705e8.png",
 "url": "https://www.lidl.es/p/pomal-vino-tinto-d-o-ca-rioja-crianza/p11083501",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2037,7 +2017,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9604812d184c4fde80313dd10df3c7e1.png",
 "url": "https://www.lidl.es/p/altos-de-tamaron-vino-tinto-d-o-ribera-del-duero/p11151616",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2057,7 +2037,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp0ecdadc0c6a24b64a531a9992a11ee9a.png",
 "url": "https://www.lidl.es/p/libertario-vino-tinto-reserva-d-o-la-mancha/p11137642",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2077,7 +2057,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpcd6603a4389a4ef9a4e060b3acffcfc0.png",
 "url": "https://www.lidl.es/p/sancho-garces-vino-tinto-crianza-d-o-ca-rioja-alta/p11032421",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2097,7 +2077,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp7b8abb5929794e48b267f11c5aad477a.png",
 "url": "https://www.lidl.es/p/vino-tinto-d-o-rioja/p11035132",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2117,7 +2097,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpfaa2d8ed5e5944ccb4290eeb80ffcbb4.png",
 "url": "https://www.lidl.es/p/faustino-vino-tinto-reserva-d-o-utiel-requena/p11115750",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2137,7 +2117,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpe1cd5ed75e3145bb8a9352d853403180.png",
 "url": "https://www.lidl.es/p/jyc-whisky/p11032451",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2157,7 +2137,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp057a7996e5464361ab1984f4b92075b2.png",
 "url": "https://www.lidl.es/p/bach-cava-brut-nature/p11138300",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2177,7 +2157,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpc2dc2bc1a4484dc28900d1e1329b2b8b.png",
 "url": "https://www.lidl.es/p/anna-de-codorniu-cava-brut/p11138055",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2197,7 +2177,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp103fca4a7d4c4c208d21a48a915af8d4.png",
 "url": "https://www.lidl.es/p/starring-bebida-frizzante/p11032245",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2217,7 +2197,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2e15ff94eaf546c984d5edf423865dbd.png",
 "url": "https://www.lidl.es/p/arestel-sparkling-brut/p11006978",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2237,7 +2217,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp99ab7104a91a4721973caeae1e1fca6e.png",
 "url": "https://www.lidl.es/p/james-cook-ron-dorado/p11000001002",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2257,7 +2237,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpbf13ddc56afe479981a1985b5562a7a2.png",
 "url": "https://www.lidl.es/p/jagdstolz-licor-de-hierbas/p11068890",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2277,7 +2257,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp5733094d603841a78e192f1f2f498fe9.png",
 "url": "https://www.lidl.es/p/arestel-cava-brut/p11106666",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2297,7 +2277,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp8c5f044a23bd479cb7b123dd48b40522.png",
 "url": "https://www.lidl.es/p/majestat-anis-dulce/p11137547",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2317,7 +2297,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpf5b99f143fea475798f9c425156a4921.png",
 "url": "https://www.lidl.es/p/baileys/p11138151",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2337,7 +2317,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp888c632f621a4b19a76c121dcbf25168.jpg",
 "url": "https://www.lidl.es/p/deluxe-foie-gras-fresco-de-pato/p11139345",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2357,7 +2337,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpef42b33df4224f92a83c21bfd680771d.jpg",
 "url": "https://www.lidl.es/p/deluxe-pasta-rellena/p11307027002",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2377,7 +2357,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpcf498cce858b44cbaa62794f1fe9e06f.jpg",
 "url": "https://www.lidl.es/p/deluxe-pasta-rellena/p11307027003",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2397,7 +2377,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp73029b13d6134a659d985fd6c0b6d87e.png",
 "url": "https://www.lidl.es/p/deluxe-canelones-de-trufa-y-foie/p11037342",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2417,7 +2397,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb7adcbc811bb4ff59293eaa49abe610b.png",
 "url": "https://www.lidl.es/p/deluxe-canelones-de-marisco/p11039427",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2437,7 +2417,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4dbfa85154984b6bb087a1251c685056.png",
 "url": "https://www.lidl.es/p/deluxe-pizza-premium/p11007252",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2457,7 +2437,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpd558b658451443a3891ab21adeba3832.png",
 "url": "https://www.lidl.es/p/harvest-basket-rosetas-de-pure-de-patatas/p11030579",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2477,7 +2457,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpdd0dbdc4cda14085b01196ae040a3094.png",
 "url": "https://www.lidl.es/p/deluxe-tabla-de-pates/p11139357",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2497,7 +2477,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp5ec09794b06c49d4af275ef12a44dc58.png",
 "url": "https://www.lidl.es/p/deluxe-tortilla-trufada/p11810923",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2517,7 +2497,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2d1acf87781f45c8a2fa6fe3d204edf9.png",
 "url": "https://www.lidl.es/p/deluxe-foie-gras-entero-de-pato/p11032976",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2537,7 +2517,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp981c0a59e5f0459fb700eded0546526e.png",
 "url": "https://www.lidl.es/p/deluxe-tostaditas-con-aceitunas/p11150265",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2557,7 +2537,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpd54c15f28f5844d7a55917d1b90c5047.png",
 "url": "https://www.lidl.es/p/mini-mermeladas/p11040707001",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2577,7 +2557,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp1e18688010df41099cc41aadd125a2a4.jpg",
 "url": "https://www.lidl.es/p/deluxe-bloc-de-foie-gras-de-pato/p11138286",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2597,7 +2577,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp325d97d24b8a4d72b014a178567b6f7b.png",
 "url": "https://www.lidl.es/p/deluxe-bloc-de-foie-gras-de-pato/p11971950",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2617,7 +2597,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpa8c549063ff94aa9b96ceb59db8001a0.png",
 "url": "https://www.lidl.es/p/deluxe-bloc-de-foie-gras-de-pato/p11661783",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2637,7 +2617,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp48257df35fa844ccb6a44bdb52b793ce.jpg",
 "url": "https://www.lidl.es/p/freshona-uvas-en-lata-sin-pepitas/p11972894",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2657,7 +2637,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp42aac7449dc049a28ac0e454e7aea0a3.png",
 "url": "https://www.lidl.es/p/invercas-bolsa-de-cotillon/p11138365",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2677,7 +2657,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpbe87dc23b9f549f18dd49a1a16469a68.png",
 "url": "https://www.lidl.es/p/invercas-bolsa-cotillon-premium/p11139499",
-"scraped_at": "2026-12-24T04:04:21+00:00"
+"scraped_at": "2026-12-25T04:06:44+00:00"
 },
 {
 "store": "lidl",
@@ -2697,7 +2677,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp98da8e515b6648e1a8fda6d0a64f617d.png",
 "url": "https://www.lidl.es/p/tomate-sweet-marmande/p11029576",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2717,7 +2697,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpf4d275fd2fa94d909a3cd4cb9fca7901.png",
 "url": "https://www.lidl.es/p/arandanos-bandeja-250-g/p11150946",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2737,7 +2717,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp47942593518144adb097cdeb451c8633.png",
 "url": "https://www.lidl.es/p/kiwi-verde-granel/p11030006",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2757,7 +2737,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp4bd1f994eb8344139c67d6804ddf41ad.png",
 "url": "https://www.lidl.es/p/hamburguesas-black-angus/p11040383002",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2777,7 +2757,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp1816709f4abe4f90b204688d93c884d6.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-de-vacuno-cafe-paris/p11971975",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2797,7 +2777,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp729330f97980455492f319b8bc243f8c.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-de-vacuno-con-mostaza/p11971976",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2817,7 +2797,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp6a54aa265a5646b587922a6c1103bdcd.png",
 "url": "https://www.lidl.es/p/realvalle-hamburguesa-de-vacuno-con-foie/p11971977",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2837,7 +2817,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp3710728be5b7484b880b9e36dae3c414.png",
 "url": "https://www.lidl.es/p/deluxe-gambon-salvaje/p11003525",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2857,7 +2837,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpafb6912c1a314cd3830532cd5091f758.png",
 "url": "https://www.lidl.es/p/nixe-atun-en-aceite-de-oliva/p11007449",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2877,7 +2857,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpf8cb250834b84f2fad7470bfe14c3f71.png",
 "url": "https://www.lidl.es/p/argus-cerveza-clasica/p11138437",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2897,7 +2877,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp5191093e557c4da887248d7f813f6b2e.png",
 "url": "https://www.lidl.es/p/alesto-pistachos-tostados-y-salados/p11008466001",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2917,7 +2897,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4438d0528aaf4b70bba363b23c2894ca.png",
 "url": "https://www.lidl.es/p/chef-select-delicias-pollo-nuggets/p11040468001",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2937,7 +2917,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpa42616a12e304c1f969a5187ac8b12d7.png",
 "url": "https://www.lidl.es/p/chef-select-lasana-bolonesa/p11041288001",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2957,7 +2937,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp08c1966de3414983ad58fbb47b5605bd.png",
 "url": "https://www.lidl.es/p/milbona-mantequilla-sin-sal/p11108612",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2977,7 +2957,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp44635e30686a4c04a91ef54da07121c1.png",
 "url": "https://www.lidl.es/p/milbona-mantequilla-con-sal/p11040010",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -2997,7 +2977,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp6cb68c3b63f348a9aed0d4147249f79b.png",
 "url": "https://www.lidl.es/p/cepa-lebrel-vino-tinto-crianza-d-o-ca-rioja/p11027507",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -3017,7 +2997,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb39f11a97db542d8b83c8ffc5524fca0.png",
 "url": "https://www.lidl.es/p/maribel-mermelada/p11009826018",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -3037,7 +3017,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp146180cb26d340f6a4c294711bd192d6.png",
 "url": "https://www.lidl.es/p/la-cestera-pan-brioche/p11138571",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -3057,7 +3037,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp66e751b7e39e4ce2a297066e3452b7b2.png",
 "url": "https://www.lidl.es/p/baresa-salsa-de-tomate-con-cebolla/p11138869",
-"scraped_at": "2026-12-24T04:04:30+00:00"
+"scraped_at": "2026-12-25T04:06:53+00:00"
 },
 {
 "store": "lidl",
@@ -3077,7 +3057,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpe0b9a3391adf4fc6818f6ce81b3afc6f.png",
 "url": "https://www.lidl.es/p/villar-cofre-de-jamon-de-cebo-iberico/p11513391",
-"scraped_at": "2026-12-24T04:04:35+00:00"
+"scraped_at": "2026-12-25T04:06:59+00:00"
 },
 {
 "store": "lidl",
@@ -3097,7 +3077,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpeb4653fc324b4eb2a7eeff79fdd339cf.png",
 "url": "https://www.lidl.es/p/paleta-de-cebo-iberico/p11107469",
-"scraped_at": "2026-12-24T04:04:35+00:00"
+"scraped_at": "2026-12-25T04:06:59+00:00"
 },
 {
 "store": "lidl",
@@ -3117,7 +3097,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpea8dc6d0ea414353bdd57741177d5c47.png",
 "url": "https://www.lidl.es/p/legado-iberico-paleta-de-cebo-iberica/p11138763",
-"scraped_at": "2026-12-24T04:04:35+00:00"
+"scraped_at": "2026-12-25T04:06:59+00:00"
 },
 {
 "store": "lidl",
@@ -3137,7 +3117,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp5418ab6c25be463fafba8b36ac13016d.png",
 "url": "https://www.lidl.es/p/legado-iberico-jamon-de-cebo-iberico/p11106884",
-"scraped_at": "2026-12-24T04:04:35+00:00"
+"scraped_at": "2026-12-25T04:06:59+00:00"
 },
 {
 "store": "lidl",
@@ -3157,7 +3137,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp9458e1c6a5cd457f931247213b5a42da.png",
 "url": "https://www.lidl.es/p/heinz-ketchup/p11007073001",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3177,7 +3157,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp80ac3d8c5be94b0d9df2f63110bd7a04.png",
 "url": "https://www.lidl.es/p/hellmann-s-mayonesa/p11007158",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3197,7 +3177,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp045095e8cb0a4f3f8419674a7fcea376.png",
 "url": "https://www.lidl.es/p/danone-danacol/p11007527",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3217,7 +3197,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4ebcbcef2227409fa5e300ed4904903f.png",
 "url": "https://www.lidl.es/p/danone-yogur-natural/p11251924001",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3237,7 +3217,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp872ce27a79814237915986d0ea190e54.png",
 "url": "https://www.lidl.es/p/actimel/p11007519",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3257,7 +3237,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2855f9d78d6d4b848ac10d567ee014a2.png",
 "url": "https://www.lidl.es/p/l-or-capsulas-de-cafe/p11006890004",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3277,7 +3257,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpadc2bbe260bc49098cc085d5e31e7fb5.png",
 "url": "https://www.lidl.es/p/l-or-capsulas-de-cafe/p11006890001",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3297,7 +3277,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp88f1a9cfd94440b995344bb10971dc33.png",
 "url": "https://www.lidl.es/p/l-or-capsulas-de-cafe/p11006890003",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3317,7 +3297,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp366795de65cd4c2b953866c10ef3d6fd.png",
 "url": "https://www.lidl.es/p/smint-caramelos/p11040835",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3337,7 +3317,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp718974fda3ae4aeb84d1b2dcd827162a.png",
 "url": "https://www.lidl.es/p/colgate-dentifrico/p11040601002",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3357,7 +3337,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp106cb72d399047fdbca9c72c0f0cdceb.png",
 "url": "https://www.lidl.es/p/listerine-enjuague-bucal/p11007013015",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3377,7 +3357,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp705be10841114e05bc696457f44ceb39.png",
 "url": "https://www.lidl.es/p/listerine-enjuague-bucal/p11007013010",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3397,7 +3377,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpe046425f9a064d3a93d0c723bfbccbd1.png",
 "url": "https://www.lidl.es/p/johnson-s-baby-baby-champu/p11007019",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3417,7 +3397,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpb2ee0b22756a48c589d50270dcec26d1.png",
 "url": "https://www.lidl.es/p/johnson-s-baby-aceite-corporal/p11007021",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3437,7 +3417,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcped8d0bc20cd3494c8a2c350715542863.jpg",
 "url": "https://www.lidl.es/p/scottex-papel-higienico/p11139188",
-"scraped_at": "2026-12-24T04:04:41+00:00"
+"scraped_at": "2026-12-25T04:07:04+00:00"
 },
 {
 "store": "lidl",
@@ -3457,7 +3437,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2d921dd02b11405fa8a4ff6c7415065c.png",
 "url": "https://www.lidl.es/p/datil-medjoul-1-kg/p11150951",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3477,7 +3457,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpa062ad807aeb49f482a90206cfe38823.png",
 "url": "https://www.lidl.es/p/mandarina-en-caja/p11150781",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3497,7 +3477,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpc7d8152f622c4d64b436714434e5f587.png",
 "url": "https://www.lidl.es/p/panecillo-con-semillas/p11235559",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3517,7 +3497,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp741564d88a1a4b9096b1318ef4463687.png",
 "url": "https://www.lidl.es/p/milbona-queso-para-untar-light/p11138936",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3537,7 +3517,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpe59381c79a804313be3a74006f64c082.png",
 "url": "https://www.lidl.es/p/chef-select-ensalada-duo/p11137928",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3557,7 +3537,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp9c330a8df7d749de8172e2773bec55d1.png",
 "url": "https://www.lidl.es/p/bellarom-cafe-natural-molido/p11025404",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3577,7 +3557,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpa78f238aa10e4f70aa71cc69765d711a.png",
 "url": "https://www.lidl.es/p/milbona-frutas-bebible-de-fresa-y-platano/p11138210",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3597,7 +3577,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpc401fb0ce9034fa48cae1fe230c16b71.png",
 "url": "https://www.lidl.es/p/milbona-frutas-bebible-sabor-frutos-del-bosque/p11033609",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3617,7 +3597,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpd0bea58354d14cc399b4c8df7db746fd.png",
 "url": "https://www.lidl.es/p/dulano-pechuga-de-pollo/p11095297",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3637,7 +3617,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp333a038398ae437da4690ff31aa03cdf.png",
 "url": "https://www.lidl.es/p/chef-select-masa-de-hojaldre/p11058115001",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3657,7 +3637,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp58f6339cf73b4d44b5e917ccc37e572d.png",
 "url": "https://www.lidl.es/p/snack-day-chips-sabor-asado-de-carne/p11653488",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3677,7 +3657,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpae9f5ede2ae141b6b6dbee2a8349e305.png",
 "url": "https://www.lidl.es/p/freshona-champinones-laminados/p11008781",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3697,7 +3677,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp8b6dfa11a45347148b6c1a5e0625db6a.png",
 "url": "https://www.lidl.es/p/nixe-poton-en-salsa-americana/p11005723",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3717,7 +3697,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp0c82131a0f91429ba37dc955c81e8bef.png",
 "url": "https://www.lidl.es/p/freeway-cola-zero/p11035392",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3737,7 +3717,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp4770b11c43584529bc8ea7d3c022456c.png",
 "url": "https://www.lidl.es/p/freeway-naranja-zero/p11205765",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3757,7 +3737,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpda5ee09123914b078dbe8c168ce9473d.png",
 "url": "https://www.lidl.es/p/estrella-galicia-cerveza-especial/p11137703",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3777,7 +3757,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp80925a5dc1da4e93a2142d1afe066290.jpg",
 "url": "https://www.lidl.es/p/solomillo-crujiente-de-pollo/p11138700",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3797,7 +3777,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcpc306e59570f64724b2b7fb8c4b651648.png",
 "url": "https://www.lidl.es/p/milanesa-de-cerdo-rellena-de-queso-y-bacon/p11672814",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3817,7 +3797,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpd852ecc020d9407dba6cce76ddf17733.jpg",
 "url": "https://www.lidl.es/p/muslos-de-pollo-con-patatas-y-cebolla/p11671603",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3837,7 +3817,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp15aaeb9e428d42c194e78ecfab65b04e.png",
 "url": "https://www.lidl.es/p/cachopo-de-vacuno-relleno-de-jamon/p11672818",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3857,7 +3837,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp1634e1c6ac8a4d368745e7ce61788d22.png",
 "url": "https://www.lidl.es/p/pluma-de-cerdo/p11671803",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3877,7 +3857,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp672dde79203d445eb0004c861e6c66e1.png",
 "url": "https://www.lidl.es/p/secreto-de-cerdo/p11671808",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3897,7 +3877,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp2236a245c4b64d32b85c279f3f876b7b.png",
 "url": "https://www.lidl.es/p/jamoncitos-con-pimiento-y-cebolla/p11671602",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3917,7 +3897,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4032ac47804b485eb5f110b6ae6368df.png",
 "url": "https://www.lidl.es/p/milanesa-de-pollo-rellena-de-pavo-y-queso/p11672808",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3937,7 +3917,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp154c1c04ac3748fb80e7b73b01a675b8.png",
 "url": "https://www.lidl.es/p/nuggets-de-pechuga-de-pollo/p11235530",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3957,7 +3937,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp5e43cc6542e04e96af53e6b8a9e20fc5.png",
 "url": "https://www.lidl.es/p/fingers-de-pollo/p11115657",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3977,7 +3957,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp7341b38140d44b58864df1f2c5a0876a.png",
 "url": "https://www.lidl.es/p/pechuga-de-pollo-empanada-prefrita/p11672806",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -3997,7 +3977,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp973ac3e1ac704a54ab2d70850a165fdb.png",
 "url": "https://www.lidl.es/p/vacuno-empanado/p11673398",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4017,7 +3997,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb5a9618344104aa9b57319c2f3f40dd2.png",
 "url": "https://www.lidl.es/p/filete-empanado-de-cerdo/p11137940",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4037,7 +4017,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp8eaa7c319b594020b5b221e38ecc61e5.png",
 "url": "https://www.lidl.es/p/w5-lavavajillas-concentrado-aloe-vera/p11103587",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4057,7 +4037,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb9c0421864ed4a31bff75bc68ff7b6dc.png",
 "url": "https://www.lidl.es/p/w5-estropajo/p11137736",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4077,7 +4057,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpb634fe9cbc03402ca3091d625d584a03.png",
 "url": "https://www.lidl.es/p/w5-abrillantador-para-el-lavavajillas/p11003782",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4097,7 +4077,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp33fc50e514654f579ccf2d791b782d14.jpg",
 "url": "https://www.lidl.es/p/w5-sal-para-lavavajillas/p11139795",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4117,7 +4097,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp4c299e8fc62f4d8d9cee6050315f8e56.png",
 "url": "https://www.lidl.es/p/w5-pastillas-lavavajillas-clasico/p11000019",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4137,7 +4117,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp909700da427b459eb99449251b9538ad.png",
 "url": "https://www.lidl.es/p/floralys-servilletas/p11150627",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4157,7 +4137,7 @@
 "promo": "Con la app Lidl Plus (gratis)",
 "image": "https://www.lidl.es/assets/gcp728de647633e4940b64c27c3739689af.png",
 "url": "https://www.lidl.es/p/purio-bolsas-de-basura-perfumadas/p11002278",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4177,7 +4157,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp127b9b6187c649e6bc6de6b3c643a2d7.png",
 "url": "https://www.lidl.es/p/w5-bayeta-de-microfibra-grande/p11036840",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4197,7 +4177,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp24810aa45a81404d87e79256a06972d3.png",
 "url": "https://www.lidl.es/p/aromata-papel-vegetal-de-horno/p11006300",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4217,7 +4197,7 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcp8d2bfc524f8d428fb3f0d8d7c211ece7.png",
 "url": "https://www.lidl.es/p/w5-quitagrasas/p11004630",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 },
 {
 "store": "lidl",
@@ -4237,6 +4217,6 @@
 "promo": null,
 "image": "https://www.lidl.es/assets/gcpee6ae29e628c4f16a4a4a3fd4392c97a.jpg",
 "url": "https://www.lidl.es/p/deluxe-postres/p11028469047",
-"scraped_at": "2026-12-24T04:04:49+00:00"
+"scraped_at": "2026-12-25T04:07:16+00:00"
 }
 ]
